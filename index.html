@@ -390,6 +390,11 @@ svg{display:block}
 .intent.omok::before{background:#e2643f}
 .intent.omok{box-shadow:inset 0 0 0 1px rgba(226,100,63,.38),0 2px 8px rgba(0,0,0,.55)}
 .intent.omok .i-nm{color:#ffcbbd}
+.intent.corrode::before{background:#8a6bbf}
+.intent.corrode{box-shadow:inset 0 0 0 1px rgba(138,107,191,.42),0 2px 8px rgba(0,0,0,.55)}
+.intent.corrode .i-nm{color:#d9c6ff}
+.intent.corrode .i-v{color:#c9b2f0}
+.intent.corrode .i-tag{color:#e6d8ff;background:rgba(122,84,178,.42)}
 .intent.warn{animation:intentPulse 1.1s ease-in-out infinite}
 @keyframes intentPulse{0%,100%{box-shadow:0 0 0 0 rgba(194,69,60,.0)}50%{box-shadow:0 0 12px 1px rgba(194,69,60,.55)}}
 
@@ -537,6 +542,8 @@ svg{display:block}
 .mini-badge.weak{color:#b9a6d8;border:1px solid rgba(138,107,191,.6)}
 .mini-badge.bleed{color:#ff9aa6;border:1px solid rgba(204,58,81,.6)}
 .mini-badge.taunt{color:#ffd9a0;border:1px solid rgba(212,175,55,.7);background:rgba(212,175,55,.12)}
+.mini-badge.corrupt{color:#ffc3cd;border:1px solid rgba(210,64,86,.72);background:rgba(163,29,50,.26)}
+.mini-badge.corrupt b{color:#ffe0e6;font-weight:700}
 
 /* hand */
 .hand-wrap{
@@ -752,6 +759,13 @@ svg{display:block}
   30%{box-shadow:inset 0 0 0 1px rgba(255,240,200,.9),0 0 22px rgba(212,175,55,.6)}
   100%{box-shadow:inset 0 0 0 1px rgba(212,175,55,.16),0 4px 10px rgba(0,0,0,.5)}
 }
+.slot.aura-corrupt{animation:auraCorrupt .95s ease-out}
+@keyframes auraCorrupt{
+  0%{box-shadow:inset 0 0 0 1px rgba(212,175,55,.16),0 4px 10px rgba(0,0,0,.5)}
+  22%{box-shadow:inset 0 0 0 1px rgba(214,120,255,.9),0 0 24px rgba(140,60,200,.65)}
+  60%{box-shadow:inset 0 0 0 1px rgba(180,80,220,.5),0 0 16px rgba(90,20,130,.45)}
+  100%{box-shadow:inset 0 0 0 1px rgba(212,175,55,.16),0 4px 10px rgba(0,0,0,.5)}
+}
 .slot.stone-drop{animation:slotStone .42s ease-out}
 @keyframes slotStone{
   0%{box-shadow:inset 0 0 0 1px rgba(212,175,55,.16),0 4px 10px rgba(0,0,0,.5)}
@@ -845,6 +859,14 @@ svg{display:block}
   animation:vfxBurst .34s ease-out forwards;
 }
 .vfx.crimson i.ring{border-color:rgba(255,170,180,.9);box-shadow:0 0 16px rgba(204,58,81,.8),inset 0 0 14px rgba(204,58,81,.5)}
+/* abyssal corruption — 강제 침식의 심연 빛 */
+.vfx.corrupt i.burst{
+  left:0;top:0;width:100%;height:100%;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,244,255,.94) 0%,rgba(198,120,255,.72) 20%,rgba(110,40,170,.5) 46%,transparent 72%);
+  animation:vfxBurst .46s ease-out forwards;
+}
+.vfx.corrupt i.ring{border-color:rgba(212,150,255,.92);box-shadow:0 0 18px rgba(140,60,200,.85),inset 0 0 14px rgba(140,60,200,.5)}
+.vfx.corrupt i.core{background:radial-gradient(circle,#fdf4ff 0%,rgba(226,190,255,.95) 34%,rgba(140,60,200,.5) 62%,transparent 76%)}
 @keyframes vfxBurst{0%{opacity:0;transform:scale(.4)}22%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.45)}}
 /* heal / purify radiance */
 .vfx.heal i.glow,.vfx.purify i.glow{
@@ -1270,7 +1292,7 @@ svg{display:block}
 #storyStage.anim .story-text{animation:storyRise .42s ease both}
 
 /* ============================================================
-   v2.0 — 0장 《무너진 반상》 튜토리얼
+   v2.1 — 0장 《무너진 반상》 튜토리얼 · 고정 손패 · 강제 침식 · 보상 안내
    기보사 이름 입력 · 이솔데 안내 · 0장 마무리
    ============================================================ */
 /* ---------- 스토리 안의 인라인 이름 입력 ---------- */
@@ -1352,6 +1374,43 @@ svg{display:block}
     left:auto;right:10px;bottom:6px;width:300px;max-width:300px;
     box-shadow:inset 0 0 0 1px rgba(212,175,55,.34),0 12px 34px rgba(0,0,0,.62);
   }
+}
+
+/* ---------- 이솔데 경고(강제 침식) — 안내 판이 붉게 물든다 ---------- */
+#tutorTip.warn{
+  background:linear-gradient(160deg,rgba(58,26,36,.98),rgba(14,8,12,.99));
+  box-shadow:inset 0 0 0 1px rgba(210,64,86,.66),0 -4px 24px rgba(163,29,50,.5);
+}
+#tutorTip.warn .tt-who{color:#ff9aa6}
+#tutorTip.warn .tt-tx{color:#f2dfe4}
+#tutorTip.warn .tt-tx b{color:#ffc9d2}
+#tutorTip.warn .tt-face{box-shadow:inset 0 0 0 1px rgba(210,64,86,.6)}
+
+/* ---------- 보상 화면 — 이솔데의 보상 안내 (화면 흐름 안, 탭을 막지 않는다) ---------- */
+.rtip{
+  display:none;align-items:flex-start;gap:8px;
+  padding:7px 9px 7px 7px;border-radius:4px;
+  background:linear-gradient(160deg,rgba(41,34,56,.95),rgba(11,10,16,.96));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.32);
+}
+.rtip.on{display:flex;animation:storyRise .3s ease both}
+.rtip .tt-face{width:26px;height:32px}
+.rtip .rt-head{display:flex;align-items:center;gap:5px}
+.rtip .tt-who{margin-right:auto}
+.rtip .rt-x{
+  pointer-events:auto;flex:0 0 auto;font-size:9px;padding:2px 6px;border-radius:2px;
+  color:#8b8599;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);
+}
+.rtip .rt-x:active{transform:translateY(1px)}
+.rtip .rtx{display:block;margin-top:1px;font-size:10.5px;line-height:1.5;color:#cfc8dc;word-break:keep-all}
+.rtip .rtx b{color:var(--gold-2);font-weight:600}
+.rtip .rt-badge{display:inline-block;margin:0 1px;padding:0 4px;border-radius:2px;font-size:9px;line-height:1.35;letter-spacing:.02em;color:#ffd9a0;background:rgba(163,29,50,.26);box-shadow:inset 0 0 0 1px rgba(212,175,55,.44)}
+.rtip .rt-badge.own{color:#a9c8e8;background:rgba(91,122,168,.22);box-shadow:inset 0 0 0 1px rgba(120,160,210,.42)}
+/* 지금 봐야 할 구역을 가리킨다 (탭은 그대로 통과) */
+#reward .sec.point{animation:rtPoint 1.9s ease-in-out infinite;border-radius:4px}
+@keyframes rtPoint{
+  0%,100%{box-shadow:0 0 0 0 rgba(212,175,55,0)}
+  50%{box-shadow:0 0 0 1px rgba(212,175,55,.55),0 0 18px rgba(212,175,55,.18)}
 }
 
 /* ---------- 타이틀 · 기보사 이름 칩 ---------- */
@@ -2510,7 +2569,7 @@ body.admin-on .admin-inbox{display:flex}
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.0</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.1</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -2589,12 +2648,13 @@ body.admin-on .admin-inbox{display:flex}
     <p class="ov-sub" id="rewardSub">이계의 카드와 성유물을 손에 넣어라</p>
   </div>
   <div class="reward-body">
-    <div class="sec">
+    <div id="rewardTip" class="rtip" role="status" aria-live="polite"></div>
+    <div class="sec" id="secRewardCard">
       <div class="sec-head"><span class="sec-title">이계의 카드</span><span class="sec-note" id="cardPickNote">1장 선택</span></div>
       <div class="pick-row" id="cardPickRow"></div>
       <button class="pick-confirm" id="btnConfirmCard" disabled>선택 확인</button>
     </div>
-    <div class="sec">
+    <div class="sec" id="secRewardRelic">
       <div class="sec-head"><span class="sec-title">성유물</span><span class="sec-note" id="relicPickNote">1개 선택</span></div>
       <div class="relic-row" id="relicPickRow"></div>
       <button class="pick-confirm" id="btnConfirmRelic" disabled>선택 확인</button>
@@ -3245,8 +3305,9 @@ var ENEMIES = {
   },
   fused:{
     name:'뒤틀린 융합 기물', role:'0장 보스', svg:'en-fused', vb:'120 130', hp:60, def:1, cls:'boss',
-    passive:'예고된 일격 다음에 융합의 비명으로 아군을 약화시킨다.',
+    passive:'판이 시작되면 심연의 파동으로 아군 하나의 SP를 -45까지 끌어내린다. 그 뒤로는 예고된 일격과 융합의 비명을 번갈아 쓴다.',
     bio:'성탑의 룩과 기사의 말이 하나로 녹아붙은 존재. 두 기물이 같은 몸을 쓰려다 서로의 형체를 잃었고, 그 틈에서 검은 빛이 새어 나온다. 성이 무너진 뒤에도 이 기물만은 옥좌를 지키고 있다.',
+    abyss:{ name:'심연의 파동', kind:'corrode', dmg:0, sp:-45 },
     intents:[
       { name:'뒤틀린 일격', dmg:8 },
       { name:'융합의 비명', dmg:4, weak:2 }
@@ -3697,6 +3758,7 @@ var VFX_HTML = {
   slashCrit:'<i class="ln a"></i><i class="ln b"></i><i class="ln c"></i><i class="core"></i>',
   impact:'<i class="ring"></i><i class="core"></i><i class="xhair"></i>',
   crimson:'<i class="burst"></i><i class="ring"></i><i class="core"></i>',
+  corrupt:'<i class="burst"></i><i class="ring"></i><i class="core"></i>',
   heal:'<i class="glow"></i><i class="ring"></i><i class="mote m1"></i><i class="mote m2"></i><i class="mote m3"></i>',
   purify:'<i class="glow"></i><i class="ring"></i><i class="mote m1"></i><i class="mote m2"></i>',
   shield:'<i class="dome"></i><i class="ring"></i>',
@@ -3744,7 +3806,7 @@ function makePiece(def){
     id:def.id, name:def.name, svg:def.svg, color:def.color, kind:def.kind,
     maxHp:def.maxHp, hp:def.maxHp, shield:0, sp:0, stone:null,
     fwd:0, promo:0, alive:true, str:0, vuln:0, weak:0, bleed:0,
-    stance:'white', flash:0, taunt:0
+    stance:'white', flash:0, taunt:0, corrode:0
   };
 }
 
@@ -3927,10 +3989,9 @@ function applyVuln(t, n){
 function applyWeak(t, n){ if(t && t.alive) t.weak = Math.max(t.weak, n + (agnesDark() ? 1 : 0)); }
 function applyBleed(t, n){ if(t && t.alive) t.bleed += n + (agnesDark() ? 2 : 0); }
 
-function blackout(p){
+function blackout(p, quiet){
   p.sp = -15;
-  banner('심연 잠식', p.name, true, 1500);
-  sfx('omok');
+  if(!quiet){ banner('심연 잠식', p.name, true, 1500); sfx('omok'); }
   log('<span class="c">' + p.name + '의 이성이 무너졌다 — 심연 잠식.</span>');
   var targets = [];
   aliveEnemies().forEach(function(e){ targets.push({obj:e, foe:true}); });
@@ -3941,6 +4002,40 @@ function blackout(p){
     else { hitAlly(t.obj, 14, {pierceShield:true}); }
   }
   hitAlly(p, 8, {pierceShield:true});
+}
+
+/* ============================================================
+   강제 침식 — 0장 2판의 심연의 파동
+   · 도발 중인 기물(발타자르)을 먼저 삼키고, 없으면 발타자르 → 첫 아군
+   · SP를 실제로 -45까지 내려 화면에 보여준 뒤, 실제 ‘심연 잠식’ 상태로 넘긴다
+   ============================================================ */
+function corrodeTarget(){
+  var th = tauntHolder();
+  if(th) return th;
+  var b = getPiece('balthazar');
+  if(b && b.alive) return b;
+  var al = alivePieces();
+  return al[0] || null;
+}
+
+async function forceCorrosion(p){
+  if(!p || !p.alive) return;
+  p.sp = -45;
+  p.corrode = 2;
+  pushFx('pc-' + p.id, '-45 SP', 'sp');
+  pushPulse('pc-' + p.id, 'aura-corrupt', 980);
+  pushVfx('pc-' + p.id, 'corrupt', { size:72, delay:60, ay:0.46 });
+  log('<span class="c">강제 침식</span> — ' + p.name + '의 SP가 <b>-45</b>까지 끌어내려졌다.');
+  banner('강제 침식', p.name + ' · SP -45', true, 1500);
+  sfx('omok');
+  shakeScreen();
+  render();
+  await sleep(950);
+  blackout(p, true);          // 실제 침식 — 이성을 잃고 피아를 가리지 않고 휩쓴다
+  banner('심연 잠식', p.name + '의 이성이 무너졌다', true, 1400);
+  render();
+  tutorJump('corrode');
+  await sleep(700);
 }
 
 /* ---------- stones ---------- */
@@ -4079,6 +4174,29 @@ function drawCards(n){
   return got;
 }
 
+/* 0장 예정된 손패 — 안내가 가리키는 카드를 덱(또는 버림 더미)에서 집어 손패 앞에 세우고,
+   남은 자리만 평소처럼 뽑는다. 이미 없어진 카드(쓰러진 기물)는 건너뛰고 그만큼 정상 드로우로 채운다. */
+function drawScriptedHand(ids){
+  var placed = 0;
+  ids.forEach(function(id){
+    if(state.hand.length >= 8) return;
+    if(!CARDS[id] || !cardUsableNow(id)) return;
+    var at = state.draw.indexOf(id);
+    if(at >= 0){
+      state.draw.splice(at, 1);
+    } else {
+      at = state.discard.indexOf(id);
+      if(at < 0) return;            // 이미 손에 있거나 사라진 카드 — 중복해서 넣지 않는다
+      state.discard.splice(at, 1);
+    }
+    state.hand.push(id);
+    placed++;
+  });
+  var rest = handSize() - state.hand.length;
+  if(rest > 0) drawCards(rest);
+  return placed;
+}
+
 function gainMana(n){
   state.mana += n;
   pushFx('manaOrb', '+' + n, 'sp');
@@ -4213,6 +4331,7 @@ function beginPlayerTurn(first){
     if(p.weak > 0) p.weak--;
     if(p.vuln > 0) p.vuln--;
     if(p.taunt > 0) p.taunt--;
+    if(p.corrode > 0) p.corrode--;
     if(p.bleed > 0){
       p.hp = Math.max(1, p.hp - p.bleed);
       pushFx('pc-' + p.id, '-' + p.bleed, '');
@@ -4242,7 +4361,10 @@ function beginPlayerTurn(first){
 
   // 쓰러진 기물의 카드는 손패·덱에서 걷어내고, 고정 장수를 다시 뽑는다
   pruneDeadCards();
-  drawCards(handSize());
+  /* 0장 예정된 턴 — 이솔데의 안내가 가리키는 카드를 먼저 손에 쥐여준다 */
+  var scripted = tutorHandIds();
+  if(scripted) drawScriptedHand(scripted);
+  else drawCards(handSize());
   planIntents();
 
   if(first){
@@ -4347,6 +4469,8 @@ function planIntents(){
 
 /* 0장 잔해 — 자기 카드의 스킬을 순서대로 예고한다 */
 function planTutorial(e){
+  /* 0장 2판은 반드시 ‘심연의 파동’으로 문을 연다 — 아군 하나의 SP를 -45까지 끌어내리는 예고 */
+  if(e.key === 'fused' && !e.abyssDone) return [buildIntent(ENEMIES.fused.abyss, e)];
   var src = (ENEMIES[e.key] && ENEMIES[e.key].intents) || [];
   if(!src.length) return [];
   var idx = e.seq % src.length;
@@ -4411,6 +4535,21 @@ async function executeIntent(e, it){
     sfx('res');
     pushPulse('en-' + e.uid, 'charged', 700);
     pushVfx('en-' + e.uid, 'purify', { size:62, delay:20 });
+    return;
+  }
+
+  if(it.kind === 'corrode'){
+    /* 심연의 파동 — 예고 그대로 아군 하나의 SP를 -45까지 끌어내린다 */
+    e.abyssDone = 1;
+    var ct = corrodeTarget();
+    log('<b>' + e.name + '</b>의 <span class="c">' + it.name + '</span> — 판 아래에서 검은 물결이 밀려온다.');
+    pushPulse('en-' + e.uid, 'lunge-down', 440);
+    pushVfx('en-' + e.uid, 'corrupt', { size:76, delay:20 });
+    sfx('res');
+    render();
+    await sleep(420);
+    if(ct) await forceCorrosion(ct);
+    render();
     return;
   }
 
@@ -4571,7 +4710,7 @@ function startBattleNow(){
 
   state.party.forEach(function(p){
     p.shield = 0; p.stone = null; p.sp = 0; p.fwd = 0; p.promo = 0;
-    p.str = 0; p.vuln = 0; p.weak = 0; p.bleed = 0; p.flash = 0; p.taunt = 0;
+    p.str = 0; p.vuln = 0; p.weak = 0; p.bleed = 0; p.flash = 0; p.taunt = 0; p.corrode = 0;
     p.alive = p.hp > 0;
   });
 
@@ -4593,6 +4732,7 @@ function startBattleNow(){
   if(hasRelic('wall_fragment')) state.party.forEach(function(p){ if(p.alive) p.shield += 6; });
 
   showScreen('battle');
+  state.tutorMuted = false;
   tutorBegin();
   beginPlayerTurn(true);
 }
@@ -4602,6 +4742,7 @@ function showReward(){
   state.reward.takenRelic = null;
   state.reward.pendCard = null;
   state.reward.pendRelic = null;
+  rewardTipOff = false;
 
   var owned = {};
   state.run.deck.forEach(function(id){ owned[id] = (owned[id]||0)+1; });
@@ -4666,7 +4807,7 @@ function applyVictoryHeal(){
       p.hp = Math.min(max, p.hp + gain);
       report.push({ name:p.name, from:before, to:p.hp, max:max, revived:false });
     }
-    p.shield = 0; p.stone = null; p.taunt = 0; p.vuln = 0; p.weak = 0; p.bleed = 0;
+    p.shield = 0; p.stone = null; p.taunt = 0; p.vuln = 0; p.weak = 0; p.bleed = 0; p.corrode = 0;
   });
   return report;
 }
@@ -4848,6 +4989,7 @@ function intentKindOf(it){
   if(it.kind === 'guard') return 'guard';
   if(it.kind === 'charge') return 'charge';
   if(it.kind === 'omok') return 'omok';
+  if(it.kind === 'corrode') return 'corrode';
   return 'atk';
 }
 
@@ -4863,6 +5005,9 @@ function intentValueHtml(it, e){
   }
   if(it.kind === 'charge'){
     return '<svg width="10" height="10"><use href="#ic-crown"/></svg><span>공격 +2</span>';
+  }
+  if(it.kind === 'corrode'){
+    return '<svg width="10" height="10"><use href="#ic-skull"/></svg><span>SP ' + (it.sp || -45) + '</span><span class="i-tag">침식</span>';
   }
   if(it.kind === 'omok'){
     return '<svg width="10" height="10"><use href="#ic-skull"/></svg><span>' + intentDmg(e, it) + '</span><span class="i-tag">전체</span>';
@@ -4925,6 +5070,7 @@ function renderParty(){
     if(p.fwd > 0) badges += '<span class="mini-badge fwd">전진 ' + p.fwd + '</span>';
     if(p.promo > 0) badges += '<span class="mini-badge prm">승진 ' + p.promo + '</span>';
     if(p.taunt > 0) badges += '<span class="mini-badge taunt">도발 ' + p.taunt + '</span>';
+    if(p.corrode > 0) badges += '<span class="mini-badge corrupt">침식 <b>' + p.corrode + '</b></span>';
     if(p.bleed > 0) badges += '<span class="mini-badge bleed">출혈 ' + p.bleed + '</span>';
     if(p.vuln > 0) badges += '<span class="mini-badge vuln">취약</span>';
     if(p.weak > 0) badges += '<span class="mini-badge weak">약화</span>';
@@ -5122,6 +5268,8 @@ function allyStatusRows(u){
     desc:'영구히 공격 <b>+' + (3 * u.promo) + '</b>, 최대 HP <b>+' + (5 * u.promo) + '</b>. 더 이상 승진하지 않는 대신 전진은 <b>9</b>까지 쌓인다.' });
   if(u.taunt > 0) rows.push({ tone:'gold', ico:icoSvg('ic-taunt'), name:'도발', val:u.taunt + '턴',
     desc:'적의 <b>단일 공격이 모두 이 기물로 향한다</b>. 전체 공격(<b>[전체]</b>)과 오목 처형은 막지 못한다. 아군 턴이 시작될 때마다 1씩 줄어든다.' });
+  if(u.corrode > 0) rows.push({ tone:'bad', ico:icoSvg('ic-skull'), name:'침식', val:u.corrode + '턴',
+    desc:'SP가 <b>-45</b>에 닿아 심연이 스며든 상태. 이성을 잃어 <b>아군과 적을 가리지 않고</b> 휘두르고 자기도 다친다. 아그네스의 <b>돌 정화</b>나 SP 회복 카드로 SP를 올려 두면 다시 닿지 않는다.' });
   if(u.vuln > 0) rows.push({ tone:'bad', ico:icoSvg('ic-seal'), name:'취약', val:u.vuln + '턴',
     desc:'받는 피해가 <b>1.5배</b>가 된다. 아군 턴이 시작될 때마다 1씩 줄어든다.' });
   if(u.weak > 0) rows.push({ tone:'bad', ico:icoSvg('ic-odd'), name:'약화', val:u.weak + '턴',
@@ -5198,12 +5346,14 @@ function intentKindLabel(it){
   if(it.kind === 'guard') return '방어';
   if(it.kind === 'charge') return '강화';
   if(it.kind === 'omok') return '오목 처형';
+  if(it.kind === 'corrode') return '침식';
   if(it.aoe) return '전체 공격';
   return '공격';
 }
 
 function intentTargetLabel(e, it){
   if(it.kind === 'guard' || it.kind === 'charge') return '자신';
+  if(it.kind === 'corrode') return '도발 중인 아군 우선 · 없으면 발타자르';
   if(it.aoe || it.kind === 'omok') return '모든 아군 기물';
   var th = tauntHolder();
   if(th) return th.name + ' · 도발로 유도';
@@ -5223,6 +5373,10 @@ function intentDetailRows(e, it){
   } else if(it.kind === 'omok'){
     rows.push(['피해', intentDmg(e, it) + ' · 보호막 무시']);
     rows.push(['효과', '5목 판정 후 석주 낙하']);
+  } else if(it.kind === 'corrode'){
+    rows.push(['SP', (it.sp || -45) + ' · 심연 잠식']);
+    rows.push(['의미', 'SP가 -45에 닿으면 이성을 잃고 피아를 가리지 않고 휩쓴다']);
+    rows.push(['대처', '아그네스의 돌 정화 · SP 회복 카드로 미리 올려 둔다']);
   } else {
     var dmg = String(intentDmg(e, it));
     if(it.hits > 1) dmg += ' × ' + it.hits + '회';
@@ -5602,9 +5756,10 @@ var CHAPTER_RULES = {
       ['스킬 예고', '적 머리 위의 표식이 <b>다음 행동</b>이다. 숫자는 예상 피해, 방패는 보호막, 글자는 상태이상 생성이다.'],
       ['턴 종료', '할 일을 마쳤으면 <b>턴 종료</b>를 누른다. 적이 움직이고, 다음 턴에 마력이 다시 채워진다.'],
       ['상태창과 키워드', '적·아군의 <b>i</b> 표식을 누르면 상태창이 열린다. 카드를 <b>길게 누르거나 우클릭</b>하면 키워드 설명이 열린다.'],
-      ['잔해의 규칙', '0장의 적은 <b>돌을 놓지 않는다</b>. 그래서 이 장에서는 오목의 저주가 없다. 잔해를 쓰러뜨리면 성을 빠져나와 1장으로 간다.']
+      ['잔해의 규칙', '0장의 적은 <b>돌을 놓지 않는다</b>. 그래서 이 장에서는 오목의 저주가 없다. 잔해를 쓰러뜨리면 성을 빠져나와 1장으로 간다.'],
+      ['SP와 침식', 'SP는 <b>-45에서 +45</b>까지 오간다. 높을수록 위력과 치명타 확률이 오르고, <b>-45</b>에 닿으면 <b>심연 잠식</b> — 이성을 잃고 아군과 적을 가리지 않고 휘두르며 자기도 다친다. 2판의 뒤틀린 융합 기물은 <b>심연의 파동</b>으로 아군 하나의 SP를 -45까지 끌어내린다. 아그네스의 <b>돌 정화</b>나 SP를 올리는 카드로 미리 관리해라.']
     ],
-    kw:['마력','보호막','도발','취약','약화'],
+    kw:['마력','보호막','도발','취약','약화','SP','심연 잠식'],
     note:'여기서 배운 기본 전투는 <b>1장 《오목의 숲》</b>에서 오목의 저주 위에 그대로 겹쳐진다. 언제든 장 선택에서 다시 할 수 있다.'
   },
   1: {
@@ -5900,6 +6055,56 @@ function renderReward(){
   var nb = document.getElementById('btnNextStage');
   if(tut) nb.textContent = last ? '무너진 성을 떠난다' : '무너진 옥좌로';
   else nb.textContent = last ? '오목의 숲을 떠난다' : '숲의 더 깊은 곳으로';
+
+  renderRewardTip();
+}
+
+/* ---------- 0장 보상 안내 — 이솔데가 ‘카드 → 성유물’ 순서를 짚어 준다 ----------
+   보상 화면 흐름 안에 놓여 탭을 막지 않고, 지금 봐야 할 구역만 은은하게 짚는다. */
+var rewardTipOff = false;
+
+function renderRewardTip(){
+  var el = document.getElementById('rewardTip');
+  if(!el) return;
+  var secC = document.getElementById('secRewardCard');
+  var secR = document.getElementById('secRewardRelic');
+  if(secC) secC.classList.remove('point');
+  if(secR) secR.classList.remove('point');
+  if(state.chapter !== 0 || rewardTipOff){
+    el.classList.remove('on');
+    el.innerHTML = '';
+    return;
+  }
+  var r = state.reward;
+  var step = '1 / 2';
+  var tx;
+  var last = state.stage >= stageCount(state.chapter);
+  if(!r.takenCard){
+    tx = '<b>이계의 카드</b> — 카드를 한 장 눌러 고른 뒤, 아래 <b>선택 확인</b>을 눌러야 덱에 들어간다. '
+       + '<span class="rt-badge">NEW · 미등록</span>은 처음 보는 카드, <span class="rt-badge own">도감 등록됨</span>은 이미 도감에 오른 카드다.';
+    if(secC) secC.classList.add('point');
+  } else if(!r.takenRelic){
+    step = '2 / 2';
+    tx = '<b>성유물</b> — 하나를 골라 <b>선택 확인</b>을 누르면 이번 판 내내 장착된다. 판을 넘기기 전에 챙겨 두면 다음 판이 한결 수월해진다.';
+    if(secR) secR.classList.add('point');
+  } else {
+    step = '완료';
+    tx = '보상을 모두 챙겼다. 아래 <b>' + (last ? '무너진 성을 떠난다' : '무너진 옥좌로') + '</b>를 눌러 다음 판으로 가자.';
+  }
+  el.className = 'rtip on';
+  el.innerHTML =
+      '<span class="tt-face" aria-hidden="true"><svg viewBox="0 0 100 130"><use href="#pc-queen"/></svg></span>'
+    + '<span class="tt-body">'
+    +   '<span class="rt-head"><span class="tt-who">이솔데 · 보상 안내</span><span class="tt-n">' + step + '</span>'
+    +     '<button type="button" class="rt-x" data-rt="off" aria-label="보상 안내 끄기">✕</button></span>'
+    +   '<span class="rtx">' + tx + '</span>'
+    + '</span>';
+}
+
+function rewardTipOffNow(){
+  rewardTipOff = true;
+  sfx('click');
+  renderRewardTip();
 }
 
 function renderResult(){
@@ -6322,6 +6527,10 @@ function wire(){
   });
   document.getElementById('btnConfirmRelic').addEventListener('click', function(){ confirmRewardRelic(); });
   document.getElementById('btnNextStage').addEventListener('click', function(){ sfx('click'); nextStage(); });
+  var rtip = document.getElementById('rewardTip');
+  if(rtip) rtip.addEventListener('click', function(ev){
+    if(ev.target && ev.target.closest && ev.target.closest('[data-rt="off"]')) rewardTipOffNow();
+  });
 
   /* result */
   document.getElementById('btnRetry').addEventListener('click', function(){ sfx('click'); startRun(state.chapter); });
@@ -6676,6 +6885,8 @@ var STORY = {
     shots:[
       { who:'isolde',
         text:'저것은 룩과 기사가 한 몸에 녹아붙은 기물. 예고된 일격을 맞으면 아군이 약해진다.' },
+      { who:'isolde',
+        text:'그리고 놈의 첫 수는 심연의 파동 — 아군 하나의 정신을 -45까지 끌어내린다. 정신이 바닥에 닿으면 이성이 무너지니, 정화로 미리 붙잡아 두어라.' },
       { who:'balthazar',
         text:'내가 문이 되마. 도발로 놈의 칼을 받아내니, 그 틈에 베어라.' }
     ]
@@ -6967,11 +7178,13 @@ var TUTOR = {
       { t:'손패 카드 왼쪽 위의 숫자가 <b>코스트</b>다. 마력 구슬의 숫자만큼 한 턴에 쓸 수 있어.', wait:'play' },
       { t:'카드를 누르고 → 적을 누르면 시전된다. 적 머리 위의 표식이 <b>다음 행동</b>이야. 적의 <b>i</b>를 눌러 확인해 봐.', wait:'inspect' },
       { t:'할 일을 마쳤으면 <b>턴 종료</b>를 눌러. 적이 움직이고, 다음 턴에 마력이 다시 3이 된다.', wait:'endturn' },
-      { t:'두 번째 잔해다. 이번엔 남은 마력을 다 써서 마무리해 보자.', wait:null }
+      { t:'이번 턴엔 남은 마력을 다 써서 잔해를 마무리해 보자.', wait:null }
     ],
     2: [
-      { t:'저 기물은 <b>예고된 일격</b>과 <b>약화</b>를 쓴다. 발타자르의 <b>도발</b> 카드로 공격을 끌어와 아군을 지켜.', wait:'play' },
-      { t:'아그네스의 <b>버프</b>, 모르간의 <b>드로우</b>로 판을 벌려. 같은 계율 두 장이면 <b>공명</b>도 일어난다.', wait:'play' },
+      { t:'먼저 발타자르의 <b>성벽 세우기</b> — <b>도발</b>로 저 기물의 일격을 끌어와. 손패 맨 왼쪽에 있어.', wait:'play' },
+      { t:'이 기물의 다음 수는 <b>심연의 파동</b> — 아군 하나의 정신(SP)을 <b>-45</b>까지 끌어내려. 이름 오른쪽 숫자가 SP야. 손봐 둘 게 있으면 지금 쓰고, 턴 종료로 지켜봐.', wait:null },
+      { id:'corrode', warn:true, t:'봐 — <b>발타자르</b>의 SP가 <b>-45</b>에 닿아 <b>심연 잠식</b>이 터졌어. SP가 -45면 이성이 무너져 <b>아군까지</b> 휘두르고 자기도 다쳐. 아그네스의 <b>돌 정화</b>나 SP를 올리는 카드로 -45에 닿기 전에 관리해.', wait:'play' },
+      { t:'이제 <b>아그네스의 이단 심판</b>(버프)과 <b>모르간의 L자 도약</b>(드로우)으로 판을 벌려. 같은 계율 두 장이면 <b>공명</b>도 일어난다.', wait:'play' },
       { t:'아군을 누르면 상태창이 열린다. 카드를 <b>길게 누르면</b> 키워드 설명도 볼 수 있어.', wait:'inspect,hold' }
     ]
   }
@@ -6979,6 +7192,27 @@ var TUTOR = {
 
 var tutorState = null;
 var tutorTimer = null;
+
+/* 0장 고정 손패 — 이솔데의 안내가 가리키는 카드가 반드시 손에 들어오게 한다.
+   예정된 턴이 지나면 평소처럼 덱에서 뽑는다. */
+var TUTOR_HANDS = {
+  0: {
+    /* 1판 1턴 — 공격 카드 + 기본 방어: ‘코스트 → 시전 → 예고 → 턴 종료’를 그대로 따라할 수 있게 */
+    1: { 1: ['ed_thrust','ed_march','mo_lunge','ba_wall','ag_purify'] },
+    /* 2판 1턴 — 발타자르 도발(성벽 세우기) + 공격/보조 */
+    /* 2판 2턴 — 아그네스 버프 + 모르간 드로우 + 정화(SP) */
+    2: { 1: ['ba_wall','ba_bash','ed_thrust','mo_step','ag_judge'],
+         2: ['ag_judge','mo_step','ag_purify','ed_thrust','mo_lunge'] }
+  }
+};
+
+function tutorHandIds(){
+  if(state.chapter !== 0) return null;
+  var byStage = TUTOR_HANDS[0] && TUTOR_HANDS[0][state.stage];
+  if(!byStage) return null;
+  var ids = byStage[state.turn];
+  return (ids && ids.length) ? ids.slice() : null;
+}
 
 function tutorSteps(){
   if(state.chapter !== 0) return null;
@@ -7002,7 +7236,7 @@ function tutorBegin(){
 function tutorShow(){
   var tip = document.getElementById('tutorTip');
   if(!tip) return;
-  if(!tutorState){ tip.classList.remove('on'); tip.innerHTML = ''; return; }
+  if(!tutorState){ tip.classList.remove('on'); tip.classList.remove('warn'); tip.innerHTML = ''; return; }
   var st = tutorState.steps[tutorState.i];
   if(!st){ tutorHide(); return; }
   var last = tutorState.i >= tutorState.steps.length - 1;
@@ -7017,6 +7251,7 @@ function tutorShow(){
     +   '</span>'
     +   '<span class="tt-tx">' + st.t + '</span>'
     + '</span>';
+  if(st.warn) tip.classList.add('warn'); else tip.classList.remove('warn');
   tip.classList.add('on');
   var arena = document.querySelector('#battle .arena');
   if(arena){
@@ -7050,6 +7285,7 @@ function tutorNext(){ tutorAdvance(false); }
 function tutorOff(){
   sfx('click');
   toast('안내를 껐다');
+  state.tutorMuted = true;
   tutorHide();
 }
 
@@ -7057,7 +7293,7 @@ function tutorHide(){
   if(tutorTimer){ clearTimeout(tutorTimer); tutorTimer = null; }
   tutorState = null;
   var tip = document.getElementById('tutorTip');
-  if(tip){ tip.classList.remove('on'); tip.innerHTML = ''; }
+  if(tip){ tip.classList.remove('on'); tip.classList.remove('warn'); tip.innerHTML = ''; }
   var arena = document.querySelector('#battle .arena');
   if(arena){ arena.classList.remove('tut-on'); arena.style.paddingBottom = ''; }
 }
@@ -7069,10 +7305,23 @@ function tutorEvent(name){
   if(String(st.wait).split(',').indexOf(name) >= 0) tutorAdvance(true);
 }
 
+/* 사건이 터진 바로 그 순간, 보던 단계와 상관없이 그 안내를 앞세운다 (예: 강제 침식) */
+function tutorJump(id){
+  if(state.tutorMuted) return;
+  var steps = tutorSteps();
+  if(!steps || !steps.length) return;
+  var idx = -1;
+  for(var i=0;i<steps.length;i++){ if(steps[i].id === id){ idx = i; break; } }
+  if(idx < 0) return;
+  if(tutorTimer){ clearTimeout(tutorTimer); tutorTimer = null; }
+  tutorState = { steps: steps, i: idx };
+  tutorShow();
+}
+
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.0';
+var APP_VER = 'v2.1';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
