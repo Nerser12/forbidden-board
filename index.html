@@ -360,21 +360,47 @@ svg{display:block}
 .enemy.targetable .e-art{box-shadow:0 0 0 1px var(--gold),0 0 20px rgba(212,175,55,.45)}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}}
 
-.e-intents{display:flex;gap:3px;flex-wrap:wrap;justify-content:center;min-height:19px}
+.e-intents{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;min-height:19px}
 .intent{
-  display:inline-flex;align-items:center;gap:3px;
-  font-family:var(--mono);font-size:10px;line-height:1;
-  padding:3px 5px;border-radius:2px;
-  background:rgba(28,25,39,.94);border:1px solid rgba(194,69,60,.45);color:#f0d3ce;
-  box-shadow:0 2px 6px rgba(0,0,0,.5);
+  position:relative;display:flex;align-items:center;gap:5px;overflow:hidden;
+  line-height:1;padding:3px 6px 3px 8px;border-radius:2px;
+  background:linear-gradient(180deg,rgba(40,33,50,.97),rgba(19,16,28,.97));
+  box-shadow:inset 0 0 0 1px rgba(194,69,60,.30),0 2px 8px rgba(0,0,0,.55);
 }
-.intent.buff{border-color:rgba(212,175,55,.5);color:var(--gold-2)}
-.intent.heal{border-color:rgba(79,157,120,.55);color:#bfe6d2}
+.intent::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--crimson-2)}
+.intent .i-nm{
+  flex:1 1 auto;min-width:0;text-align:left;
+  font-family:var(--serif);font-size:10px;letter-spacing:.02em;color:#f6e2dc;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.intent .i-v{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;font-family:var(--mono);font-size:10px;color:#f0d3ce}
+.intent .i-v svg{opacity:.92}
+.intent .i-tag{font-family:var(--sans);font-size:8px;line-height:1.1;letter-spacing:.04em;color:#ffd2c7;background:rgba(163,29,50,.38);padding:1px 3px;border-radius:1px}
 .intent .st{width:10px;height:10px;border-radius:50%;display:inline-block;flex:0 0 auto}
 .intent .st.black{background:radial-gradient(circle at 35% 30%,#4a4556,#0d0b14 72%);border:1px solid #7d7690}
 .intent .st.white{background:radial-gradient(circle at 35% 30%,#fffdf6,#ccc4b2 78%);border:1px solid #ffffff}
+.intent.guard::before{background:#4f9d78}
+.intent.guard{box-shadow:inset 0 0 0 1px rgba(79,157,120,.30),0 2px 8px rgba(0,0,0,.55)}
+.intent.guard .i-nm{color:#cdeede}
+.intent.guard .i-v{color:#bfe6d2}
+.intent.charge::before{background:var(--gold)}
+.intent.charge{box-shadow:inset 0 0 0 1px rgba(212,175,55,.34),0 2px 8px rgba(0,0,0,.55)}
+.intent.charge .i-nm{color:var(--gold-2)}
+.intent.charge .i-v{color:var(--gold-2)}
+.intent.omok::before{background:#e2643f}
+.intent.omok{box-shadow:inset 0 0 0 1px rgba(226,100,63,.38),0 2px 8px rgba(0,0,0,.55)}
+.intent.omok .i-nm{color:#ffcbbd}
 .intent.warn{animation:intentPulse 1.1s ease-in-out infinite}
 @keyframes intentPulse{0%,100%{box-shadow:0 0 0 0 rgba(194,69,60,.0)}50%{box-shadow:0 0 12px 1px rgba(194,69,60,.55)}}
+
+/* small tap target that opens the unit status sheet */
+.u-info{
+  position:absolute;top:1px;right:1px;z-index:3;width:15px;height:15px;border-radius:50%;
+  display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:9px;line-height:1;
+  color:#cfc8db;background:rgba(11,10,16,.74);box-shadow:inset 0 0 0 1px rgba(212,175,55,.32);
+}
+.u-info:active{background:rgba(212,175,55,.24);color:#fff}
+.slot .u-info{position:static;width:12px;height:12px;font-size:7.5px;background:rgba(11,10,16,.55);box-shadow:inset 0 0 0 1px rgba(212,175,55,.24)}
 
 .e-art{
   position:relative;height:var(--art-h);width:100%;display:grid;place-items:center;
@@ -1005,6 +1031,80 @@ svg{display:block}
 .confirm-box.on{display:block}
 .confirm-box p{font-size:11.5px;color:#d8ccd2;line-height:1.6;margin-bottom:10px}
 .confirm-actions{display:flex;gap:8px}
+
+/* ============================================================
+   UNIT INSPECT (아군 · 적 상태창)
+   ============================================================ */
+.ui-hero{display:flex;gap:12px;align-items:flex-start;padding:2px 0 12px;border-bottom:1px solid rgba(212,175,55,.14)}
+.ui-portrait{
+  position:relative;flex:0 0 92px;height:118px;display:grid;place-items:center;border-radius:3px;
+  background:radial-gradient(ellipse at 50% 74%,rgba(163,29,50,.20),rgba(18,16,26,.9) 70%);
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.18);
+}
+.ui-portrait::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:2px;border-radius:2px;background:var(--pc,var(--gold));opacity:.6}
+.ui-portrait svg{height:100px;width:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.8))}
+.ui-portrait.enemy svg{height:96px}
+.ui-portrait.down{filter:grayscale(1) brightness(.6)}
+.ui-head{min-width:0;flex:1;padding-top:2px}
+.ui-kick{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--gold-dim)}
+.ui-name{font-family:var(--serif);font-size:20px;line-height:1.25;color:var(--ivory);margin-top:5px;word-break:keep-all}
+.ui-title{font-size:11px;color:#a9a2b5;margin-top:4px;word-break:keep-all}
+.ui-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ui-tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:var(--gold-2);border:1px solid rgba(212,175,55,.32);background:rgba(212,175,55,.07);padding:2px 5px;border-radius:2px}
+.ui-tag.dead{color:#e6a3ad;border-color:rgba(204,58,81,.5);background:rgba(163,29,50,.18)}
+.ui-gauges{margin-top:12px}
+.ui-gauge-top{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;color:var(--muted);margin-bottom:4px}
+.ui-gauge-top b{font-family:var(--mono);font-size:12px;color:var(--ivory)}
+.ui-gauge-bar{height:8px;border-radius:2px;background:#231e2f;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+.ui-gauge-bar > i{display:block;height:100%;transition:width .3s;background:linear-gradient(90deg,#7c1526,#c93a4f)}
+.ui-gauge-bar.sh > i{background:linear-gradient(90deg,#2f4d72,#6fa0d8)}
+.ui-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.ui-stat{display:flex;flex-direction:column;gap:3px;padding:7px 8px;border-radius:3px;background:rgba(28,25,39,.6);box-shadow:inset 0 0 0 1px rgba(212,175,55,.10)}
+.ui-stat .k{font-size:9px;color:var(--muted);letter-spacing:.08em}
+.ui-stat .v{font-family:var(--mono);font-size:14px;color:var(--ivory);line-height:1.15}
+.ui-stat .v.sh{color:#bcd8f6}
+.ui-stat .v.sp{color:#8fa9c9}
+.ui-stat .v.pos{color:#8ed3b0}
+.ui-stat .v.neg{color:#e08a96}
+.ui-stat .v.gold{color:var(--gold-2)}
+.ui-buffs{display:flex;flex-direction:column;gap:5px}
+.ui-buff{display:flex;gap:9px;padding:8px 9px;border-radius:3px;background:linear-gradient(160deg,rgba(30,26,42,.72),rgba(14,12,21,.8));box-shadow:inset 0 0 0 1px rgba(212,175,55,.12)}
+.ui-buff.bad{box-shadow:inset 0 0 0 1px rgba(204,58,81,.30);background:linear-gradient(160deg,rgba(42,24,32,.72),rgba(16,11,16,.82))}
+.ui-buff.good{box-shadow:inset 0 0 0 1px rgba(79,157,120,.30)}
+.ui-buff.gold{box-shadow:inset 0 0 0 1px rgba(212,175,55,.36)}
+.ui-buff.mark{box-shadow:inset 0 0 0 1px rgba(235,228,214,.22)}
+.ui-buff-ico{flex:0 0 24px;height:24px;display:grid;place-items:center;border-radius:2px;background:rgba(11,10,16,.72);color:var(--ivory-dim)}
+.ui-buff.bad .ui-buff-ico{color:#ff9aa6}
+.ui-buff.good .ui-buff-ico{color:#9fd8bb}
+.ui-buff.gold .ui-buff-ico{color:var(--gold-2)}
+.ui-buff-ico .ui-st{width:12px;height:12px;border-radius:50%;display:block}
+.ui-buff-ico .ui-st.black{background:radial-gradient(circle at 35% 30%,#4a4556,#0d0b14 72%);border:1px solid #7d7690}
+.ui-buff-ico .ui-st.white{background:radial-gradient(circle at 35% 30%,#fffdf6,#ccc4b2 78%);border:1px solid #fff}
+.ui-buff-body{min-width:0;flex:1}
+.ui-buff-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ui-buff-top b{font-family:var(--serif);font-weight:500;font-size:12.5px;color:var(--ivory);letter-spacing:.03em}
+.ui-buff-top i{font-style:normal;font-family:var(--mono);font-size:10.5px;color:var(--gold-2);flex:0 0 auto}
+.ui-buff-desc{font-size:10.5px;line-height:1.62;color:#a9a2b5;margin-top:3px;word-break:keep-all}
+.ui-buff-desc b{color:var(--ivory-dim);font-weight:500}
+.ui-empty{padding:14px 10px;text-align:center;font-size:11px;color:#7f7a8c;border-radius:3px;background:rgba(20,18,28,.6);box-shadow:inset 0 0 0 1px rgba(212,175,55,.08)}
+.ui-note{font-size:10.5px;line-height:1.7;color:#a9a2b5;word-break:keep-all;padding:9px 10px;border-radius:3px;background:rgba(20,18,28,.55);box-shadow:inset 0 0 0 1px rgba(212,175,55,.08)}
+.ui-note b{color:var(--ivory-dim);font-weight:500}
+.ui-note + .ui-note{margin-top:6px}
+.ui-intent{padding:9px 10px;border-radius:3px;margin-bottom:6px;background:linear-gradient(160deg,rgba(34,26,35,.75),rgba(15,12,20,.85));box-shadow:inset 0 0 0 1px rgba(194,69,60,.25);border-left:2px solid var(--crimson-2)}
+.ui-intent.guard{border-left-color:#4f9d78;box-shadow:inset 0 0 0 1px rgba(79,157,120,.25)}
+.ui-intent.charge{border-left-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(212,175,55,.30)}
+.ui-intent.omok{border-left-color:#e2643f;box-shadow:inset 0 0 0 1px rgba(226,100,63,.35)}
+.ui-intent-head{display:flex;align-items:center;gap:6px}
+.ui-intent-no{flex:0 0 auto;font-family:var(--mono);font-size:9px;font-weight:700;color:#0b0a10;background:var(--gold-2);border-radius:50%;width:14px;height:14px;display:grid;place-items:center}
+.ui-intent-head b{font-family:var(--serif);font-weight:500;font-size:13.5px;color:var(--ivory);letter-spacing:.02em;line-height:1.3}
+.ui-intent-kind{margin-left:auto;flex:0 0 auto;font-family:var(--mono);font-size:8.5px;color:#ffc9b8;letter-spacing:.06em;border:1px solid rgba(194,69,60,.35);padding:1px 4px;border-radius:2px}
+.ui-intent.guard .ui-intent-kind{color:#bfe6d2;border-color:rgba(79,157,120,.4)}
+.ui-intent.charge .ui-intent-kind{color:var(--gold-2);border-color:rgba(212,175,55,.4)}
+.ui-kv{display:flex;gap:8px;font-size:10.5px;line-height:1.6;margin-top:5px;color:#a9a2b5}
+.ui-kv > span{flex:0 0 42px;color:var(--gold-dim);font-family:var(--serif);letter-spacing:.04em}
+.ui-kv > b{font-weight:400;color:var(--ivory-dim);font-family:var(--mono);font-size:10.5px;min-width:0;word-break:keep-all}
+.ui-h4-row{display:flex;justify-content:space-between;align-items:baseline}
+.ui-h4-row > span{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--muted);text-transform:none}
 
 /* toast */
 #toast{
@@ -1862,6 +1962,17 @@ body.admin-on .admin-state{color:#ffd9a0}
       <button class="modal-close" id="deckClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
     </div>
     <div class="modal-body" id="deckBody"></div>
+  </div>
+</div>
+
+<!-- ============ UNIT INSPECT ============ -->
+<div class="modal" id="unitInspectModal" role="dialog" aria-label="유닛 정보">
+  <div class="modal-sheet ui-sheet">
+    <div class="modal-head">
+      <span class="modal-title">유닛 정보</span>
+      <button class="modal-close" id="unitInspectClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="unitInspectBody"></div>
   </div>
 </div>
 
@@ -3559,17 +3670,45 @@ function cardHtml(id, cls, attrs, extra){
     + '</div>';
 }
 
-function intentChip(it){
-  if(it.kind === 'guard') return '<span class="intent heal"><svg width="9" height="9"><use href="#ic-shield"/></svg>' + (it.shield||0) + '</span>';
-  if(it.kind === 'charge') return '<span class="intent buff"><svg width="9" height="9"><use href="#ic-crown"/></svg>강화</span>';
-  if(it.kind === 'omok') return '<span class="intent warn"><svg width="9" height="9"><use href="#ic-skull"/></svg>석주</span>';
-  var s = '<span class="intent' + (it.showDmg >= 12 ? ' warn' : '') + '">'
-    + '<svg width="9" height="9"><use href="#ic-sword"/></svg>'
-    + '<span>' + it.showDmg + (it.hits > 1 ? '×' + it.hits : '') + '</span>';
-  if(it.aoe) s += '<span style="font-size:8px;opacity:.75">전체</span>';
+function intentKindOf(it){
+  if(it.kind === 'guard') return 'guard';
+  if(it.kind === 'charge') return 'charge';
+  if(it.kind === 'omok') return 'omok';
+  return 'atk';
+}
+
+function intentDmg(e, it){
+  return (it.dmg || 0) + (e ? (e.str || 0) : 0);
+}
+
+function intentValueHtml(it, e){
+  if(it.kind === 'guard'){
+    var g = '<svg width="10" height="10"><use href="#ic-shield"/></svg><span>' + (it.shield||0) + '</span>';
+    if(it.heal) g += '<span class="i-tag">회복 +' + it.heal + '</span>';
+    return g;
+  }
+  if(it.kind === 'charge'){
+    return '<svg width="10" height="10"><use href="#ic-crown"/></svg><span>공격 +2</span>';
+  }
+  if(it.kind === 'omok'){
+    return '<svg width="10" height="10"><use href="#ic-skull"/></svg><span>' + intentDmg(e, it) + '</span><span class="i-tag">전체</span>';
+  }
+  var s = '<svg width="10" height="10"><use href="#ic-sword"/></svg>'
+    + '<span>' + intentDmg(e, it) + (it.hits > 1 ? '×' + it.hits : '') + '</span>';
+  if(it.aoe) s += '<span class="i-tag">전체</span>';
+  if(it.weak) s += '<span class="i-tag">약화</span>';
   if(it.stone) s += '<span class="st ' + it.stone + '"></span>';
-  s += '</span>';
   return s;
+}
+
+/* an enemy skill row: name first, then its icon and value, so the intent reads at a glance */
+function intentChip(it, e){
+  var k = intentKindOf(it);
+  var warn = (it.dmg && intentDmg(e, it) >= 12) ? ' warn' : '';
+  return '<div class="intent ' + k + warn + '">'
+    + '<span class="i-nm">' + it.name + '</span>'
+    + '<span class="i-v">' + intentValueHtml(it, e) + '</span>'
+    + '</div>';
 }
 
 function renderEnemies(){
@@ -3580,7 +3719,7 @@ function renderEnemies(){
   wrap.innerHTML = state.enemies.map(function(e){
     var pct = Math.max(0, Math.round(e.hp / e.maxHp * 100));
     var tgt = canTarget && e.alive ? ' targetable' : '';
-    var intents = e.alive && e.intents.length ? e.intents.map(intentChip).join('') : '';
+    var intents = e.alive && e.intents.length ? e.intents.map(function(it){ return intentChip(it, e); }).join('') : '';
     var meta = [];
     if(e.def) meta.push('<span style="color:#9fc0e8">방어 ' + e.def + '</span>');
     if(e.str > 0) meta.push('<span style="color:#ffb3a0">공격 +' + e.str + '</span>');
@@ -3588,7 +3727,7 @@ function renderEnemies(){
     if(e.vuln > 0) meta.push('<span style="color:#ffc9a0">취약 ' + e.vuln + '</span>');
     return '<div class="enemy ' + e.cls + (e.alive ? '' : ' dead') + tgt + '" data-e="' + e.uid + '" id="en-' + e.uid + '">'
       + '<div class="e-intents">' + intents + '</div>'
-      + '<div class="e-art"><svg viewBox="0 0 ' + (e.key==='hound'?'120 100':'120 130') + '"><use href="#' + e.svg + '"/></svg></div>'
+      + '<div class="e-art"><span class="u-info" data-inspect="enemy:' + e.uid + '" role="button" aria-label="상태 보기">i</span><svg viewBox="0 0 ' + (e.key==='hound'?'120 100':'120 130') + '"><use href="#' + e.svg + '"/></svg></div>'
       + '<div class="e-name">' + e.name + '</div>'
       + '<div class="e-bars">'
       +   '<div class="bar hp"><i style="width:' + pct + '%"></i><div class="txt">' + e.hp + ' / ' + e.maxHp + '</div></div>'
@@ -3620,6 +3759,7 @@ function renderParty(){
     return '<div class="slot' + (p.alive ? '' : ' dead') + (p.promo ? ' promoted' : '') + (pct <= 30 ? ' low' : '') + tgt + '"'
       + ' data-p="' + p.id + '" id="pc-' + p.id + '" style="--pc:' + p.color + '">'
       + '<div class="slot-top"><span class="stone-badge ' + (p.stone || '') + '"></span>'
+      +   '<span class="u-info" data-inspect="ally:' + p.id + '" role="button" aria-label="상태 보기">i</span>'
       +   (p.shield > 0 ? '<span class="shield-badge">' + p.shield + '</span>' : '')
       + '</div>'
       + '<div class="slot-art"><svg viewBox="0 0 100 130"><use href="#' + p.svg + '"/></svg></div>'
@@ -3713,7 +3853,247 @@ function render(){
   renderHand();
   renderMana();
   renderHint();
+  refreshInspect();
   flushFx();
+}
+
+/* ============================================================
+   UNIT INSPECT — 아군 · 적 상태창
+   ============================================================ */
+var inspectCur = null;
+
+function findEnemy(uid){
+  for(var i=0;i<state.enemies.length;i++) if(state.enemies[i].uid === uid) return state.enemies[i];
+  return null;
+}
+
+function icoSvg(id, size){
+  size = size || 14;
+  return '<svg width="' + size + '" height="' + size + '"><use href="#' + id + '"/></svg>';
+}
+
+function openUnitInspect(kind, id){
+  var body = document.getElementById('unitInspectBody');
+  if(!body) return;
+  var html = buildUnitInspect(kind, id);
+  if(!html) return;
+  inspectCur = { kind:kind, id:id };
+  body.innerHTML = html;
+  body.scrollTop = 0;
+  document.getElementById('unitInspectModal').classList.add('open');
+  sfx('click');
+}
+
+function closeUnitInspect(){
+  var m = document.getElementById('unitInspectModal');
+  if(m) m.classList.remove('open');
+  inspectCur = null;
+}
+
+function refreshInspect(){
+  if(!inspectCur) return;
+  var body = document.getElementById('unitInspectBody');
+  if(!body) return;
+  var html = buildUnitInspect(inspectCur.kind, inspectCur.id);
+  if(!html){ closeUnitInspect(); return; }
+  var top = body.scrollTop;
+  body.innerHTML = html;
+  body.scrollTop = top;
+}
+
+function openInspectFromAttr(attr){
+  if(!attr) return;
+  var i = attr.indexOf(':');
+  if(i < 0) return;
+  openUnitInspect(attr.slice(0, i), attr.slice(i + 1));
+}
+
+function statusRowHtml(r){
+  return '<div class="ui-buff ' + (r.tone || '') + '">'
+    + '<div class="ui-buff-ico">' + (r.ico || '') + '</div>'
+    + '<div class="ui-buff-body"><div class="ui-buff-top"><b>' + r.name + '</b>' + (r.val ? '<i>' + r.val + '</i>' : '') + '</div>'
+    + '<div class="ui-buff-desc">' + r.desc + '</div></div></div>';
+}
+
+function statusListHtml(rows){
+  if(!rows.length) return '<div class="ui-empty">현재 적용 중인 버프·디버프가 없습니다.</div>';
+  return '<div class="ui-buffs">' + rows.map(statusRowHtml).join('') + '</div>';
+}
+
+function allyStatusRows(u){
+  var rows = [];
+  if(u.stone){
+    var c = (u.stone === 'black') ? '흑' : '백';
+    rows.push({ tone:'mark', ico:'<span class="ui-st ' + u.stone + '"></span>', name:c + '돌 낙인', val:'1개',
+      desc:'기물의 칸에 놓인 ' + c + '돌. 판 위 <b>같은 색 돌이 5개</b> 이어지면 석주가 떨어져 모든 기물이 큰 피해를 받는다. 돌사냥개는 흑돌을 지닌 기물을 먼저 노린다.' });
+  }
+  if(u.shield > 0) rows.push({ tone:'good', ico:icoSvg('ic-shield'), name:'보호막', val:String(u.shield),
+    desc:'받는 피해를 먼저 흡수한다. 남은 보호막은 <b>다음 아군 턴</b>이 시작되면 사라진다.' });
+  if(u.str > 0) rows.push({ tone:'good', ico:icoSvg('ic-sword'), name:'공격력 증가', val:'+' + u.str,
+    desc:'이번 턴 모든 공격 피해에 <b>+' + u.str + '</b>. 턴이 바뀌면 사라진다.' });
+  if(u.fwd > 0) rows.push({ tone:'good', ico:icoSvg('ic-odd'), name:'전진', val:u.fwd + ' / 3',
+    desc:'공격할 때마다 쌓인다. <b>3</b>이 되면 승진한다. ‘최후의 한 걸음’은 전진 ×3의 추가 피해를 준다.' });
+  if(u.promo > 0) rows.push({ tone:'gold', ico:icoSvg('ic-crown'), name:'승진', val:'×' + u.promo,
+    desc:'영구히 공격 <b>+' + (4 * u.promo) + '</b>, 최대 HP <b>+' + (5 * u.promo) + '</b>.' });
+  if(u.vuln > 0) rows.push({ tone:'bad', ico:icoSvg('ic-seal'), name:'취약', val:u.vuln + '턴',
+    desc:'받는 피해가 <b>1.5배</b>가 된다. 아군 턴이 시작될 때마다 1씩 줄어든다.' });
+  if(u.weak > 0) rows.push({ tone:'bad', ico:icoSvg('ic-odd'), name:'약화', val:u.weak + '턴',
+    desc:'주는 피해가 <b>28%</b> 줄어든다. 아군 턴이 시작될 때마다 1씩 줄어든다.' });
+  if(u.bleed > 0) rows.push({ tone:'bad', ico:icoSvg('ic-flame'), name:'출혈', val:String(u.bleed),
+    desc:'아군 턴이 시작될 때 <b>' + u.bleed + '</b>의 피해를 받고 1 줄어든다. 출혈만으로는 쓰러지지 않는다.' });
+  if(u.id === 'agnes' && u.alive){
+    var w = (u.stance === 'white');
+    rows.push({ tone: w ? 'good' : 'bad', ico:icoSvg('ic-odd'), name: w ? '백의 칸' : '흑의 칸', val:'이번 턴',
+      desc: w ? '빛의 칸에 서 있다 — 아그네스의 회복량이 <b>1.45배</b>가 된다.'
+              : '어둠의 칸에 서 있다 — 아그네스가 거는 저주가 강해진다. <b>취약·약화 +1, 출혈 +2</b>.' });
+  }
+  return rows;
+}
+
+function enemyStatusRows(e){
+  var rows = [];
+  if(e.shield > 0) rows.push({ tone:'good', ico:icoSvg('ic-shield'), name:'보호막', val:String(e.shield),
+    desc:'받는 피해를 먼저 흡수한다. 적의 행동이 시작되면 사라진다.' });
+  if(e.str > 0) rows.push({ tone:'bad', ico:icoSvg('ic-sword'), name:'공격력 증가', val:'+' + e.str,
+    desc:'예정된 스킬의 피해에 <b>+' + e.str + '</b>이 더해진다. 사목의 선고로 +2씩 오르며 최대 +8.' });
+  if(e.vuln > 0) rows.push({ tone:'bad', ico:icoSvg('ic-seal'), name:'취약', val:e.vuln + '턴',
+    desc:'받는 피해가 <b>1.5배</b>가 된다. 턴이 시작될 때마다 1씩 줄어든다.' });
+  if(e.weak > 0) rows.push({ tone:'bad', ico:icoSvg('ic-odd'), name:'약화', val:e.weak + '턴',
+    desc:'주는 피해가 <b>28%</b> 줄어든다. 턴이 시작될 때마다 1씩 줄어든다.' });
+  if(e.bleed > 0) rows.push({ tone:'bad', ico:icoSvg('ic-flame'), name:'출혈', val:String(e.bleed),
+    desc:'턴이 시작될 때 <b>' + e.bleed + '</b>의 피해를 받고 1 줄어든다.' });
+  return rows;
+}
+
+function gaugeHtml(hp, max){
+  hp = Math.max(0, hp);
+  var pct = max > 0 ? Math.max(0, Math.min(100, Math.round(hp / max * 100))) : 0;
+  return '<div class="ui-gauge"><div class="ui-gauge-top"><span>HP</span><b>' + hp + ' / ' + max + '</b></div>'
+    + '<div class="ui-gauge-bar"><i style="width:' + pct + '%"></i></div></div>';
+}
+
+function buildUnitInspect(kind, id){
+  return kind === 'enemy' ? buildEnemyInspect(id) : buildAllyInspect(id);
+}
+
+function buildAllyInspect(id){
+  var u = getPiece(id);
+  if(!u) return null;
+  var d = PIECE_BY_ID[u.id];
+  var power = ownerPower(u);
+  var crit = critChanceOf(u, 0);
+  var html = '<div class="ui-hero">'
+    + '<div class="ui-portrait' + (u.alive ? '' : ' down') + '" style="--pc:' + d.color + '">'
+    +   '<svg viewBox="0 0 100 130"><use href="#' + d.svg + '"/></svg></div>'
+    + '<div class="ui-head">'
+    +   '<div class="ui-kick">아군 기물</div>'
+    +   '<div class="ui-name">' + d.name + '</div>'
+    +   '<div class="ui-title">' + d.title + '</div>'
+    +   '<div class="ui-tags"><span class="ui-tag">' + d.role + '</span>'
+    +     (u.alive ? '' : '<span class="ui-tag dead">쓰러짐</span>')
+    +   '</div>'
+    + '</div></div>';
+  html += '<div class="ui-gauges">' + gaugeHtml(u.hp, u.maxHp)
+    + '<div class="ui-stats">'
+    +   '<div class="ui-stat"><span class="k">보호막</span><span class="v sh">' + u.shield + '</span></div>'
+    +   '<div class="ui-stat"><span class="k">SP</span><span class="v sp ' + (u.sp > 0 ? 'pos' : (u.sp < 0 ? 'neg' : '')) + '">' + (u.sp > 0 ? '+' : '') + u.sp + '</span></div>'
+    +   '<div class="ui-stat"><span class="k">공격 보정</span><span class="v">+' + power + '</span></div>'
+    + '</div></div>';
+  html += '<h4>버프 · 디버프</h4>' + statusListHtml(allyStatusRows(u));
+  html += '<h4>패시브 · 특성</h4><div class="ui-note">' + d.passive + '</div>';
+  html += '<h4>SP · 심연</h4><div class="ui-note">SP가 높을수록 치명타율이 오르고 <b>SP 9당 공격 +1</b>이 된다. 지금 치명타율 <b>' + crit + '%</b>. SP가 <b>-45</b>에 닿으면 <b>심연 잠식</b> — 이성을 잃고 아군과 적을 가리지 않고 공격한다.</div>';
+  html += '<h4>판 규칙</h4><div class="ui-note">기물의 칸에 놓인 <b>같은 색 돌이 5개</b> 이어지면 <b>석주</b>가 떨어진다 — 모든 기물이 보호막을 무시하는 큰 피해를 받고 돌이 씻긴다. <b>4개</b>가 모이면 경고가 켜진다.</div>';
+  if(!u.alive) html += '<div class="ui-note" style="margin-top:8px;color:#d8a0aa">이 기물은 판에서 쓰러졌다. 다시 일으키기 전까지 이 기물의 카드는 펼칠 수 없다.</div>';
+  return html;
+}
+
+function intentKindLabel(it){
+  if(it.kind === 'guard') return '방어';
+  if(it.kind === 'charge') return '강화';
+  if(it.kind === 'omok') return '오목 처형';
+  if(it.aoe) return '전체 공격';
+  return '공격';
+}
+
+function intentTargetLabel(e, it){
+  if(it.kind === 'guard' || it.kind === 'charge') return '자신';
+  if(it.aoe || it.kind === 'omok') return '모든 아군 기물';
+  if(e.key === 'hound') return '흑돌을 지닌 기물 우선 · 없으면 무작위';
+  if(e.key === 'sentinel') return '무작위 · 45% 확률로 발타자르';
+  return '무작위 아군 1기물';
+}
+
+function intentDetailRows(e, it){
+  var rows = [['대상', intentTargetLabel(e, it)]];
+  if(it.kind === 'guard'){
+    rows.push(['보호막', '+' + (it.shield || 0)]);
+    if(it.heal) rows.push(['회복', 'HP +' + it.heal]);
+  } else if(it.kind === 'charge'){
+    rows.push(['효과', '공격력 +2 (영구)']);
+    rows.push(['의미', '이후 스킬의 피해가 2씩 무거워진다']);
+  } else if(it.kind === 'omok'){
+    rows.push(['피해', intentDmg(e, it) + ' · 보호막 무시']);
+    rows.push(['효과', '5목 판정 후 석주 낙하']);
+  } else {
+    var dmg = String(intentDmg(e, it));
+    if(it.hits > 1) dmg += ' × ' + it.hits + '회';
+    rows.push(['피해', dmg]);
+    if(it.weak) rows.push(['약화', it.weak + '턴 (주는 피해 28% 감소)']);
+  }
+  if(it.stone){
+    var nm = (it.stone === 'black') ? '흑돌' : (it.stone === 'white' ? '백돌' : '돌');
+    rows.push(['낙인', it.aoe ? (nm + ' 2개 · 무작위 기물') : (nm + ' 1개')]);
+  }
+  if(it.splash) rows.push(['연쇄', '옆 기물의 칸에도 흑돌 1개']);
+  return rows;
+}
+
+function intentCardHtml(e, it, idx, total){
+  var k = intentKindOf(it);
+  var rows = intentDetailRows(e, it);
+  return '<div class="ui-intent ' + k + '">'
+    + '<div class="ui-intent-head">'
+    +   (total > 1 ? '<span class="ui-intent-no">' + (idx + 1) + '</span>' : '')
+    +   '<b>' + it.name + '</b>'
+    +   '<span class="ui-intent-kind">' + intentKindLabel(it) + '</span>'
+    + '</div>'
+    + rows.map(function(r){ return '<div class="ui-kv"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>'; }).join('')
+    + '</div>';
+}
+
+function buildEnemyInspect(uid){
+  var e = findEnemy(uid);
+  if(!e) return null;
+  var d = ENEMIES[e.key];
+  var html = '<div class="ui-hero">'
+    + '<div class="ui-portrait enemy' + (e.alive ? '' : ' down') + '">'
+    +   '<svg viewBox="0 0 120 130"><use href="#' + d.svg + '"/></svg></div>'
+    + '<div class="ui-head">'
+    +   '<div class="ui-kick">적 기물</div>'
+    +   '<div class="ui-name">' + e.name + '</div>'
+    +   '<div class="ui-tags"><span class="ui-tag">' + (d.role || '일반') + '</span>'
+    +     (e.key === 'count' ? '<span class="ui-tag">턴당 2회 행동</span>' : '')
+    +     (e.alive ? '' : '<span class="ui-tag dead">쓰러짐</span>')
+    +   '</div>'
+    + '</div></div>';
+  html += '<div class="ui-gauges">' + gaugeHtml(e.hp, e.maxHp)
+    + '<div class="ui-stats">'
+    +   '<div class="ui-stat"><span class="k">방어</span><span class="v">' + e.def + '</span></div>'
+    +   '<div class="ui-stat"><span class="k">보호막</span><span class="v sh">' + e.shield + '</span></div>'
+    +   '<div class="ui-stat"><span class="k">공격 증가</span><span class="v ' + (e.str > 0 ? 'neg' : '') + '">+' + e.str + '</span></div>'
+    + '</div></div>';
+  html += '<h4 class="ui-h4-row">이번 턴 예정 스킬<span>턴 ' + state.turn + '</span></h4>';
+  if(!e.alive){
+    html += '<div class="ui-empty">쓰러진 적이다. 더 이상 행동하지 않는다.</div>';
+  } else if(!e.intents.length){
+    html += '<div class="ui-empty">예정된 행동이 없습니다.</div>';
+  } else {
+    html += e.intents.map(function(it, i){ return intentCardHtml(e, it, i, e.intents.length); }).join('');
+  }
+  html += '<h4>패턴 · 기믹</h4><div class="ui-note">' + d.passive + '</div>';
+  html += '<h4>버프 · 디버프</h4>' + statusListHtml(enemyStatusRows(e));
+  if(d.bio) html += '<h4>기록</h4><div class="ui-note">' + d.bio + '</div>';
+  return html;
 }
 
 /* ---------- fx ---------- */
@@ -4179,23 +4559,24 @@ function onHandTap(i){
 }
 
 function onEnemyTap(uid){
+  var e = findEnemy(uid);
+  if(!e) return;
+  if(state.sel === null){ openUnitInspect('enemy', uid); return; }
   if(state.busy || state.phase !== 'player') return;
-  if(state.sel === null){ toast('먼저 손패에서 카드를 고른다'); return; }
   var card = CARDS[state.hand[state.sel]];
   if(!card || cardTarget(card) !== 'enemy') return;
-  var e = null;
-  for(var i=0;i<state.enemies.length;i++) if(state.enemies[i].uid === uid) e = state.enemies[i];
-  if(!e || !e.alive) return;
+  if(!e.alive) return;
   playCard(state.sel, e);
 }
 
 function onPartyTap(pid){
+  var p = getPiece(pid);
+  if(!p) return;
+  if(state.sel === null){ openUnitInspect('ally', pid); return; }
   if(state.busy || state.phase !== 'player') return;
-  if(state.sel === null){ return; }
   var card = CARDS[state.hand[state.sel]];
   if(!card || cardTarget(card) !== 'ally') return;
-  var p = getPiece(pid);
-  if(!p || !p.alive) return;
+  if(!p.alive) return;
   playCard(state.sel, p);
 }
 
@@ -4260,6 +4641,8 @@ function wire(){
 
   /* enemies */
   document.getElementById('enemyZone').addEventListener('click', function(ev){
+    var inf = ev.target.closest ? ev.target.closest('[data-inspect]') : null;
+    if(inf){ openInspectFromAttr(inf.getAttribute('data-inspect')); return; }
     var t = ev.target;
     while(t && t !== this && !(t.getAttribute && t.getAttribute('data-e'))) t = t.parentNode;
     if(!t || t === this) return;
@@ -4268,6 +4651,8 @@ function wire(){
 
   /* party */
   document.getElementById('partyRow').addEventListener('click', function(ev){
+    var inf = ev.target.closest ? ev.target.closest('[data-inspect]') : null;
+    if(inf){ openInspectFromAttr(inf.getAttribute('data-inspect')); return; }
     var t = ev.target;
     while(t && t !== this && !(t.getAttribute && t.getAttribute('data-p'))) t = t.parentNode;
     if(!t || t === this) return;
@@ -4330,6 +4715,12 @@ function wire(){
 
   /* menu */
   document.getElementById('menuClose').addEventListener('click', closeMenu);
+
+  /* unit inspect */
+  document.getElementById('unitInspectClose').addEventListener('click', closeUnitInspect);
+  document.getElementById('unitInspectModal').addEventListener('click', function(ev){
+    if(ev.target === this) closeUnitInspect();
+  });
   document.getElementById('menuModal').addEventListener('click', function(ev){
     if(ev.target === this) closeMenu();
   });
