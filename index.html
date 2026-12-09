@@ -1446,6 +1446,93 @@ body.admin-on .admin-state{color:#ffd9a0}
 }
 
 /* ============================================================
+   v1.8 — 문의 접수(기록 보관소) · 관리자 문의함
+   ============================================================ */
+.rp-go.busy{opacity:.72;pointer-events:none}
+.rp-receipt{
+  display:none;align-items:center;gap:9px;margin-top:12px;padding:10px 12px;border-radius:3px;
+  background:linear-gradient(160deg,rgba(26,44,35,.8),rgba(10,19,14,.92));
+  box-shadow:inset 0 0 0 1px rgba(120,196,150,.36),0 0 16px rgba(79,157,120,.12);
+}
+.rp-receipt.on{display:flex}
+.rp-receipt-mark{
+  flex:0 0 auto;width:24px;height:24px;border-radius:2px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:12px;line-height:1;color:#e7f6ec;background:rgba(79,157,120,.92);
+  box-shadow:inset 0 0 0 1px rgba(206,255,224,.45);transform:rotate(-5deg);
+}
+.rp-receipt-tx{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rp-receipt-tx b{font-family:var(--serif);font-size:11.5px;font-weight:600;letter-spacing:.06em;color:#bdf0cf}
+.rp-receipt-tx i{font-style:normal;font-family:var(--mono);font-size:9px;color:#8fbfa2;word-break:break-all}
+
+/* 관리자 전용 입구 — GM99가 켜져 있을 때만 보인다 */
+.inbox-entry{display:none !important}
+body.admin-on button.inbox-entry,body.admin-on span.inbox-entry{display:inline !important}
+body.admin-on .menu-row.inbox-entry{display:flex !important}
+.admin-inbox{
+  display:none;align-items:center;gap:9px;width:100%;margin-top:9px;padding:10px 11px;border-radius:3px;
+  background:linear-gradient(160deg,rgba(34,28,46,.8),rgba(13,11,19,.9));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.28);text-align:left;
+}
+body.admin-on .admin-inbox{display:flex}
+.admin-inbox:active{transform:translateY(1px)}
+.admin-inbox .ai-ico{flex:0 0 auto;font-size:14px;line-height:1}
+.admin-inbox .ai-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.admin-inbox .ai-tx b{font-family:var(--serif);font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--gold-2)}
+.admin-inbox .ai-tx i{font-style:normal;font-size:9px;letter-spacing:.04em;color:#7d7788}
+.admin-inbox .ai-go{flex:0 0 auto;font-family:var(--mono);font-size:9px;color:var(--gold-dim)}
+
+/* 문의함 */
+.inbox-sheet{max-width:560px}
+.inbox-bar{display:flex;align-items:center;gap:6px;padding:0 10px;border-bottom:1px solid var(--line);flex:0 0 auto;min-width:0}
+.inbox-tabs{flex:1 1 auto;min-width:0;border-bottom:0}
+.inbox-tabs .tab i{font-style:normal;font-family:var(--mono);font-size:8.5px;color:#6c6679;margin-left:4px}
+.inbox-tabs .tab.on i{color:var(--gold-dim)}
+.inbox-refresh{
+  flex:0 0 auto;padding:6px 9px;border-radius:2px;font-family:var(--serif);font-size:10px;letter-spacing:.06em;
+  color:var(--gold-dim);background:rgba(21,19,30,.74);box-shadow:inset 0 0 0 1px rgba(212,175,55,.22);
+}
+.inbox-refresh:active{transform:translateY(1px)}
+.inbox-refresh.busy{opacity:.5;pointer-events:none}
+.inbox-body{padding-top:9px}
+.inbox-state{display:none;padding:24px 14px;text-align:center;font-size:10.5px;line-height:1.8;color:#8f8899;word-break:keep-all}
+.inbox-state.on{display:block}
+.inbox-state.err{color:#e0a3ad}
+.inbox-state .is-mark{display:block;margin-bottom:7px;font-family:var(--serif);font-size:22px;line-height:1;color:rgba(212,175,55,.4)}
+.iq{
+  position:relative;margin-bottom:9px;border-radius:4px;overflow:hidden;
+  background:linear-gradient(165deg,rgba(31,27,44,.78),rgba(12,10,18,.9));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.14);
+}
+.iq.done{opacity:.74}
+.iq-head{display:flex;align-items:center;gap:6px;padding:8px 10px 0;min-width:0}
+.iq-cat{flex:0 0 auto;padding:2px 6px;border-radius:2px;font-size:9px;letter-spacing:.04em;color:#ffd9c4;background:rgba(163,29,50,.34);box-shadow:inset 0 0 0 1px rgba(204,58,81,.42)}
+.iq-cat.suggest{color:#ffeab4;background:rgba(212,175,55,.18);box-shadow:inset 0 0 0 1px rgba(212,175,55,.42)}
+.iq-cat.etc{color:#cfd6e4;background:rgba(91,122,168,.24);box-shadow:inset 0 0 0 1px rgba(91,122,168,.45)}
+.iq-flag{flex:0 0 auto;padding:2px 6px;border-radius:2px;font-family:var(--serif);font-size:9px;letter-spacing:.08em;color:#ffd9a0;background:rgba(163,29,50,.22);box-shadow:inset 0 0 0 1px rgba(204,58,81,.5)}
+.iq.done .iq-flag{color:#bdf0cf;background:rgba(79,157,120,.18);box-shadow:inset 0 0 0 1px rgba(79,157,120,.5)}
+.iq-id{margin-left:auto;font-family:var(--mono);font-size:8.5px;color:#5f5a6d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iq-title{margin:7px 10px 0;font-family:var(--serif);font-size:12.5px;line-height:1.45;letter-spacing:.02em;color:var(--ivory);word-break:keep-all}
+.iq-text{margin:4px 10px 0;font-size:10.5px;line-height:1.7;color:#a9a2b5;word-break:keep-all}
+.iq-more{margin:2px 10px 0}
+.iq-more summary{list-style:none;cursor:pointer;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--gold-dim);padding:4px 0}
+.iq-more summary::-webkit-details-marker{display:none}
+.iq-more summary:before{content:"▸ ";color:rgba(212,175,55,.6)}
+.iq-more[open] summary:before{content:"▾ "}
+.iq-more pre{
+  margin:2px 0 0;padding:7px 8px;border-radius:2px;background:rgba(8,7,12,.78);
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.12);font-family:var(--mono);font-size:9px;line-height:1.65;
+  color:#9a93a8;white-space:pre-wrap;word-break:break-all;
+}
+.iq-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px 9px;margin-top:6px;border-top:1px solid rgba(212,175,55,.1)}
+.iq-when{flex:0 0 auto;font-family:var(--mono);font-size:8.5px;color:#6c6679}
+.iq-who{flex:1 1 80px;min-width:0;font-size:9px;color:#a9a2b5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.iq-act{flex:0 0 auto;margin-left:auto;display:flex;gap:5px}
+.iq-btn{padding:5px 10px;border-radius:2px;font-family:var(--serif);font-size:9.5px;letter-spacing:.06em;color:#ffeab4;background:linear-gradient(180deg,#3a1220,#1a0a12);box-shadow:inset 0 0 0 1px rgba(204,58,81,.55)}
+.iq.done .iq-btn{color:var(--ivory-dim);background:rgba(21,19,30,.8);box-shadow:inset 0 0 0 1px rgba(212,175,55,.24)}
+.iq-btn:active{transform:translateY(1px)}
+.iq-btn[disabled]{opacity:.45;pointer-events:none}
+
+/* ============================================================
    v1.7 — 카드 상세 · 고유 키워드 / 승진 연출 / 장별 규칙 / PC 확장
    ============================================================ */
 
@@ -2146,7 +2233,7 @@ body.admin-on .admin-state{color:#ffd9a0}
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.7.1</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.8</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -2156,6 +2243,8 @@ body.admin-on .admin-state{color:#ffd9a0}
       <span class="sep">·</span>
       <button class="foot-txt foot-admin" id="btnAdminHome" aria-label="관리자 모드">관리자</button>
       <span class="admin-flag" id="adminFlagHome">ADMIN ON</span>
+      <span class="sep inbox-entry" aria-hidden="true">·</span>
+      <button class="foot-txt foot-admin inbox-entry" id="btnInboxHome" aria-label="문의함">📬 문의함</button>
     </div>
   </div>
 </section>
@@ -2321,6 +2410,7 @@ body.admin-on .admin-state{color:#ffd9a0}
       <div class="menu-row" id="menuStory"><span>1장 스토리 다시 보기</span><span class="r">프롤로그 → 에필로그</span></div>
       <div class="menu-row" id="menuSound"><span>효과음</span><span class="r" id="menuSoundState">켜짐</span></div>
       <div class="menu-row" id="menuAdmin"><span>관리자 모드</span><span class="r" id="menuAdminState">꺼짐</span></div>
+      <div class="menu-row inbox-entry" id="menuInbox"><span>📬 문의함</span><span class="r" id="menuInboxState">접수 · 완료</span></div>
       <div class="menu-row" id="menuReport"><span>🐛 버그 · 문의 제보</span><span class="r">제보 · 건의</span></div>
       <div class="menu-row" id="menuRestart"><span style="color:#e08a96">원정 포기하고 처음부터</span><span class="r">런 초기화</span></div>
       <div class="menu-row" id="menuHome"><span>타이틀로 돌아가기</span><span class="r">홈</span></div>
@@ -2356,7 +2446,34 @@ body.admin-on .admin-state{color:#ffd9a0}
         <button class="btn admin-go" id="btnAdminOn">활성화</button>
         <button class="btn ghost" id="btnAdminOff" disabled>비활성화</button>
       </div>
+      <button type="button" class="admin-inbox" id="btnAdminInbox" aria-label="문의함 열기">
+        <span class="ai-ico" aria-hidden="true">📬</span>
+        <span class="ai-tx"><b>문의함</b><i>접수된 문의 · 완료 처리</i></span>
+        <span class="ai-go" aria-hidden="true">열기 ›</span>
+      </button>
       <div class="admin-hint">금단의 반상 · ADMIN ONLY</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN INBOX — 문의함 ============ -->
+<div class="modal" id="adminInboxModal" role="dialog" aria-label="문의함">
+  <div class="modal-sheet inbox-sheet">
+    <div class="modal-head">
+      <span class="modal-title">문의함</span>
+      <button class="modal-close" id="inboxClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="inbox-bar">
+      <div class="tabs inbox-tabs" id="inboxTabs" role="tablist" aria-label="문의 상태 필터">
+        <button type="button" class="tab on" data-filter="all" role="tab" aria-selected="true">전체<i id="inboxCntAll">0</i></button>
+        <button type="button" class="tab" data-filter="open" role="tab" aria-selected="false">접수<i id="inboxCntOpen">0</i></button>
+        <button type="button" class="tab" data-filter="done" role="tab" aria-selected="false">완료<i id="inboxCntDone">0</i></button>
+      </div>
+      <button type="button" class="inbox-refresh" id="inboxRefresh" aria-label="문의 목록 새로고침">↻ 새로고침</button>
+    </div>
+    <div class="modal-body inbox-body" id="inboxBody">
+      <div class="inbox-state" id="inboxState" role="status" aria-live="polite"></div>
+      <div class="inbox-list" id="inboxList"></div>
     </div>
   </div>
 </div>
@@ -2494,11 +2611,15 @@ body.admin-on .admin-state{color:#ffd9a0}
       </div>
 
       <div class="rp-actions">
-        <a class="rp-go" id="reportGitHub" href="https://github.com/Nerser12/forbidden-board/issues/new" target="_blank" rel="noopener">GitHub 이슈로 보내기 <span aria-hidden="true">↗</span></a>
+        <button type="button" class="rp-go" id="reportSend">📩 문의 보내기</button>
         <button type="button" class="rp-copy" id="reportCopy">제보 내용 복사</button>
       </div>
       <div class="rp-note" id="reportNote" role="status" aria-live="polite"></div>
-      <p class="rp-foot">GitHub 계정이 없어도 됩니다 — <b>제보 내용 복사</b>로 내용을 통째로 복사해 원하는 곳에 붙여 넣으세요. 기록은 <a class="rp-link" href="https://github.com/Nerser12/forbidden-board/issues" target="_blank" rel="noopener">forbidden-board 저장소</a>에 남습니다.</p>
+      <div class="rp-receipt" id="reportReceipt" role="status" aria-live="polite">
+        <span class="rp-receipt-mark" aria-hidden="true">受</span>
+        <span class="rp-receipt-tx"><b>✅ 문의가 접수되었습니다!</b><i id="reportReceiptNo">접수 번호 —</i></span>
+      </div>
+      <p class="rp-foot">접수된 문의는 기록관의 <b>문의함</b>에 차례로 쌓입니다. 이 화면에서 자동 전송이 막혀 있으면 <b>제보 내용 복사</b>로 내용을 통째로 복사하거나, 웹 버전 <a class="rp-link" href="https://nerser12.github.io/forbidden-board/">nerser12.github.io/forbidden-board</a>에서 보내 주세요.</p>
       <textarea class="rp-fallback" id="reportFallback" readonly aria-label="복사할 제보 내용"></textarea>
     </div>
   </div>
@@ -2889,6 +3010,7 @@ function setAdminMode(on){
   ADMIN_ON = !!on;
   LS.set(ADMIN_KEY, ADMIN_ON ? '1' : '0');
   refreshAdminUi();
+  if(!adminOn() && inboxOpen()) closeInbox();
   if(state && state.screen === 'battle' && state.party.length){
     if(!adminOn()) state.sel = null;
     render();
@@ -5758,22 +5880,57 @@ function wire(){
     if(!REPORT_CATS[cat]) return;
     REPORT_CAT = cat;
     sfx('select');
-    var pills = this.querySelectorAll('.rp-pill');
-    for(var i=0;i<pills.length;i++){
-      var on = pills[i].getAttribute('data-cat') === cat;
-      if(on) pills[i].classList.add('on'); else pills[i].classList.remove('on');
-      pills[i].setAttribute('aria-checked', on ? 'true' : 'false');
-    }
+    syncReportCats();
     reportNote('');
-    syncReportLink();
+    reportReceipt('');
   });
-  document.getElementById('reportBody').addEventListener('input', function(){ reportError(''); syncReportLink(); });
+  document.getElementById('reportBody').addEventListener('input', function(){ reportError(''); reportReceipt(''); });
   var rTitle = document.getElementById('reportTitle');
-  if(rTitle) rTitle.addEventListener('input', syncReportLink);
+  if(rTitle) rTitle.addEventListener('input', function(){ reportReceipt(''); });
   var rName = document.getElementById('reportName');
-  if(rName) rName.addEventListener('input', syncReportLink);
-  document.getElementById('reportGitHub').addEventListener('click', function(ev){ sfx('click'); sendReportToGitHub(ev); });
+  if(rName) rName.addEventListener('input', function(){ reportReceipt(''); });
+  document.getElementById('reportSend').addEventListener('click', function(){ sfx('click'); sendReport(); });
   document.getElementById('reportCopy').addEventListener('click', function(){ sfx('click'); copyReport(); });
+
+  /* admin inbox — 문의함 */
+  var btnAdminInbox = document.getElementById('btnAdminInbox');
+  if(btnAdminInbox) btnAdminInbox.addEventListener('click', function(){ sfx('click'); closeAdminModal(); openInbox(); });
+  var btnInboxHome = document.getElementById('btnInboxHome');
+  if(btnInboxHome) btnInboxHome.addEventListener('click', function(ev){
+    if(ev.stopPropagation) ev.stopPropagation();
+    sfx('click');
+    openInbox();
+  });
+  document.getElementById('menuInbox').addEventListener('click', function(){
+    sfx('click');
+    closeMenu();
+    openInbox();
+  });
+  document.getElementById('inboxClose').addEventListener('click', function(){ sfx('click'); closeInbox(); });
+  document.getElementById('adminInboxModal').addEventListener('click', function(ev){
+    if(ev.target === this) closeInbox();
+  });
+  document.getElementById('inboxRefresh').addEventListener('click', function(){ sfx('click'); inboxLoad(); });
+  document.getElementById('inboxTabs').addEventListener('click', function(ev){
+    var t = ev.target;
+    while(t && t !== this && !(t.getAttribute && t.getAttribute('data-filter'))) t = t.parentNode;
+    if(!t || t === this) return;
+    var f = t.getAttribute('data-filter');
+    if(f !== 'all' && f !== 'open' && f !== 'done') return;
+    if(INBOX.filter === f) return;
+    INBOX.filter = f;
+    sfx('select');
+    inboxSyncTabs();
+    inboxRender();
+  });
+  document.getElementById('inboxList').addEventListener('click', function(ev){
+    var t = ev.target;
+    while(t && t !== this && !(t.getAttribute && t.getAttribute('data-act'))) t = t.parentNode;
+    if(!t || t === this) return;
+    if(t.getAttribute('data-act') !== 'toggle') return;
+    sfx('click');
+    inboxResolve(t.getAttribute('data-id'), t);
+  });
 
   /* story cutscene */
   var storyModal = document.getElementById('storyModal');
@@ -5791,6 +5948,7 @@ function wire(){
     });
   }
   document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && inboxOpen()){ closeInbox(); return; }
     if(ev.key === 'Escape' && cardInspectOpen()){ closeCardInspect(); return; }
     if(!storyState) return;
     if(ev.key === 'Escape'){ storySkip(); }
@@ -6018,8 +6176,8 @@ function storyReplayChapterOne(){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v1.7.1';
-var REPORT_URL = 'https://github.com/Nerser12/forbidden-board';
+var APP_VER = 'v1.8';
+var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
   bug:     { label:'버그 제보',   emoji:'🐛', kind:'버그' },
@@ -6128,17 +6286,142 @@ function buildReport(){
   };
 }
 
-function reportIssueUrl(r){
-  return REPORT_URL + '/issues/new?title=' + encodeURIComponent(r.issueTitle) +
-    '&body=' + encodeURIComponent(r.text);
+/* ---------- 문의 접수 — Google Apps Script 기록관 ----------
+   기록관 규약: POST JSON {category,title,body,contact,meta} → {ok:true,id}
+   Content-Type 은 text/plain (CORS 프리플라이트 없이 보내려고), 응답은 JSON. */
+function reportApiBlockedView(){
+  /* 앱 안의 미니앱 화면(file:, about:, pickle: …)에서는 바깥 네트워크가 막혀 있다 */
+  var p = '';
+  try{ p = String(location.protocol || ''); }catch(e){ p = ''; }
+  return p !== 'http:' && p !== 'https:';
 }
 
-/* 주소를 새 탭 링크(a href)로 유지한다 — 미니앱에서는 <a href> 만이 밖으로 나간다 */
-function syncReportLink(){
-  var a = document.getElementById('reportGitHub');
-  if(!a) return;
+function reportMetaText(){
+  var rows = reportContextRows();
+  var out = [];
+  for(var i=0;i<rows.length;i++) out.push(rows[i][0] + ': ' + rows[i][1]);
+  return out.join(' · ');
+}
+
+function reportPayload(){
   var r = buildReport();
-  a.setAttribute('href', r.body ? reportIssueUrl(r) : (REPORT_URL + '/issues/new'));
+  return {
+    category: r.cat.kind,
+    title: r.headline,
+    body: r.body,
+    contact: r.who,
+    meta: reportMetaText()
+  };
+}
+
+/* 유형 고르개를 현재 REPORT_CAT에 맞춘다 */
+function syncReportCats(){
+  var box = document.getElementById('reportCats');
+  if(!box) return;
+  var pills = box.querySelectorAll('.rp-pill');
+  for(var i=0;i<pills.length;i++){
+    var on = pills[i].getAttribute('data-cat') === REPORT_CAT;
+    if(on) pills[i].classList.add('on'); else pills[i].classList.remove('on');
+    pills[i].setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+}
+
+function reportReceipt(id){
+  var box = document.getElementById('reportReceipt');
+  var no = document.getElementById('reportReceiptNo');
+  if(no) no.textContent = id ? ('접수 번호 ' + id) : '접수 번호 —';
+  if(box){ if(id) box.classList.add('on'); else box.classList.remove('on'); }
+}
+
+/* 결과 문구가 버튼 아래에 있어 화면 밖으로 밀릴 수 있다 — 결과 자리로 스크롤해 준다 */
+function reportReveal(){
+  var body = document.querySelector('#reportModal .report-body');
+  if(!body) return;
+  if(body.scrollHeight <= body.clientHeight + 4) return;
+  try{ body.scrollTop = body.scrollHeight; }catch(e){}
+}
+
+var reportBusy = false;
+
+function reportSendFinish(ok, data, why){
+  reportBusy = false;
+  var btn = document.getElementById('reportSend');
+  if(btn){ btn.disabled = false; btn.classList.remove('busy'); btn.textContent = '📩 문의 보내기'; }
+  if(ok){
+    sfx('res');
+    reportError('');
+    reportReceipt(data && data.id ? String(data.id) : '접수됨');
+    reportNote('기록관에게 전달되었습니다. 관리자 모드 → 📬 문의함에서 확인할 수 있습니다.');
+    var t = document.getElementById('reportTitle'); if(t) t.value = '';
+    var b = document.getElementById('reportBody'); if(b) b.value = '';
+    var n = document.getElementById('reportName'); if(n) n.value = '';
+    var fb = document.getElementById('reportFallback'); if(fb){ fb.value = ''; fb.classList.remove('on'); }
+    REPORT_CAT = 'bug';
+    syncReportCats();
+    reportReveal();
+    return;
+  }
+  sfx('click');
+  reportReceipt('');
+  var keep = buildReport();
+  if(reportApiBlockedView()){
+    reportNote('이 화면에서는 바로 보내는 것이 막혀 있어요 — 앱 안에서 열린 화면이라 외부 전송이 제한됩니다. 아래 ‘제보 내용 복사’로 내용을 복사해 웹 버전(nerser12.github.io/forbidden-board)에서 보내 주세요.', true);
+  } else {
+    reportNote('문의를 보내지 못했어요' + (why ? ' (' + why + ')' : '') + '. 잠시 후 다시 보내 보시고, 계속 안 되면 앱 안에서 연 화면은 바깥 전송이 막혀 있을 수 있으니 웹 버전(nerser12.github.io/forbidden-board)에서 보내거나 ‘제보 내용 복사’로 보내 주세요.', true);
+  }
+  /* 입력한 내용을 잃지 않게 복사용 칸에 그대로 남겨 둔다 */
+  if(keep && keep.body) rpShowFallback(keep.text, true);
+  reportReveal();
+}
+
+function sendReport(){
+  if(reportBusy) return;
+  var r = buildReport();
+  if(!r.body){ reportError('내용을 간단히 입력해 주세요.'); return; }
+  reportError('');
+  renderReportContext();
+  var btn = document.getElementById('reportSend');
+  reportBusy = true;
+  if(btn){ btn.disabled = true; btn.classList.add('busy'); btn.textContent = '전송 중...'; }
+  reportReceipt('');
+  reportNote('기록관에게 전달하는 중…');
+  var settled = false;
+  var watchdog = null;
+  var done = function(ok, data, why){
+    if(settled) return;
+    settled = true;
+    if(watchdog) clearTimeout(watchdog);
+    reportSendFinish(ok, data, why);
+  };
+  watchdog = setTimeout(function(){ done(false, null, '응답 없음'); }, 20000);
+  var req;
+  try{
+    req = fetch(INQUIRY_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(reportPayload()),
+      cache: 'no-store',
+      redirect: 'follow'
+    });
+  }catch(e){
+    done(false, null, '요청 실패');
+    return;
+  }
+  if(!req || typeof req.then !== 'function'){
+    done(false, null, '전송 미지원');
+    return;
+  }
+  req.then(function(res){
+    if(!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
+    return res.text();
+  }).then(function(txt){
+    var data = null;
+    try{ data = JSON.parse(txt); }catch(e){ data = null; }
+    if(!data || data.ok !== true) throw new Error('응답 형식');
+    done(true, data);
+  }).catch(function(err){
+    done(false, null, err && err.message ? err.message : '전송 실패');
+  });
 }
 
 function rpLegacyCopy(text){
@@ -6189,31 +6472,21 @@ function rpShowFallback(text, quiet){
 
 function openReport(){
   renderReportContext();
-  syncReportLink();
+  syncReportCats();
   reportError('');
   reportNote('');
+  reportReceipt('');
   var ta = document.getElementById('reportFallback');
-  if(ta) ta.classList.remove('on');
+  if(ta){ ta.value = ''; ta.classList.remove('on'); }
   var btn = document.getElementById('reportCopy');
   if(btn){ btn.classList.remove('done'); btn.textContent = '제보 내용 복사'; }
+  var send = document.getElementById('reportSend');
+  if(send && !reportBusy){ send.disabled = false; send.classList.remove('busy'); send.textContent = '📩 문의 보내기'; }
   document.getElementById('reportModal').classList.add('open');
 }
 
 function closeReport(){
   document.getElementById('reportModal').classList.remove('open');
-}
-
-function sendReportToGitHub(ev){
-  var r = buildReport();
-  if(!r.body){
-    if(ev && ev.preventDefault) ev.preventDefault();
-    reportError('내용을 간단히 입력해 주세요.');
-    return;
-  }
-  reportError('');
-  renderReportContext();
-  syncReportLink();
-  reportNote('GitHub 이슈 작성 화면이 열립니다. 내용이 채워지지 않았다면 ‘제보 내용 복사’로 붙여 넣으세요.');
 }
 
 function copyReport(){
@@ -6240,6 +6513,244 @@ function copyReport(){
       reportNote('이 브라우저에서는 자동 복사가 막혔어요. 아래 내용을 길게 눌러 복사해 주세요.', true);
     }
   });
+}
+
+/* ============================================================
+   21c. ADMIN INBOX — 문의함 (Google Apps Script 기록관)
+   기록관 규약: GET → {ok:true, items:[{id, createdAt, category, title, body, contact, meta, status}]}
+                GET ?action=resolve&id=…&status=접수|완료 → {ok:true}
+   관리자 모드(GM99)가 켜져 있을 때만 열린다.
+   ============================================================ */
+var INBOX = { items: [], filter: 'all', phase: 'idle', error: '', loading: false };
+
+function inboxEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[c];
+  });
+}
+
+function inboxIsDone(it){
+  return String((it && it.status) || '') === '완료';
+}
+
+/* 시트에 쌓인 category 문자열을 배지로 — 정해지지 않은 값도 그대로 보여 준다 */
+function inboxCatOf(cat){
+  var s = String(cat || '').trim();
+  if(/버그|bug/i.test(s)) return { emoji:'🐛', name:'버그', cls:'bug' };
+  if(/건의|제안|suggest|밸런스|balance/i.test(s)) return { emoji:'💡', name:'건의', cls:'suggest' };
+  if(/문의|기타|etc|질문/i.test(s)) return { emoji:'❓', name:'문의', cls:'etc' };
+  return { emoji:'❓', name: s || '문의', cls:'etc' };
+}
+
+function inboxWhen(v){
+  if(v === null || v === undefined || v === '') return '—';
+  var d;
+  if(Object.prototype.toString.call(v) === '[object Date]') d = v;
+  else d = new Date(String(v));
+  if(!d || isNaN(d.getTime())) return String(v);
+  var p = function(n){ return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) + ' ' +
+    p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+function inboxFailText(){
+  if(reportApiBlockedView()){
+    return '이 화면(앱 안에서 열린 미니앱)에서는 외부 네트워크가 막혀 있어 문의함을 불러올 수 없습니다.<br>웹 버전 nerser12.github.io/forbidden-board 에서 열어 주세요.';
+  }
+  return '문의함을 불러오지 못했습니다.<br>앱 안에서 연 화면은 바깥 네트워크가 막혀 목록을 못 읽을 수 있습니다 — 웹 버전 nerser12.github.io/forbidden-board 에서 열어 보시고, 웹에서도 안 되면 잠시 후 ‘새로고침’을 눌러 주세요.';
+}
+
+function inboxItemHtml(it){
+  var cat = inboxCatOf(it.category);
+  var done = inboxIsDone(it);
+  var id = String(it.id == null ? '' : it.id);
+  var title = String(it.title || '').trim();
+  var body = String(it.body || '').trim();
+  var who = String(it.contact || '').trim();
+  var meta = String(it.meta || '').trim();
+  var h = '<article class="iq' + (done ? ' done' : '') + '" data-id="' + inboxEsc(id) + '">';
+  h += '<div class="iq-head">';
+  h += '<span class="iq-cat ' + cat.cls + '">' + cat.emoji + ' ' + inboxEsc(cat.name) + '</span>';
+  h += '<span class="iq-flag">' + (done ? '완료' : '접수') + '</span>';
+  h += '<span class="iq-id">' + inboxEsc(id) + '</span>';
+  h += '</div>';
+  if(title) h += '<p class="iq-title">' + inboxEsc(title) + '</p>';
+  h += '<p class="iq-text">' + (body ? inboxEsc(body).replace(/\n/g, '<br>') : '내용 없음') + '</p>';
+  if(meta) h += '<details class="iq-more"><summary>자동 첨부 정보</summary><pre>' + inboxEsc(meta) + '</pre></details>';
+  h += '<div class="iq-foot">';
+  h += '<span class="iq-when">' + inboxEsc(inboxWhen(it.createdAt)) + '</span>';
+  h += '<span class="iq-who">' + (who ? inboxEsc(who) : '익명') + '</span>';
+  h += '<span class="iq-act"><button type="button" class="iq-btn" data-act="toggle" data-id="' + inboxEsc(id) + '">' +
+       (done ? '재열기' : '완료 처리') + '</button></span>';
+  h += '</div></article>';
+  return h;
+}
+
+function inboxCounts(){
+  var all = INBOX.items.length, done = 0;
+  for(var i=0;i<INBOX.items.length;i++){ if(inboxIsDone(INBOX.items[i])) done++; }
+  return { all: all, open: all - done, done: done };
+}
+
+function inboxRender(){
+  var list = document.getElementById('inboxList');
+  var state = document.getElementById('inboxState');
+  if(!list || !state) return;
+  var c = inboxCounts();
+  var put = function(id, v){ var e = document.getElementById(id); if(e) e.textContent = String(v); };
+  put('inboxCntAll', c.all); put('inboxCntOpen', c.open); put('inboxCntDone', c.done);
+  var ms = document.getElementById('menuInboxState');
+  if(ms) ms.textContent = c.all ? (c.open + '건 접수 · ' + c.done + '건 완료') : '접수 · 완료';
+
+  if(INBOX.phase === 'loading'){
+    list.innerHTML = '';
+    state.className = 'inbox-state on';
+    state.innerHTML = '<span class="is-mark">記</span>문의를 불러오는 중…';
+    return;
+  }
+  if(INBOX.phase === 'error'){
+    list.innerHTML = '';
+    state.className = 'inbox-state on err';
+    state.innerHTML = '<span class="is-mark">!</span>' + inboxFailText();
+    return;
+  }
+  var rows = [];
+  for(var i=0;i<INBOX.items.length;i++){
+    var it = INBOX.items[i];
+    if(INBOX.filter === 'open' && inboxIsDone(it)) continue;
+    if(INBOX.filter === 'done' && !inboxIsDone(it)) continue;
+    rows.push(it);
+  }
+  if(!rows.length){
+    list.innerHTML = '';
+    state.className = 'inbox-state on';
+    state.innerHTML = '<span class="is-mark">空</span>' +
+      (INBOX.items.length ? '이 상태의 문의가 없습니다.' : '접수된 문의가 없습니다.');
+    return;
+  }
+  state.className = 'inbox-state';
+  state.innerHTML = '';
+  var h = '';
+  for(var k=0;k<rows.length;k++) h += inboxItemHtml(rows[k]);
+  list.innerHTML = h;
+}
+
+function inboxLoad(){
+  if(INBOX.loading) return;
+  INBOX.loading = true;
+  if(!INBOX.items.length) INBOX.phase = 'loading';
+  var btn = document.getElementById('inboxRefresh');
+  if(btn) btn.classList.add('busy');
+  inboxRender();
+  var fin = function(){ INBOX.loading = false; if(btn) btn.classList.remove('busy'); };
+  var okShape = function(d){
+    return d && d.ok === true && Object.prototype.toString.call(d.items) === '[object Array]';
+  };
+  var req;
+  try{
+    req = fetch(INQUIRY_API + '?t=' + new Date().getTime(), {
+      method: 'GET', cache: 'no-store', redirect: 'follow'
+    });
+  }catch(e){
+    fin(); INBOX.phase = 'error'; inboxRender(); return;
+  }
+  if(!req || typeof req.then !== 'function'){
+    fin(); INBOX.phase = 'error'; inboxRender(); return;
+  }
+  req.then(function(res){
+    if(!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
+    return res.text();
+  }).then(function(txt){
+    var d = null;
+    try{ d = JSON.parse(txt); }catch(e){ d = null; }
+    if(!okShape(d)) throw new Error('응답 형식');
+    fin();
+    INBOX.items = d.items;
+    INBOX.phase = 'ready';
+    INBOX.error = '';
+    inboxRender();
+  }).catch(function(){
+    fin();
+    INBOX.phase = 'error';
+    INBOX.error = inboxFailText();
+    inboxRender();
+  });
+}
+
+/* 완료 처리 / 재열기 — 시트의 상태 열을 바꾸고 목록을 다시 읽는다 */
+function inboxResolve(id, btn){
+  var it = null;
+  for(var i=0;i<INBOX.items.length;i++){
+    if(String(INBOX.items[i].id) === String(id)){ it = INBOX.items[i]; break; }
+  }
+  if(!it) return;
+  var next = inboxIsDone(it) ? '접수' : '완료';
+  if(btn) btn.disabled = true;
+  var fin = function(ok){
+    if(btn) btn.disabled = false;
+    if(ok){
+      it.status = next;
+      INBOX.phase = 'ready';
+      INBOX.error = '';
+      inboxRender();
+      sfx('res');
+      toast(next === '완료' ? '문의를 완료로 표시했습니다.' : '문의를 다시 접수 상태로 열었습니다.');
+      /* 시트에 실제로 적혔는지 한 번 더 확인 */
+      setTimeout(inboxLoad, 900);
+    } else {
+      sfx('click');
+      toast('상태를 바꾸지 못했습니다 — 목록을 다시 불러옵니다.');
+      setTimeout(inboxLoad, 300);
+    }
+  };
+  var req;
+  try{
+    req = fetch(INQUIRY_API + '?action=resolve&id=' + encodeURIComponent(it.id) +
+      '&status=' + encodeURIComponent(next), { method:'GET', cache:'no-store', redirect:'follow' });
+  }catch(e){ fin(false); return; }
+  if(!req || typeof req.then !== 'function'){ fin(false); return; }
+  req.then(function(res){
+    if(!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
+    return res.text();
+  }).then(function(txt){
+    var d = null;
+    try{ d = JSON.parse(txt); }catch(e){ d = null; }
+    fin(!!(d && d.ok === true));
+  }).catch(function(){ fin(false); });
+}
+
+function inboxSyncTabs(){
+  var box = document.getElementById('inboxTabs');
+  if(!box) return;
+  var tabs = box.querySelectorAll('.tab');
+  for(var i=0;i<tabs.length;i++){
+    var on = tabs[i].getAttribute('data-filter') === INBOX.filter;
+    if(on) tabs[i].classList.add('on'); else tabs[i].classList.remove('on');
+    tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+  }
+}
+
+function inboxOpen(){
+  var m = document.getElementById('adminInboxModal');
+  return !!(m && m.classList.contains('open'));
+}
+
+function openInbox(){
+  if(!adminOn()){
+    toast('관리자 모드(GM99)를 켜면 문의함이 열립니다.');
+    return;
+  }
+  INBOX.filter = 'all';
+  inboxSyncTabs();
+  var m = document.getElementById('adminInboxModal');
+  if(m) m.classList.add('open');
+  inboxRender();
+  inboxLoad();
+}
+
+function closeInbox(){
+  var m = document.getElementById('adminInboxModal');
+  if(m) m.classList.remove('open');
 }
 
 /* ============================================================
