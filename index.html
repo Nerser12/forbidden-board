@@ -200,7 +200,7 @@ svg{display:block}
   font-family:var(--sans);font-size:8.5px;letter-spacing:.2em;text-indent:.2em;
   color:rgba(242,223,155,.55);padding-left:9px;margin-left:3px;border-left:1px solid rgba(212,175,55,.32);
 }
-.btn-deploy .sheen{position:absolute;top:0;bottom:0;width:36%;left:0;background:linear-gradient(100deg,transparent,rgba(255,244,200,.15),transparent);transform:translateX(-125%);animation:sheen 5.4s ease-in-out infinite;will-change:transform}
+.btn-deploy .sheen{position:absolute;top:0;bottom:0;width:36%;left:0;background:linear-gradient(100deg,transparent,rgba(255,244,200,.15),transparent);transform:translateX(-125%);animation:sheen 5.4s ease-in-out infinite}
 @keyframes sheen{0%,62%{transform:translateX(-125%)}88%,100%{transform:translateX(311%)}}
 .title-actions .btn.ghost{width:100%;padding:12px 20px;letter-spacing:.18em;text-indent:.18em}
 
@@ -692,7 +692,7 @@ svg{display:block}
   background:linear-gradient(90deg,transparent,rgba(20,18,26,.98) 18%,#3f3a4c 50%,rgba(20,18,26,.98) 82%,transparent);
   box-shadow:0 0 40px 10px rgba(0,0,0,.8);
 }
-.pillar.drop{animation:pillarDrop .78s cubic-bezier(.55,0,.9,.4) forwards;will-change:transform,opacity}
+.pillar.drop{animation:pillarDrop .78s cubic-bezier(.55,0,.9,.4) forwards}
 /* top:-60%→44% 를 요소 높이(160vh) 기준 translateY(-37.5%→27.5%)로 — 합성 단계에서만 움직인다 */
 @keyframes pillarDrop{0%{top:0;transform:translate(-50%,-37.5%);opacity:0}10%{opacity:1}70%{transform:translate(-50%,21.25%);opacity:1}100%{transform:translate(-50%,27.5%);opacity:0}}
 
