@@ -1292,6 +1292,7 @@ svg{display:block}
 #storyStage.anim .story-text{animation:storyRise .42s ease both}
 
 /* ============================================================
+   v2.2 — 1장 《오목의 숲》 스토리 확장 · 전투 후 컷신 · 중간 보스 대사
    v2.1 — 0장 《무너진 반상》 튜토리얼 · 고정 손패 · 강제 침식 · 보상 안내
    기보사 이름 입력 · 이솔데 안내 · 0장 마무리
    ============================================================ */
@@ -2569,7 +2570,7 @@ body.admin-on .admin-inbox{display:flex}
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.1</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.2</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -4659,6 +4660,12 @@ function checkWin(){
       if(state.chapter === 1) storyPlayOnce('ch1_epilogue', function(){ showResult(true); });
       else if(state.chapter === 0) storyPlayOnce('ch0_epilogue', showChapter0End);
       else showResult(true);
+    } else if(state.chapter === 1){
+      /* 1장 — 판을 끝낼 때마다 전투 후 컷신이 보상을 감싼다.
+         승리 → 전투 후 스토리 → 보상 → 다음 판. 건너뛰기·다시 보기 모두 같은 길로 돌아온다. */
+      var pbKey = ({ 1:'ch1_pb1', 2:'ch1_pb2' })[state.stage] || null;
+      if(pbKey) storyPlayOnce(pbKey, showReward);
+      else showReward();
     } else showReward();
   }, 760);
   return true;
@@ -6587,7 +6594,7 @@ function wire(){
     sfx('click');
     closeMenu();
     if(state.chapter === 0 && (state.screen === 'battle' || state.screen === 'reward')){
-      storyPlay(['ch0_prologue','ch0_name_echo','ch0_s2','ch0_epilogue'], null);
+      storyPlay(['ch0_prologue','ch0_name_echo','ch0_s2','ch0_epilogue'], null, { record:false });
     } else {
       storyReplayChapterOne();
     }
@@ -6840,6 +6847,7 @@ var STORY_SPEAKERS = {
   edwin:     { name:'에드윈', role:'여덟 번째 칸의 보병', art:'pc-pawn', vb:'0 0 100 130' },
   agnes:     { name:'아그네스', role:'사선의 이단 심문관', art:'pc-bishop', vb:'0 0 100 130' },
   morgan:    { name:'모르간', role:'갈라진 고삐의 흑기사', art:'pc-knight', vb:'0 0 100 130' },
+  gate:      { name:'흑백의 문지기 석상', role:'숲의 예법 · 1장 중간 보스', art:'en-sentinel', vb:'0 0 120 120' },
   count:     { name:'오목눈이 백작', role:'연속의 정원사 · 1장 보스', art:'en-count', vb:'0 0 120 130' }
 };
 
@@ -6904,52 +6912,102 @@ var STORY = {
     ]
   },
 
-  /* 1장 출정 직후 — 대탁 붕괴 후 첫 파편을 찾아 숲에 드는 장면 */
+  /* 1장 출정 직후 — 무너진 반상을 벗어나 오목의 숲에 드는 장면 (6컷) */
   ch1_prologue: {
     label:'프롤로그 · 안개 낀 정원',
     shots:[
       { who:'narr', mark:'제1장 《오목의 숲》',
-        text:'대탁이 부서진 지 사흘 밤. 왕관의 첫 조각이, 안개에 잠긴 오목의 숲에서 숨을 쉬고 있다.' },
+        text:'대탁이 부서진 지 사흘 밤. 무너진 반상의 잔해를 넘어, 다섯 기물과 {playerName}이 검은 돌이 뿌리처럼 얽힌 숲의 입구에 닿았다. 발밑의 흙은 이미 격자로 갈라져 있었다.' },
       { who:'balthazar',
-        text:'성벽은 무너졌다. …그래도 여기서부터는 내가 문이다. 다들, 내 뒤로 붙어라.' },
+        text:'성벽은 무너졌다. …그래도 여기서는 내가 문이다. 다들, 내 뒤로 붙어라. 이 숲은 걸어 들어가는 곳이 아니라, 지나가야 하는 판이다.' },
       { who:'edwin',
-        text:'다섯이 들어가면 다섯이 나오는 거죠? …그, 그런 거죠? 대답해 주세요.' },
-      { who:'isolde',
-        text:'첫 조각이 저 안개 속에 있다. 흔들리면 내가 길을 긋는다. …걸어라.' }
+        text:'다섯이 들어가면 다섯이 나오는 거죠? …그, 그런 거죠? 대답해 주세요. 여긴 나무가 아니라… 칸이잖아요.' },
+      { who:'agnes',
+        text:'조용히 하시오. 안개의 돌들이 서로를 부르고 있소. 이 숲의 법칙은 단 하나 — 같은 색 돌이 다섯 줄로 이어지면, 하늘에서 석주가 떨어진다오.' },
+      { who:'morgan',
+        text:'그러니 줄을 만들지 마. …나무 사이에서 돌이 긁히는 소리. 짐승이 아냐. 돌로 된 사냥개다. 사흘 내내 우리 냄새를 쫓아온 놈들이야.' },
+      { who:'isolde', mark:'첫 번째 판',
+        text:'{playerName}, 물러서라. 왕관의 조각을 찾으러 온 우리를, 이 숲이 먼저 시험한다. 첫 수는 우리가 둔다 — 숨을 고르고, 격자를 봐라.' }
     ]
   },
-  /* 2판 진입 — 문지기 석상 앞 */
+  /* 1판 승리 직후 — 돌사냥개를 몰아내고 문지기 석상으로 (4컷) → 보상 화면 */
+  ch1_pb1: {
+    label:'1판 후 · 숨 고르기',
+    shots:[
+      { who:'narr', mark:'전투 후 · 격자 숲의 입구',
+        text:'돌사냥개들이 부서져 내렸다. 부서진 조각은 흙에 닿는 순간 격자의 한 칸으로 가라앉는다 — 죽은 것이 아니라, 다시 놓이기를 기다리는 돌처럼.' },
+      { who:'edwin',
+        text:'하, 하나도 안 남았어요… 다섯이 들어가서 다섯이 나왔어요. 아직은요. …아직은, 이라고 말해 두는 거예요.' },
+      { who:'balthazar',
+        text:'숨을 고르되 오래는 말라. 저 나무들을 봐라. 자란 게 아니다. 일정한 간격으로 세워진 말뚝이다. …누군가 이 숲을 판으로 깔았어.' },
+      { who:'morgan',
+        text:'앞쪽. 격자가 끊기는 자리에 문이 있어. 문 옆에 서 있는 것 — 저건 나무가 아니라 석상이야. 흑과 백을 한 손에 쥐고 있어.' }
+    ]
+  },
+  /* 2판 진입 — 문지기 석상의 심판 (5컷) */
   ch1_s2: {
     label:'2판 · 흑백의 문',
     shots:[
+      { who:'narr', mark:'2판 · 흑백의 문',
+        text:'돌로 깎인 문 앞에 거대한 석상이 서 있다. 바둑통을 방패 삼아. 눈에 해당하는 홈으로 흑자 하나가 밀려 들어가며, 석상의 입이 열렸다.' },
+      { who:'gate',
+        text:'멈추어라, 흑백 왕국에서 쫓겨난 다섯. 이 문은 예법을 아는 자만 지난다. …내 물음은 하나다. 너희는 지금, 어느 판 위에 서 있느냐.' },
       { who:'agnes',
-        text:'흑과 백을 번갈아 심는 석상이오. 돌이 저절로 다시 놓이니, 줄을 끊어도 끊은 것이 아니오.' },
-      { who:'morgan',
-        text:'직선으로 가면 그 방패에 눌려 죽어. 나는 궤도를 비틀 테니, 심문관은 네 빗금이나 지켜.' }
+        text:'흑과 백을 번갈아 심는 석상이오. 방패 위의 돌이 저절로 다시 놓이니, 줄을 끊어도 끊은 것이 아니오. 그 눈금을 지나칠 때마다 우리 발밑에도 돌이 쌓이겠지.' },
+      { who:'gate',
+        text:'답하지 못하는구나. 좋다. 그렇다면 심판은 예법대로 하지. 같은 색 다섯이 서면 하늘이 석주를 내린다 — 너희 중 누가 먼저 다섯을 채울지, 내가 지켜보마.' },
+      { who:'isolde', mark:'석상의 예법',
+        text:'문을 부수는 게 아니다, {playerName}. 문의 예법을 깨는 거다. 줄을 만들지 마라. 다섯 번째 돌이 놓이는 순간, 이 숲은 우리를 더는 손님으로 보지 않는다.' }
     ]
   },
-  /* 3판 보스 조우 */
+  /* 2판 승리 직후 — 안개가 갈라지고 백작의 정원으로 (4컷) → 보상 화면 */
+  ch1_pb2: {
+    label:'2판 후 · 갈라진 안개',
+    shots:[
+      { who:'narr', mark:'전투 후 · 흑백의 문',
+        text:'석상의 어깨가 무너지고, 방패 위의 돌들이 일제히 흙으로 떨어진다. 격자 문이 양옆으로 갈라지며, 안개가 가운데를 향해 길을 비켰다.' },
+      { who:'morgan',
+        text:'문이 열렸어. …그런데 안개가 걷히는 방향이 수상해. 숲이 아니라 사람이 가꾼 길이야. 돌기둥도, 화단도, 예법대로 놓여 있어.' },
+      { who:'agnes',
+        text:'이 숲은 저절로 자란 것이 아니오. 누군가 격자를 심고, 돌을 놓고, 다섯을 세는 법을 세웠소. 그런 자는 보통, 자기 정원 한가운데에 앉아 있지.' },
+      { who:'isolde',
+        text:'{playerName}, 첫 조각이 저 안개 너머에서 맥동한다. 그리고 그 조각을 삼킨 자 — 오목눈이 백작이, 우리를 손님으로 기다리고 있다.' }
+    ]
+  },
+  /* 3판 보스 조우 — 백작의 대사 (6컷) */
   ch1_boss: {
     label:'3판 · 연속의 정원',
     shots:[
+      { who:'narr', mark:'3판 · 연속의 정원',
+        text:'안개가 걷히자, 무덤처럼 늘어선 석주 사이로 정원이 드러난다. 차 한 잔이 식지 않은 탁자 뒤에서, 검은 옷자락이 천천히 일어선다.' },
       { who:'count',
-        text:'어서 오시오, 다섯 개의 기물이여. 이 정원은 오래된 예법으로 손님을 맞이하지요.' },
+        text:'어서 오시오, 다섯 개의 기물이여. 이 정원은 오래된 예법으로 손님을 맞이하지요. …차는 아직 따뜻합니다. 앉으시지요.' },
       { who:'isolde',
-        text:'예법. 왕관의 조각을 삼킨 자가 입에 올릴 말은 아니다.' },
+        text:'예법. {playerName}, 저 자의 목소리에서 왕관의 파편이 울린다. 흑백 왕국이 무너지던 밤, 그대는 어디에 있었나. 정원사여.' },
       { who:'count',
-        text:'사목이 서면, 하늘에서 석주가 내려옵니다. …마지막 수는 이미 두어 두었지요.' }
+        text:'무너진 왕국? 나는 그 판의 정원사였소. 왕이 제 판을 뒤집던 밤에도, 나는 돌을 심었지. 다섯이 서면 하늘이 내려온다 — 그 법칙만은 끝까지 정중하게 지켰소.' },
+      { who:'edwin',
+        text:'저, 저 사람… 웃고 있어요. 우리한테 차를 권하면서, 우리가 몇 번째 돌에서 죽을지 세고 있어요.' },
+      { who:'count', mark:'사목 처형',
+        text:'마지막 수는 이미 두어 두었지요. 자, 예법을 지켜 주시오 — 다섯 번째 돌이 놓일 때까지. …석주가 내려오면, 그땐 차가 식어도 괜찮습니다.' }
     ]
   },
-  /* 1장 클리어 — 첫 파편 회수, 2장 예고 */
+  /* 1장 클리어 — 첫 파편 회수, 저주 해제, 2장 예고 (6컷) */
   ch1_epilogue: {
     label:'에필로그 · 첫 번째 파편',
     shots:[
-      { who:'narr',
-        text:'정원사의 석주가 부서지고, 흑백의 돌이 재가 되어 흩날린다. 숲의 법칙이 조용히 눈을 감았다.' },
+      { who:'narr', mark:'1장 클리어',
+        text:'정원사의 석주가 부서지고, 흑백의 돌이 재가 되어 흩날린다. 무릎을 꿇은 백작의 가슴께에서, 금이 간 왕관의 조각이 굴러 떨어진다.' },
+      { who:'count',
+        text:'…훌륭한 한 수였소. 다음 정원에서는, 예법이 이보다 정중하기를. …그대들이 그 정원의 돌이 되지 않기를.' },
       { who:'isolde',
-        text:'첫 번째 파편. …틀림없다. 손끝이 아직, 금이 간 것처럼 저리구나.' },
+        text:'첫 번째 파편. …틀림없다. 손끝이 아직, 금이 간 것처럼 저리구나. {playerName}, 그대가 없었으면 우리는 첫 칸에서 무너졌다.' },
+      { who:'agnes',
+        text:'돌이 더는 저절로 놓이지 않소. …숲의 법칙이 눈을 감았소. 이제 이 격자는 그저 흙으로 돌아갈 뿐이오.' },
+      { who:'edwin',
+        text:'다섯이 들어가서, 다섯이 나왔어요. …정말로. 이번엔 제가 먼저 말했어요.' },
       { who:'narr', mark:'제2장 《바둑의 심연》',
-        text:'파편의 봉인이 풀리자 숲 너머에서 잉크 냄새가 밀려온다. 활로가 막힌 19줄의 석판이, 다음 파편을 삼킨 채 기다리고 있다.' }
+        text:'파편의 봉인이 풀리자, 숲 너머에서 잉크 냄새가 밀려온다. 활로가 막힌 19줄의 석판이, 다음 파편을 삼킨 채 기다리고 있다.' }
     ]
   }
 };
@@ -6973,12 +7031,16 @@ function storyPlayOnce(key, next){
   storyPlay([key], next);
 }
 
-function storyPlay(keys, done){
+/* record:false — 메뉴의 '다시 보기'처럼 한 번 본 장면을 다시 재생하는 경우.
+   이때는 STORY_SEEN을 건드리지 않는다. 다시 보기가 판 안의 컷신을 대신 보았다고
+   치르면, 중간 보스·보스 컷신을 영영 놓치게 된다. */
+function storyPlay(keys, done, opts){
   if(!keys || !keys.length){ if(done) done(); return; }
   if(storyState) storyStop(true);
   var modal = document.getElementById('storyModal');
   if(!modal){ if(done) done(); return; }
-  storyState = { keys:keys.slice(), key:0, shot:0, done:done || null, timer:null, full:'', typing:false };
+  storyState = { keys:keys.slice(), key:0, shot:0, done:done || null, timer:null, full:'', typing:false,
+                 record:!(opts && opts.record === false) };
   modal.classList.add('open');
   modal.setAttribute('aria-hidden', 'false');
   storyShowShot();
@@ -7135,7 +7197,7 @@ function storyFinish(){
   if(!storyState) return;
   var st = storyState;
   if(st.timer){ clearInterval(st.timer); st.timer = null; }
-  for(var i=0;i<st.keys.length;i++) STORY_SEEN[st.keys[i]] = 1;
+  for(var i=0;i<st.keys.length;i++) if(st.record !== false) STORY_SEEN[st.keys[i]] = 1;
   storyState = null;
   var modal = document.getElementById('storyModal');
   if(modal){ modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
@@ -7163,7 +7225,7 @@ function storyStop(quiet){
 }
 
 function storyReplayChapterOne(){
-  storyPlay(['ch1_prologue','ch1_s2','ch1_boss','ch1_epilogue'], null);
+  storyPlay(['ch1_prologue','ch1_pb1','ch1_s2','ch1_pb2','ch1_boss','ch1_epilogue'], null, { record:false });
 }
 
 /* ============================================================
@@ -7321,7 +7383,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.1';
+var APP_VER = 'v2.2';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
