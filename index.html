@@ -1301,7 +1301,7 @@ svg{display:block}
 
 /* rules list */
 .rule-li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid rgba(212,175,55,.08);font-size:10.5px;line-height:1.68;color:#a9a2b5}
-.rule-li>b{flex:0 0 54px;font-family:var(--serif);font-weight:500;font-size:10.5px;color:var(--gold-dim);letter-spacing:.04em}
+.rule-li>b{flex:0 0 58px;font-family:var(--serif);font-weight:500;font-size:10.5px;color:var(--gold-dim);letter-spacing:.04em;word-break:keep-all}
 .rule-li>span{min-width:0;word-break:keep-all}
 .rule-li>span b{color:var(--ivory-dim);font-weight:500}
 @media (max-height:640px){
@@ -1443,6 +1443,222 @@ body.admin-on .admin-state{color:#ffd9a0}
   .rp-actions{flex-direction:row}
   .rp-go{flex:1.4}
   .rp-copy{flex:1}
+}
+
+/* ============================================================
+   v1.7 — 카드 상세 · 고유 키워드 / 승진 연출 / 장별 규칙 / PC 확장
+   ============================================================ */
+
+/* 길게 누르기·우클릭으로 여는 카드 — 글자 선택과 콜아웃을 막는다 */
+.card,.deck-cell[data-cid],.cx-row[data-cid]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+/* ---------- card detail (고유 키워드 팝업) ---------- */
+.ci-sheet{max-width:520px}
+.ci-hero{display:flex;gap:12px;align-items:flex-start;padding-bottom:13px;border-bottom:1px solid rgba(212,175,55,.16)}
+.ci-cardbox{flex:0 0 auto;display:grid;place-items:center;padding:4px 2px 2px}
+.ci-cardbox .card{pointer-events:none}
+.ci-info{flex:1;min-width:0;padding-top:2px}
+.ci-kick{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:var(--gold-dim)}
+.ci-name{font-family:var(--serif);font-size:21px;line-height:1.22;color:var(--ivory);margin-top:4px;word-break:keep-all}
+.ci-owner{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:11px;color:#a9a2b5;word-break:keep-all}
+.ci-owner .dg{width:6px;height:6px;border-radius:50%;background:var(--disc,var(--gold));flex:0 0 auto}
+.ci-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.ci-tag{font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--gold-2);border:1px solid rgba(212,175,55,.3);background:rgba(212,175,55,.06);padding:2px 6px;border-radius:2px}
+.ci-tag.cost{color:#cfe3ff;border-color:rgba(111,160,216,.45);background:rgba(58,95,138,.22)}
+.ci-tag.tgt{color:#cfc8db;border-color:rgba(235,228,214,.18);background:rgba(235,228,214,.04)}
+.ci-desc{margin-top:10px;font-size:11.5px;line-height:1.68;color:#bdb6c9;word-break:keep-all}
+.ci-desc b{color:var(--gold-2);font-weight:600}
+.ci-eff{display:flex;flex-direction:column;gap:4px}
+.ci-eff-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:3px;background:rgba(28,25,39,.6);box-shadow:inset 0 0 0 1px rgba(212,175,55,.10)}
+.ci-eff-row .eff{flex:0 0 auto;font-size:8px;padding:2px 4px}
+.ci-eff-row .eff svg{width:10px;height:10px}
+.ci-eff-row .lbl{font-family:var(--serif);font-size:11.5px;color:var(--ivory-dim);letter-spacing:.02em}
+.ci-eff-row .val{margin-left:auto;font-family:var(--mono);font-size:11.5px;color:var(--gold-2);text-align:right}
+.ci-eff-empty{padding:8px 10px;font-size:10.5px;line-height:1.6;color:#a9a2b5;border-radius:3px;background:rgba(28,25,39,.5);box-shadow:inset 0 0 0 1px rgba(212,175,55,.09)}
+.ci-kw{display:flex;flex-direction:column;gap:6px}
+.ci-kw-item{padding:8px 10px;border-radius:3px;background:linear-gradient(160deg,rgba(34,29,48,.72),rgba(14,12,21,.85));box-shadow:inset 0 0 0 1px rgba(212,175,55,.12)}
+.ci-kw-nm{display:flex;align-items:center;gap:6px;font-family:var(--serif);font-size:12px;letter-spacing:.06em;color:var(--gold-2)}
+.ci-kw-nm svg{width:11px;height:11px;color:var(--gold-dim);flex:0 0 auto}
+.ci-kw-ds{margin-top:4px;font-size:10.5px;line-height:1.68;color:#a9a2b5;word-break:keep-all}
+.ci-kw-ds b{color:var(--ivory-dim);font-weight:500}
+.ci-hint{margin-top:14px;font-size:9.5px;line-height:1.6;color:#6c6679;text-align:center;word-break:keep-all}
+
+/* ---------- 승진 연출 : 금빛 왕관 · 빛기둥 ---------- */
+.slot.promo-burst{animation:promoBurst .95s cubic-bezier(.2,1.45,.35,1);z-index:6}
+@keyframes promoBurst{
+  0%{transform:translateY(0) scale(1);filter:none}
+  14%{transform:translateY(-11px) scale(1.1);filter:brightness(1.75) drop-shadow(0 0 14px rgba(255,232,150,.95)) drop-shadow(0 0 26px rgba(212,175,55,.7))}
+  42%{transform:translateY(-5px) scale(1.04);filter:brightness(1.25) drop-shadow(0 0 10px rgba(242,223,155,.8))}
+  66%{transform:translateY(0) scale(1.01);filter:brightness(1.08)}
+  100%{transform:translateY(0) scale(1);filter:none}
+}
+.slot.promo-burst .slot-art svg{filter:drop-shadow(0 0 12px rgba(255,228,140,.95)) drop-shadow(0 0 22px rgba(212,175,55,.7))}
+.vfx.promotion i.pil{
+  left:50%;top:-60%;width:22%;height:210%;margin-left:-11%;
+  background:linear-gradient(180deg,rgba(242,223,155,0) 0%,rgba(255,240,190,.75) 38%,rgba(212,175,55,.28) 74%,rgba(212,175,55,0) 100%);
+  filter:blur(1.5px);transform-origin:50% 100%;
+  animation:promoPillar .82s cubic-bezier(.2,.8,.3,1) forwards;
+}
+@keyframes promoPillar{
+  0%{opacity:0;transform:scaleY(.15)}
+  22%{opacity:1;transform:scaleY(.72)}
+  55%{opacity:.9;transform:scaleY(1)}
+  100%{opacity:0;transform:scaleY(1.04)}
+}
+.vfx.promotion i.crown{
+  left:50%;top:50%;width:52%;height:52%;margin:-26% 0 0 -26%;
+  color:#ffe9a8;filter:drop-shadow(0 0 7px rgba(255,225,140,.95)) drop-shadow(0 0 18px rgba(212,175,55,.85));
+  animation:promoCrown .95s cubic-bezier(.2,1.6,.4,1) forwards;
+}
+.vfx.promotion i.crown svg{width:100%;height:100%}
+@keyframes promoCrown{
+  0%{opacity:0;transform:translateY(26%) scale(.35)}
+  28%{opacity:1;transform:translateY(0) scale(1.14)}
+  58%{opacity:1;transform:translateY(-6%) scale(1)}
+  100%{opacity:0;transform:translateY(-30%) scale(.92)}
+}
+.vfx.promotion i.ring{border-color:rgba(255,236,170,.95);box-shadow:0 0 16px rgba(255,214,120,.8),inset 0 0 14px rgba(212,175,55,.55)}
+.vfx.promotion i.mote{background:radial-gradient(circle,#fffbe6,rgba(242,223,155,.95) 55%,transparent 72%)}
+.vfx.promotion i.mote.m1{left:20%;top:26%;--mx:-22%;--my:-58%}
+.vfx.promotion i.mote.m2{left:50%;top:18%;--mx:4%;--my:-64%}
+.vfx.promotion i.mote.m3{left:80%;top:26%;--mx:24%;--my:-54%}
+
+/* ---------- 장별 규칙 ---------- */
+.cr-rail{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:13px;scrollbar-width:none}
+.cr-rail::-webkit-scrollbar{display:none}
+.cr-chip{flex:0 0 auto;padding:7px 10px;border-radius:3px;white-space:nowrap;
+  font-family:var(--serif);font-size:11px;letter-spacing:.02em;color:#a9a2b5;
+  background:rgba(21,19,30,.82);box-shadow:inset 0 0 0 1px rgba(212,175,55,.14)}
+.cr-chip.on{color:#20160a;font-weight:600;background:linear-gradient(180deg,var(--gold-2),#c9a534);box-shadow:inset 0 0 0 1px rgba(255,241,196,.65),0 0 12px rgba(212,175,55,.22)}
+.cr-chip.lock{opacity:.62}
+.cr-hero{padding:11px 13px;border-radius:3px;background:linear-gradient(160deg,rgba(38,32,52,.72),rgba(12,10,19,.9));box-shadow:inset 0 0 0 1px rgba(212,175,55,.16);border-left:2px solid var(--gold-dim)}
+.cr-kick{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--gold-dim)}
+.cr-title{font-family:var(--serif);font-size:18px;line-height:1.25;color:var(--gold-2);margin-top:5px;word-break:keep-all}
+.cr-sub{font-size:10.5px;color:#a9a2b5;margin-top:4px;letter-spacing:.02em;word-break:keep-all}
+.cr-lede{margin-top:11px;font-size:11px;line-height:1.72;color:#b3acbe;word-break:keep-all}
+.cr-lede b{color:var(--gold-2);font-weight:600}
+.cr-soon{margin-top:12px;padding:11px 12px;border-radius:3px;font-size:10.5px;line-height:1.7;color:#a9a2b5;
+  background:rgba(163,29,50,.08);box-shadow:inset 0 0 0 1px rgba(204,58,81,.28);word-break:keep-all}
+.cr-soon b{color:#e6c07a;font-weight:600}
+.cr-note{margin-top:13px;padding-top:11px;border-top:1px solid rgba(212,175,55,.13);font-size:10px;line-height:1.7;color:#7d7788;word-break:keep-all}
+.cr-note b{color:var(--ivory-dim);font-weight:500}
+
+/* ---------- 전투 규칙 : 표기 범례 ---------- */
+.rule-legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:3px 0 5px}
+.rule-legend .leg{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:#a9a2b5;letter-spacing:.02em}
+.rule-legend .eff{flex:0 0 auto;font-size:8px;padding:2px 4px}
+.rule-legend .eff svg{width:9px;height:9px}
+.rule-link{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:16px;padding:11px 12px;border-radius:3px;
+  font-family:var(--serif);font-size:12px;letter-spacing:.06em;color:var(--gold-2);text-align:center;
+  background:linear-gradient(180deg,rgba(44,19,33,.92),rgba(22,10,17,.96));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.42),0 0 16px rgba(163,29,50,.18);word-break:keep-all}
+.rule-link span{font-size:9.5px;color:#a49db3;letter-spacing:.04em}
+.rule-link:active{transform:translateY(1px)}
+.ch-rules-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:13px 0 3px;padding:11px;border-radius:3px;
+  font-family:var(--serif);font-size:11.5px;letter-spacing:.08em;color:var(--gold-2);
+  background:linear-gradient(180deg,rgba(38,32,24,.86),rgba(16,14,22,.92));box-shadow:inset 0 0 0 1px rgba(212,175,55,.3)}
+.ch-rules-btn:active{transform:translateY(1px)}
+
+@media (max-width:430px){
+  .title-foot{gap:7px;font-size:9.5px}
+  .title-foot .sep{font-size:7px}
+}
+@media (max-width:378px){
+  .title-foot{gap:5px;font-size:9px;letter-spacing:.02em}
+}
+
+/* ---------- PC · 넓은 화면 (모바일 배치는 그대로) ---------- */
+@media (min-width:768px){
+  #app{max-width:780px;box-shadow:0 0 0 1px rgba(212,175,55,.12),0 0 140px rgba(0,0,0,.9)}
+  .bg-board{background-size:58px 58px}
+  .title-emblem{width:206px;height:206px}
+  .title-main{font-size:60px}
+  .title-sub{font-size:13px}
+  .title-epi{max-width:430px;font-size:12px;line-height:1.95}
+  .title-actions{max-width:340px}
+  .title-foot{font-size:10.5px;gap:11px}
+  .ch-body{padding:16px 22px calc(30px + env(safe-area-inset-bottom))}
+  .ch-nm{font-size:14px}
+  .ch-book{font-size:10.5px}
+  .topbar{padding-left:18px;padding-right:18px}
+  .chap{font-size:14px}
+  .stage-chip,.turn-chip{font-size:11px}
+  .arena{padding:10px 16px 4px}
+  .enemy-zone{gap:26px}
+  .enemy{flex:0 1 190px}
+  .enemy.boss{flex:0 1 260px}
+  .e-name{font-size:12px}
+  .bar{height:8px}
+  .bar .txt{font-size:9px}
+  .e-meta{font-size:10px}
+  .intent .i-nm{font-size:11.5px}
+  .intent .i-v{font-size:11px}
+  .log-strip{height:38px;margin:0 18px 2px;font-size:11.5px}
+  .party-wrap{padding:6px 16px 0}
+  .omok-line,.party-row{width:100%;max-width:780px;margin-left:auto;margin-right:auto}
+  .omok-line{gap:7px}
+  .omok-dot{width:13px;height:13px}
+  .party-row{gap:7px}
+  .slot-name{font-size:10px}
+  .slot-num{font-size:9px}
+  .mini-badge{font-size:8.5px}
+  .hand-head{padding:6px 18px 4px}
+  .mana-orb{font-size:17px;padding:2px 11px}
+  .pile-info{font-size:10.5px}
+  .hand{gap:10px;padding:16px 18px 2px;justify-content:safe center}
+  .card-name{font-size:12.5px}
+  .card-owner{font-size:9px}
+  .card-desc{font-size:10.5px;line-height:1.5;margin-top:6px}
+  .card-eff{gap:2px;margin-top:3px}
+  .card-eff .eff{font-size:7.5px;padding:2px 3px}
+  .card-eff .eff svg{width:8px;height:8px}
+  .card-eff .eff b{font-size:8px}
+  .card-disc{font-size:9px}
+  .card-cost{width:26px;height:26px;font-size:13px;top:-6px;left:-6px}
+  .bottombar{padding:2px 18px calc(8px + env(safe-area-inset-bottom))}
+  .btn.end{max-width:420px;font-size:14.5px;padding:13px 24px}
+  .hint-bar{font-size:11px;height:22px}
+  .modal-sheet:not(.admin-sheet):not(.report-sheet){max-width:720px}
+  .modal-body{padding:14px 20px calc(26px + env(safe-area-inset-bottom))}
+  .deck-grid{grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .deck-nm{font-size:11px}
+  .cx-nm{font-size:14px}
+  .cx-txt{font-size:11.5px}
+  .overlay-screen{padding-left:24px;padding-right:24px}
+  .reward-body{max-width:700px;width:100%;margin:0 auto}
+  .ov-title{font-size:28px}
+  .pick-row .card{width:118px;height:174px}
+  .ci-hero{gap:16px}
+  .ci-info{padding-top:4px}
+  .ci-cardbox .card{width:126px;height:186px}
+  .rule-legend{gap:7px 14px}
+  .rule-li{font-size:11px}
+}
+@media (min-width:768px) and (min-height:660px){
+  :root{--card-w:124px;--card-h:184px;--art-h:104px;--boss-h:150px;--slot-art:52px}
+  .card{width:var(--card-w);height:var(--card-h)}
+  .pick-row .card{width:124px;height:184px}
+  .ci-cardbox .card{width:132px;height:196px}
+}
+@media (min-width:1024px){
+  #app{max-width:920px}
+  .modal-sheet:not(.admin-sheet):not(.report-sheet){max-width:840px}
+  .hand{gap:12px}
+  .title-main{font-size:66px}
+  .title-emblem{width:220px;height:220px}
+  .reward-body{max-width:780px}
+}
+@media (min-width:1024px) and (min-height:720px){
+  :root{--card-w:142px;--card-h:204px;--art-h:118px;--boss-h:170px;--slot-art:64px}
+  .card{width:var(--card-w);height:var(--card-h)}
+  .pick-row .card{width:142px;height:204px}
+  .ci-cardbox .card{width:146px;height:212px}
+  .slot-name{font-size:10.5px}
+  .slot-num{font-size:10px}
+  .card-name{font-size:13px}
+  .card-desc{font-size:11px}
+  .card-eff .eff{font-size:8px}
+  .card-eff .eff b{font-size:8.5px}
 }
 </style>
 </head>
@@ -1929,14 +2145,16 @@ body.admin-on .admin-state{color:#ffd9a0}
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.7</span>
+      <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
+      <span class="sep">·</span>
+      <button class="foot-txt" id="btnChapterRules">장별 규칙</button>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnReportHome" aria-label="버그 · 문의 제보">버그·문의</button>
       <span class="sep">·</span>
       <button class="foot-txt foot-admin" id="btnAdminHome" aria-label="관리자 모드">관리자</button>
       <span class="admin-flag" id="adminFlagHome">ADMIN ON</span>
-      <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.5</span>
     </div>
   </div>
 </section>
@@ -2098,6 +2316,7 @@ body.admin-on .admin-state{color:#ffd9a0}
     <div class="modal-body" id="menuBody">
       <div class="menu-row" id="menuCodex"><span>도감</span><span class="r">기물 · 적 · 카드</span></div>
       <div class="menu-row" id="menuDeck"><span>원정 덱 보기</span><span class="r">현재 덱</span></div>
+      <div class="menu-row" id="menuChapterRules"><span>장별 규칙</span><span class="r" id="menuChapterRulesState">1장 · 오목의 저주</span></div>
       <div class="menu-row" id="menuStory"><span>1장 스토리 다시 보기</span><span class="r">프롤로그 → 에필로그</span></div>
       <div class="menu-row" id="menuSound"><span>효과음</span><span class="r" id="menuSoundState">켜짐</span></div>
       <div class="menu-row" id="menuAdmin"><span>관리자 모드</span><span class="r" id="menuAdminState">꺼짐</span></div>
@@ -2194,21 +2413,47 @@ body.admin-on .admin-state{color:#ffd9a0}
       <div class="rule-li"><b>고정 드로우</b><span>턴이 시작되면 손패를 전부 버리고 <b>카드 5장</b>을 새로 뽑는다(기하학의 고삐를 지니면 6장). 덱이 바닥나면 버림 더미를 섞어 다시 쌓는다.</span></div>
       <div class="rule-li"><b>쓰러진 기물</b><span>쓰러진 기물의 카드는 <b>뽑히지 않는다</b>. 덱·버림 더미에서도 걸러져 손패를 막지 않는다.</span></div>
       <div class="rule-li"><b>마력</b><span>카드 왼쪽 위의 숫자가 비용이다. 턴이 시작되면 마력이 <b>3</b>으로 다시 채워진다.</span></div>
-      <div class="rule-li"><b>카드 표기</b><span>카드 아래 작은 칩이 효과다 — 검표는 피해, 방패는 보호막, 십자는 회복, 카드 두장은 드로우, 방패에 느낌표(도발)는 적의 표적을 빼앗는 효과다.</span></div>
-      <div class="rule-li"><b>적의 표식</b><span>적 머리 위의 표식은 다음 행동이다. 검 표식은 공격, ●/○는 그 공격이 남길 돌, 방패는 보호막, 왕관은 강화, <b>도발</b> 글자는 그 공격이 발타자르에게 유도되었다는 뜻이다.</span></div>
+      <div class="rule-li"><b>적의 표식</b><span>적 머리 위의 표식은 다음 행동이다. 검 표식은 공격, 방패는 보호막, 왕관은 강화, <b>도발</b> 글자는 그 공격이 발타자르에게 유도되었다는 뜻이다. ●/○처럼 장의 규칙에 딸린 표식은 <b>장별 규칙</b>에서 설명한다.</span></div>
       <h4>계율과 공명</h4>
       <div class="rule-li"><b>다섯 계율</b><span>모든 카드는 돌격·수비·봉인·변칙·지배 중 하나에 속한다.</span></div>
       <div class="rule-li"><b>공명</b><span>한 턴에 같은 계율의 카드를 두 장 이상 쓰면 공명이 일어나 추가 효과가 발동한다.</span></div>
-      <h4>오목의 저주</h4>
-      <div class="rule-li"><b>낙인</b><span>적에게 피격될 때마다 아군 슬롯에 흑돌 또는 백돌이 놓인다.</span></div>
-      <div class="rule-li"><b>5목 처형</b><span>다섯 슬롯이 같은 색으로 가득 차면 석주가 떨어져 파티 전체가 고정 피해를 입는다. 수비와 정화로 줄을 끊어라.</span></div>
       <h4>기물의 상태</h4>
       <div class="rule-li"><b>도발</b><span>발타자르가 도발 중이면 적의 <b>단일 공격이 모두 그에게</b> 향한다. 전체 공격(<b>[전체]</b>)은 막지 못하고, 아군 턴마다 1씩 줄어든다.</span></div>
-      <div class="rule-li"><b>전진 · 승진</b><span>에드윈은 전진이 3 모일 때마다 승진한다. 승진은 <b>최대 3회</b>까지만 가능하며, 그 뒤 전진은 9까지 쌓인다.</span></div>
+      <div class="rule-li"><b>전진·승진</b><span>에드윈은 전진이 3 모일 때마다 승진한다. 승진 1회당 <b>공격 +3 · 최대 HP +5</b>이며 <b>최대 3회</b>까지만 가능하고, 그 뒤 전진은 9까지 쌓인다.</span></div>
       <div class="rule-li"><b>SP</b><span>-45에서 +45까지 오간다. 높을수록 위력과 치명타 확률이 오르고, -45에 닿으면 심연 잠식이 발동한다.</span></div>
       <div class="rule-li"><b>자동 회복</b><span>판을 이기면 선택 없이 <b>살아 있는 기물은 최대 HP의 30%</b>, <b>쓰러진 기물은 35%</b>로 회복 또는 부활한다.</span></div>
-      <div class="rule-li"><b>보호막</b><span>피해를 먼저 흡수하며, 그 턴이 끝나면 소멸한다.</span></div>
+      <h4>기본 상태이상</h4>
+      <div class="rule-li"><b>취약</b><span>받는 피해가 1.5배가 된다. 턴이 지나면 1씩 풀린다.</span></div>
+      <div class="rule-li"><b>약화</b><span>주는 피해가 28% 줄어든다(×0.72). 턴이 지나면 1씩 풀린다.</span></div>
+      <div class="rule-li"><b>출혈</b><span>턴이 시작될 때 수치만큼 HP를 잃고, 그 뒤 수치가 1 줄어든다.</span></div>
+      <div class="rule-li"><b>보호막</b><span>피해를 먼저 흡수하는 임시 HP. 그 턴이 끝나면 소멸한다.</span></div>
+      <h4>카드 표기 범례</h4>
+      <div class="rule-li"><b>효과 칩</b><span>카드 아래 작은 칩이 효과다. 아이콘이 종류, 숫자가 수치를 뜻하며 같은 숫자라도 계율에 따라 다르게 계산된다. 카드를 <b>길게 누르거나 우클릭</b>하면 전체 설명과 카드에 붙은 키워드의 뜻을 볼 수 있다.</span></div>
+      <div class="rule-legend" id="rulesLegend"></div>
+      <button class="rule-link" id="btnRulesToChapterRules">장별 규칙 보기<span>1장 《오목의 숲》 · 흑백의 돌</span></button>
     </div>
+  </div>
+</div>
+
+<!-- ============ CARD DETAIL — 고유 키워드 팝업 (길게 누르기 / 우클릭) ============ -->
+<div class="modal" id="cardInspectModal" role="dialog" aria-label="카드 상세">
+  <div class="modal-sheet ci-sheet">
+    <div class="modal-head">
+      <span class="modal-title">카드 상세</span>
+      <button class="modal-close" id="ciClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="ciBody"></div>
+  </div>
+</div>
+
+<!-- ============ CHAPTER RULES — 장별 규칙 ============ -->
+<div class="modal" id="chapterRulesModal" role="dialog" aria-label="장별 규칙">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <span class="modal-title">장별 규칙</span>
+      <button class="modal-close" id="chapterRulesClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="chapterRulesBody"></div>
   </div>
 </div>
 
@@ -2907,7 +3152,8 @@ var VFX_HTML = {
   heal:'<i class="glow"></i><i class="ring"></i><i class="mote m1"></i><i class="mote m2"></i><i class="mote m3"></i>',
   purify:'<i class="glow"></i><i class="ring"></i><i class="mote m1"></i><i class="mote m2"></i>',
   shield:'<i class="dome"></i><i class="ring"></i>',
-  stone:'<i class="ring"></i><i class="orb"></i>'
+  stone:'<i class="ring"></i><i class="orb"></i>',
+  promotion:'<i class="pil"></i><i class="ring"></i><i class="crown"><svg viewBox="0 0 24 24"><use href="#ic-crown"/></svg></i><i class="mote m1"></i><i class="mote m2"></i><i class="mote m3"></i>'
 };
 
 function spawnVfx(id, kind, opts){
@@ -3100,10 +3346,8 @@ function addForward(p, n){
     p.promo += 1;
     p.maxHp += 5;
     p.hp = Math.min(p.maxHp, p.hp + 6);
-    banner('프로모션', '에드윈 · 승진', false, 1400);
-    sfx('res');
     log('<span class="g">에드윈이 승진했다.</span> 여덟 번째 칸이 가까워진다.');
-    pushFx('pc-' + p.id, '승진 ×' + p.promo, 'crit');
+    playPromotion(p);
   }
   if(p.promo < PROMO_CAP) p.fwd = Math.min(p.fwd, 2);
 }
@@ -3843,6 +4087,7 @@ function healReportHtml(report, lead){
 
 /* 보상 선택은 2단계: 먼저 고르고(예약), '선택 확인'을 눌러야 실제로 획득된다. */
 function selectRewardCard(id){
+  if(cardInspectOpen()) return;
   var r = state.reward;
   if(r.takenCard || r.pendCard === id) return;
   r.pendCard = id;
@@ -3981,7 +4226,7 @@ function cardHtml(id, cls, attrs, extra){
     ? '<span class="admin-tag"><b>0 코스트</b><b class="c">99 고정 피해</b></span>'
       + '<span class="admin-orig">' + c.txt + '</span>'
     : c.txt;
-  return '<div class="card ' + (cls||'') + (adm ? ' admin-card' : '') + '" ' + (attrs||'') + ' style="--disc:' + disc + '">'
+  return '<div class="card ' + (cls||'') + (adm ? ' admin-card' : '') + '" data-cid="' + id + '" ' + (attrs||'') + ' style="--disc:' + disc + '">'
     + (extra||'')
     + '<div class="card-cost' + (cost === 0 ? ' free' : '') + (adm ? ' admin' : '') + '">' + cost + '</div>'
     + '<div class="card-head"><div class="card-name">' + c.name + '</div>'
@@ -4491,6 +4736,328 @@ function toast(msg){
 }
 
 /* ============================================================
+   14c. CARD DETAIL — 카드 고유 키워드 팝업
+   손패·보상·도감·덱 어디서든 카드를 길게 누르거나(약 420ms) 우클릭하면
+   카드 전문과, 그 카드에 실제로 붙어 있는 키워드의 뜻을 함께 보여준다.
+   ============================================================ */
+var KEYWORDS = {
+  '전진':      { ico:'ic-odd',    ds:'에드윈이 공격할 때마다 1씩 쌓이는 성장 수치. <b>3</b>이 되면 승진하고, 승진이 끝난 뒤에는 <b>9</b>까지 쌓인다.' },
+  '승진':      { ico:'ic-crown',  ds:'전진 3을 채운 에드윈이 한 단계 오르는 것. 영구히 <b>공격 +3 · 최대 HP +5</b>, 최대 <b>3회</b>까지.' },
+  '도발':      { ico:'ic-taunt',  ds:'발타자르가 적의 <b>단일 공격을 모두 자신에게</b> 끌어온다. <b>[전체]</b> 공격은 막지 못하고, 아군 턴마다 1씩 줄어든다.' },
+  '보호막':    { ico:'ic-shield', ds:'피해를 먼저 흡수하는 임시 HP. <b>그 턴이 끝나면</b> 사라진다.' },
+  '회복':      { ico:'ic-heal',   ds:'HP를 수치만큼 되돌린다. 최대 HP를 넘지 않는다.' },
+  '드로우':    { ico:'ic-draw',   ds:'덱에서 카드를 즉시 더 뽑아 손패에 넣는다.' },
+  '재순환':    { ico:'ic-draw',   ds:'버림 더미를 덱에 섞어 다시 쌓는다. 덱이 비어도 판이 이어진다.' },
+  '마력':      { ico:'ic-stone',  ds:'카드를 내는 비용. 턴이 시작되면 <b>3</b>으로 다시 채워진다.' },
+  '공격 강화': { ico:'ic-crown',  ds:'아군 전원의 공격력이 수치만큼 오른다. 이번 턴이 끝나면 사라진다.' },
+  '전체 공격': { ico:'ic-sword',  ds:'적 하나가 아니라 <b>살아 있는 모든 적</b>을 함께 때린다. 도발로 막을 수 없다.' },
+  '방어 무시': { ico:'ic-sword',  ds:'적의 방어(방어도)를 빼지 않고 피해를 그대로 넣는다.' },
+  '치명타':    { ico:'ic-skull',  ds:'정해진 확률로 피해가 <b>1.62배</b>가 된다. SP가 높을수록 확률이 오른다.' },
+  '취약':      { ico:'ic-seal',   ds:'받는 피해가 <b>1.5배</b>. 턴이 지나면 1씩 풀린다.' },
+  '약화':      { ico:'ic-flame',  ds:'주는 피해가 <b>28%</b> 줄어든다(×0.72). 턴이 지나면 1씩 풀린다.' },
+  '출혈':      { ico:'ic-flame',  ds:'턴이 시작될 때 수치만큼 HP를 잃고, 그 뒤 수치가 1 줄어든다.' },
+  '정화':      { ico:'ic-seal',   ds:'아군 칸에 놓인 <b>흑돌·백돌 낙인</b>을 모두 걷어낸다. 5목을 끊는 유일한 방법이다.' },
+  '흑돌 낙인': { ico:'ic-stone',  ds:'적의 공격에 맞으면 아군 칸에 놓이는 검은 돌. 같은 색이 <b>5칸</b>이 되면 석주가 떨어진다.' },
+  '백돌 낙인': { ico:'ic-stone',  ds:'같은 규칙의 흰 돌. 흑돌과 섞여 있으면 5목으로 세지 않는다.' },
+  '사목':      { ico:'ic-stone',  ds:'같은 색 돌이 <b>4개</b> 이어진 경고 상태. 다음 수에 5목이 되면 처형이 발동한다.' },
+  '5목 처형':  { ico:'ic-skull',  ds:'다섯 칸이 같은 색 돌로 가득 차면 석주가 떨어져 <b>파티 전체</b>가 고정 피해를 입는다.' },
+  '석주':      { ico:'ic-stone',  ds:'5목 완성 시 하늘에서 떨어지는 돌기둥. 방어·보호막을 무시하고 파티 전체를 때린다.' },
+  '공명':      { ico:'ic-crown',  ds:'한 턴에 같은 계율의 카드를 <b>2장째</b> 쓰면 발동하는 추가 효과. 돌격=공격 +2, 수비=보호막 +4, 봉인=적 취약, 변칙=1드로우, 지배=마력 +1.' },
+  'SP':        { ico:'ic-odd',    ds:'정신력. <b>-45~+45</b>. 높을수록 위력과 치명타 확률이 오르고, -45에 닿으면 심연 잠식이 발동한다.' },
+  '심연 잠식': { ico:'ic-skull',  ds:'SP가 <b>-45</b>에 닿으면 발동. 이성이 무너져 적과 아군을 가리지 않고 공격하고, 자신도 다친다.' },
+  '백의 칸':   { ico:'ic-seal',   ds:'아그네스가 빛의 칸에 서 있는 턴. 회복·보호막이 강화된다.' },
+  '흑의 칸':   { ico:'ic-seal',   ds:'아그네스가 어둠의 칸에 서 있는 턴. 취약·출혈이 강해진다.' }
+};
+var KW_ORDER = ['전진','승진','도발','보호막','회복','드로우','재순환','마력','공격 강화','전체 공격','방어 무시','치명타','취약','약화','출혈','정화','흑돌 낙인','백돌 낙인','사목','5목 처형','석주','공명','SP','심연 잠식','백의 칸','흑의 칸'];
+
+/* 카드에 실제로 붙은 키워드만 골라낸다 (효과 칩 → 카드 문장 → 계율 순) */
+function cardKeywordList(id){
+  var c = CARDS[id];
+  if(!c) return [];
+  var set = {};
+  function add(k){ if(KEYWORDS[k]) set[k] = 1; }
+  var plain = ((c.name || '') + ' ' + (c.txt || '')).replace(/<[^>]+>/g, ' ');
+  var effs = c.eff || [];
+  for(var i=0;i<effs.length;i++){
+    var t = effs[i][0], v = String(effs[i][1] == null ? '' : effs[i][1]);
+    if(t === 'fwd'){ add('전진'); if(c.o === 'edwin') add('승진'); }
+    else if(t === 'shield') add('보호막');
+    else if(t === 'heal') add('회복');
+    else if(t === 'draw') add('드로우');
+    else if(t === 'shuffle') add('재순환');
+    else if(t === 'mana') add('마력');
+    else if(t === 'taunt') add('도발');
+    else if(t === 'vuln') add('취약');
+    else if(t === 'bleed') add('출혈');
+    else if(t === 'buff') add('공격 강화');
+    else if(t === 'pierce') add('방어 무시');
+    else if(t === 'crit') add('치명타');
+    else if(t === 'cleanse'){
+      add('정화');
+      if(v.indexOf('돌') >= 0) { add('흑돌 낙인'); add('백돌 낙인'); }
+    }
+    else if(t === 'dmg'){ if(v.indexOf('전체') >= 0) add('전체 공격'); }
+    else if(t === 'cond'){
+      if(v.indexOf('전진') >= 0) add('전진');
+      if(v.indexOf('취약') >= 0) add('취약');
+      if(v.indexOf('백의 칸') >= 0) add('백의 칸');
+      if(v.indexOf('흑의 칸') >= 0) add('흑의 칸');
+    }
+  }
+  if(c.aoe) add('전체 공격');
+  if(c.o === 'edwin' && set['전진']) add('승진');
+  if(c.o === 'agnes'){
+    if(plain.indexOf('백의 칸') >= 0) add('백의 칸');
+    if(plain.indexOf('흑의 칸') >= 0) add('흑의 칸');
+  }
+  if(c.sp) add('SP');
+  if((c.sp || 0) < 0) add('심연 잠식');
+  for(var k in KEYWORDS){ if(k.length >= 2 && plain.indexOf(k) >= 0) add(k); }
+  add('공명');
+  var out = [];
+  for(var j=0;j<KW_ORDER.length;j++){ if(set[KW_ORDER[j]]) out.push(KW_ORDER[j]); }
+  for(var k2 in set){ if(out.indexOf(k2) < 0) out.push(k2); }
+  return out;
+}
+
+function kwItemHtml(k){
+  var w = KEYWORDS[k] || { ico:'ic-stone', ds:'' };
+  return '<div class="ci-kw-item"><div class="ci-kw-nm">'
+    + '<svg width="11" height="11"><use href="#' + (w.ico || 'ic-stone') + '"/></svg>' + k + '</div>'
+    + '<div class="ci-kw-ds">' + (w.ds || '') + '</div></div>';
+}
+
+function cardTargetLabel(c){
+  if(!c) return '—';
+  if(c.aoe) return '적 전체';
+  if(c.t === 'enemy') return '적 1체';
+  if(c.t === 'ally') return '아군 1체';
+  return '자신 · 아군';
+}
+
+function cardDetailHtml(id){
+  var c = CARDS[id];
+  if(!c) return '<div class="ci-eff-empty">카드 정보를 찾을 수 없다.</div>';
+  var owner = c.o ? PIECE_BY_ID[c.o] : null;
+  var disc = DISC_COLOR[c.d] || '#7d7690';
+  var kws = cardKeywordList(id);
+  var effRows = (c.eff || []).map(function(e){
+    var m = EFF_META[e[0]] || { ico:'ic-stone', cls:'' };
+    var lbl = EFF_LABEL[e[0]] || e[0];
+    var val = String(e[1]);
+    if(e[0] === 'pierce' && val === '방무') val = '방어도를 무시';
+    return '<div class="ci-eff-row"><span class="eff ' + m.cls + '"><svg width="10" height="10"><use href="#' + m.ico + '"/></svg></span>'
+      + '<span class="lbl">' + lbl + '</span><span class="val">' + val + '</span></div>';
+  }).join('');
+  return '<div class="ci-hero">'
+      + '<div class="ci-cardbox">' + cardHtml(id, 'ci-look', '', '') + '</div>'
+      + '<div class="ci-info">'
+      +   '<div class="ci-kick">CARD · ' + c.d + '</div>'
+      +   '<div class="ci-name">' + c.name + '</div>'
+      +   '<div class="ci-owner"><span class="dg" style="--disc:' + disc + '"></span>' + (owner ? owner.name + ' · ' + owner.title : '이계의 카드') + '</div>'
+      +   '<div class="ci-tags"><span class="ci-tag cost">비용 ' + c.c + '</span>'
+      +     '<span class="ci-tag">' + c.d + '</span>'
+      +     '<span class="ci-tag tgt">' + cardTargetLabel(c) + '</span></div>'
+      +   '<div class="ci-desc">' + c.txt + '</div>'
+      + '</div></div>'
+    + '<h4>효과</h4>'
+    + '<div class="ci-eff">' + (effRows || '<div class="ci-eff-empty">수치 효과 없이 문장으로만 작동하는 카드다.</div>') + '</div>'
+    + '<h4>키워드 ' + kws.length + '</h4>'
+    + '<div class="ci-kw">' + kws.map(kwItemHtml).join('') + '</div>'
+    + '<p class="ci-hint">카드를 길게 누르거나 우클릭하면 언제든 이 창이 열린다.</p>';
+}
+
+var CARD_INSPECT_AT = 0;
+function cardInspectOpen(){
+  var m = document.getElementById('cardInspectModal');
+  return !!(m && m.classList && m.classList.contains('open'));
+}
+function openCardInspect(id){
+  if(!CARDS[id]) return;
+  var body = document.getElementById('ciBody');
+  var m = document.getElementById('cardInspectModal');
+  if(!body || !m) return;
+  body.innerHTML = cardDetailHtml(id);
+  m.classList.add('open');
+  CARD_INSPECT_AT = Date.now();
+  sfx('select');
+}
+function closeCardInspect(){
+  var m = document.getElementById('cardInspectModal');
+  if(m) m.classList.remove('open');
+}
+
+/* 길게 누르기(포인터 420ms) · 우클릭(contextmenu) — 누른 카드가 시전되지 않게 막는다 */
+var CARD_HOLD = { id:null, timer:null, x:0, y:0, fired:false };
+var CARD_CLICK_GUARD = 0;
+function cardIdAt(node){
+  var t = node;
+  while(t && t !== document){
+    if(t.getAttribute){
+      var cid = t.getAttribute('data-cid');
+      if(cid && CARDS[cid]) return cid;
+      if(t.id === 'app') return null;
+    }
+    t = t.parentNode;
+  }
+  return null;
+}
+function cardHoldStop(){
+  if(CARD_HOLD.timer){ clearTimeout(CARD_HOLD.timer); CARD_HOLD.timer = null; }
+}
+function cardHoldStart(ev){
+  if(!ev || (ev.button !== undefined && ev.button > 0)) return;
+  var cid = cardIdAt(ev.target);
+  if(!cid) return;
+  cardHoldStop();
+  CARD_HOLD.id = cid;
+  CARD_HOLD.x = ev.clientX || 0;
+  CARD_HOLD.y = ev.clientY || 0;
+  CARD_HOLD.fired = false;
+  CARD_HOLD.timer = setTimeout(function(){
+    CARD_HOLD.timer = null;
+    if(!CARD_HOLD.id) return;
+    CARD_HOLD.fired = true;
+    openCardInspect(CARD_HOLD.id);
+    CARD_CLICK_GUARD = Date.now() + 900;
+  }, 420);
+}
+function wireCardInspect(){
+  document.addEventListener('contextmenu', function(ev){
+    var cid = cardIdAt(ev.target);
+    if(!cid) return;
+    ev.preventDefault();
+    cardHoldStop();
+    openCardInspect(cid);
+  });
+  document.addEventListener('pointerdown', cardHoldStart, true);
+  document.addEventListener('pointermove', function(ev){
+    if(!CARD_HOLD.timer) return;
+    if(Math.abs((ev.clientX || 0) - CARD_HOLD.x) > 10 || Math.abs((ev.clientY || 0) - CARD_HOLD.y) > 10) cardHoldStop();
+  }, true);
+  document.addEventListener('pointerup', function(){
+    if(CARD_HOLD.fired){
+      CARD_CLICK_GUARD = Date.now() + 450;
+      CARD_HOLD.fired = false;
+    }
+    cardHoldStop();
+    CARD_HOLD.id = null;
+  }, true);
+  document.addEventListener('pointercancel', function(){
+    cardHoldStop();
+    CARD_HOLD.id = null;
+    CARD_HOLD.fired = false;
+  }, true);
+  document.addEventListener('click', function(ev){
+    if(Date.now() < CARD_CLICK_GUARD){
+      CARD_CLICK_GUARD = 0;
+      ev.preventDefault();
+      ev.stopPropagation();
+    }
+  }, true);
+}
+
+/* ============================================================
+   14d. 승진 연출 — 금빛 왕관 · 빛기둥 (판을 막지 않는다)
+   ============================================================ */
+function playPromotion(p){
+  if(!p) return;
+  banner('👑 승진!', '공격 +3 · 최대 HP +5', false, 1600);
+  sfx('res');
+  setTimeout(function(){ sfx('crit'); }, 150);
+  screenFlash('gold', 280);
+  pushPulse('pc-' + p.id, 'promo-burst', 950);
+  pushVfx('pc-' + p.id, 'promotion', { size: 122, delay: 20, ay: 0.42 });
+  pushFx('pc-' + p.id, '👑 ×' + p.promo, 'crit');
+}
+
+/* ============================================================
+   14e. 장별 규칙 — 장마다 다른 규칙을 전투 규칙에서 분리
+   ============================================================ */
+var CHAPTER_RULES = {
+  1: {
+    kick:'CHAPTER RULE · CH.01',
+    name:'오목의 저주',
+    sub:'연속 오목 · 석주 낙하',
+    lede:'흑백의 돌이 뿌리처럼 얽힌 정원. 이 장에서는 적의 공격이 살갗이 아니라 <b>판 위에 낙인</b>을 찍는다. 아래 규칙은 <b>1장에서만</b> 적용된다.',
+    items:[
+      ['낙인', '적에게 피격될 때마다 아군 슬롯 하나에 <b>흑돌 또는 백돌</b>이 놓인다. 이미 돌이 있는 칸은 다시 찍히지 않는다.'],
+      ['사목', '같은 색 돌이 <b>4개</b> 이어지면 경고가 울린다. 다음 수에 5개가 되면 처형이 발동한다.'],
+      ['5목 처형', '다섯 칸이 같은 색 돌로 가득 차면 <b>석주</b>가 떨어져 파티 전체가 고정 피해를 입는다. 방어와 보호막을 무시한다.'],
+      ['정화', '돌을 걷어내는 유일한 방법. 아그네스의 <b>돌 정화</b>, <b>성역의 빗금</b>, 이계의 <b>오목의 한 수</b>가 줄을 끊는다.'],
+      ['두 색', '흑돌과 백돌은 서로 다른 줄로 센다. 한 색만 5개가 되면 처형, 섞여 있으면 무효다.'],
+      ['파티 전체', '돌은 기물이 쓰러져도 자리를 비우지 않는다. 쓰러진 기물의 칸까지 5목에 포함된다.']
+    ],
+    kw:['흑돌 낙인','백돌 낙인','사목','5목 처형','석주','정화'],
+    note:'<b>2장 《바둑의 심연》</b>은 활로와 단수, <b>3장 《장기의 혈전장》</b>은 포의 사선과 궁성 — 각 장의 규칙은 그 장이 열릴 때 이곳에 추가된다.'
+  }
+};
+
+var chapterRulesSel = 1;
+function chapterRuleTitle(ch){ return ch.no + '장 《' + ch.title + '》'; }
+function chapterRulePanelHtml(no){
+  var ch = chapterByNo(no);
+  if(!ch) return '';
+  var full = CHAPTER_RULES[no];
+  if(!full){
+    return '<div class="cr-hero"><span class="cr-kick">CHAPTER RULE · CH.' + (ch.no < 10 ? '0' : '') + ch.no + '</span>'
+      + '<div class="cr-title">' + chapterRuleTitle(ch) + '</div>'
+      + '<div class="cr-sub">' + ch.rule + ' · ' + ch.genre + '</div></div>'
+      + '<p class="cr-lede">' + ch.theme + '</p>'
+      + '<div class="cr-soon"><b>아직 열리지 않은 장</b>이다. 장이 열리면 이곳에 그 장만의 규칙과 키워드가 추가된다.</div>'
+      + '<div class="cr-note">지금 적용되는 장별 규칙은 <b>1장 《오목의 숲》 — 오목의 저주</b>뿐이다.</div>';
+  }
+  var items = full.items.map(function(it){
+    return '<div class="rule-li"><b>' + it[0] + '</b><span>' + it[1] + '</span></div>';
+  }).join('');
+  return '<div class="cr-hero"><span class="cr-kick">' + full.kick + '</span>'
+      + '<div class="cr-title">' + chapterRuleTitle(ch) + '</div>'
+      + '<div class="cr-sub">' + full.name + ' · ' + full.sub + '</div></div>'
+    + '<p class="cr-lede">' + full.lede + '</p>'
+    + '<h4>이 장의 규칙</h4>' + items
+    + '<h4>이 장의 키워드</h4><div class="ci-kw">' + full.kw.map(kwItemHtml).join('') + '</div>'
+    + '<div class="cr-note">' + full.note + '</div>';
+}
+
+function renderChapterRules(no){
+  var box = document.getElementById('chapterRulesBody');
+  if(!box) return;
+  if(no) chapterRulesSel = no;
+  var chs = CHAPTERS.filter(function(c){ return !c.side; });
+  var rail = chs.map(function(c){
+    var on = c.no === chapterRulesSel;
+    return '<button class="cr-chip' + (on ? ' on' : '') + (c.play ? '' : ' lock') + '" data-cr="' + c.no + '">'
+      + c.no + '장 ' + c.title + (c.play ? '' : ' · 예고') + '</button>';
+  }).join('');
+  box.innerHTML = '<div class="cr-rail">' + rail + '</div>' + chapterRulePanelHtml(chapterRulesSel);
+}
+
+function openChapterRules(no){
+  var box = document.getElementById('chapterRulesBody');
+  var m = document.getElementById('chapterRulesModal');
+  if(!box || !m) return;
+  chapterRulesSel = no || chapterRulesSel || 1;
+  renderChapterRules(chapterRulesSel);
+  m.classList.add('open');
+  sfx('click');
+}
+function closeChapterRules(){
+  var m = document.getElementById('chapterRulesModal');
+  if(m) m.classList.remove('open');
+}
+
+/* 전투 규칙의 카드 표기 범례 — 효과 칩과 같은 아이콘으로 그린다 */
+function rulesLegendHtml(){
+  var order = [['dmg','피해'],['pierce','방어 무시'],['crit','치명타'],['shield','보호막'],['heal','회복'],
+    ['cleanse','정화'],['draw','드로우'],['shuffle','재순환'],['mana','마력'],['sp','SP'],
+    ['fwd','전진'],['buff','아군 공격'],['taunt','도발'],['vuln','취약'],['bleed','출혈'],['cond','조건']];
+  return order.map(function(o){
+    var m = EFF_META[o[0]] || { ico:'ic-stone', cls:'' };
+    return '<span class="leg"><span class="eff ' + m.cls + '"><svg width="9" height="9"><use href="#' + m.ico + '"/></svg></span>' + o[1] + '</span>';
+  }).join('');
+}
+
+/* ============================================================
    15. RENDER — SCREENS
    ============================================================ */
 function showScreen(name){
@@ -4567,6 +5134,7 @@ function renderChapters(){
     html += '</div>';
   });
   html += '<div class="ch-foot">이후 장은 순차 업데이트</div>';
+  html += '<button class="ch-rules-btn" data-chrules="1">장별 규칙 보기 · 1장 《오목의 숲》 오목의 저주</button>';
   var body = document.getElementById('chBody');
   if(body) body.innerHTML = html;
 }
@@ -4770,7 +5338,7 @@ function renderCodex(tab){
         var c = CARDS[id];
         var has = unlocked('card', id);
         var inDeck = state.run.deck.filter(function(x){ return x === id; }).length;
-        html += '<div class="cx-row' + (has ? '' : ' locked') + '">'
+        html += '<div class="cx-row' + (has ? '' : ' locked') + '"' + (has ? ' data-cid="' + id + '"' : '') + '>'
           + '<div class="l"><div class="nm">' + (has ? c.name : '???') + ' <span style="color:' + DISC_COLOR[c.d] + ';font-size:9px">' + c.d + '</span></div>'
           + '<div class="ds">' + (has ? c.txt.replace(/<[^>]+>/g, '') : '미발견 — 원정에서 획득하면 기록된다') + '</div></div>'
           + '<div class="r">' + cardCost(c) + (inDeck ? ' <span style="color:#8a7328">×' + inDeck + '</span>' : '') + '</div>'
@@ -4820,7 +5388,7 @@ function openDeck(){
   var html = '<h4>카드 ' + state.run.deck.length + '장</h4><div class="deck-grid">';
   ids.forEach(function(id){
     var c = CARDS[id];
-    html += '<div class="deck-cell"><span class="deck-cost">' + cardCost(c) + '</span>'
+    html += '<div class="deck-cell" data-cid="' + id + '"><span class="deck-cost">' + cardCost(c) + '</span>'
       + '<span class="deck-nm">' + c.name + '</span>'
       + (counts[id] > 1 ? '<span class="deck-cnt">×' + counts[id] + '</span>' : '')
       + '</div>';
@@ -4872,6 +5440,7 @@ function toggleSound(){
    19. INTERACTION
    ============================================================ */
 function onHandTap(i){
+  if(cardInspectOpen()) return;
   if(state.busy || state.phase !== 'player') return;
   var id = state.hand[i];
   if(!id) return;
@@ -4943,11 +5512,46 @@ function wire(){
     if(ev.target === this) this.classList.remove('open');
   });
 
+  /* 장별 규칙 */
+  document.getElementById('btnChapterRules').addEventListener('click', function(){
+    sfx('click'); openChapterRules(1);
+  });
+  document.getElementById('btnRulesToChapterRules').addEventListener('click', function(){
+    document.getElementById('rulesModal').classList.remove('open');
+    openChapterRules(1);
+  });
+  document.getElementById('chapterRulesClose').addEventListener('click', function(){ sfx('click'); closeChapterRules(); });
+  document.getElementById('chapterRulesModal').addEventListener('click', function(ev){
+    if(ev.target === this) closeChapterRules();
+  });
+  document.getElementById('chapterRulesBody').addEventListener('click', function(ev){
+    var t = ev.target;
+    while(t && t !== this && !(t.getAttribute && t.getAttribute('data-cr'))) t = t.parentNode;
+    if(!t || t === this) return;
+    renderChapterRules(parseInt(t.getAttribute('data-cr'), 10));
+    sfx('select');
+  });
+
+  /* 카드 상세 — 길게 누르기 · 우클릭 */
+  document.getElementById('ciClose').addEventListener('click', function(){ sfx('click'); closeCardInspect(); });
+  document.getElementById('cardInspectModal').addEventListener('click', function(ev){
+    if(ev.target !== this) return;
+    if(Date.now() - CARD_INSPECT_AT < 420) return;
+    closeCardInspect();
+  });
+
   /* chapter select */
   document.getElementById('btnChBack').addEventListener('click', function(){
     sfx('click');
     showScreen('home');
     renderHome();
+  });
+  document.getElementById('chBody').addEventListener('click', function(ev){
+    var t = ev.target;
+    while(t && t !== this && !(t.getAttribute && t.getAttribute('data-chrules'))) t = t.parentNode;
+    if(!t || t === this) return;
+    sfx('click');
+    openChapterRules(1);
   });
   document.getElementById('chBody').addEventListener('click', function(ev){
     var t = ev.target;
@@ -5070,6 +5674,11 @@ function wire(){
   });
   document.getElementById('menuCodex').addEventListener('click', function(){ closeMenu(); openCodex('pieces'); });
   document.getElementById('menuDeck').addEventListener('click', function(){ closeMenu(); openDeck(); });
+  document.getElementById('menuChapterRules').addEventListener('click', function(){
+    sfx('click');
+    closeMenu();
+    openChapterRules(state.screen === 'battle' || state.screen === 'reward' ? (state.chapter || 1) : 1);
+  });
   document.getElementById('menuStory').addEventListener('click', function(){
     sfx('click');
     closeMenu();
@@ -5181,10 +5790,13 @@ function wire(){
     });
   }
   document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && cardInspectOpen()){ closeCardInspect(); return; }
     if(!storyState) return;
     if(ev.key === 'Escape'){ storySkip(); }
     else if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); storyAdvance(); }
   });
+
+  wireCardInspect();
 }
 
 /* ============================================================
@@ -5405,7 +6017,7 @@ function storyReplayChapterOne(){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v1.6';
+var APP_VER = 'v1.7';
 var REPORT_URL = 'https://github.com/Nerser12/forbidden-board';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
@@ -5638,6 +6250,8 @@ function boot(){
   refreshAdminUi();
   renderHome();
   showScreen('home');
+  var lg = document.getElementById('rulesLegend');
+  if(lg) lg.innerHTML = rulesLegendHtml();
   var ver = document.getElementById('verLabel');
   if(ver) ver.textContent = APP_VER;
 }
