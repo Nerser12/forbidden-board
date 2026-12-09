@@ -1833,7 +1833,7 @@ svg{display:block}
 </div>
 
 <!-- ============ STORY CUTSCENE ============ -->
-<div id="storyModal" role="dialog" aria-label="스토리">
+<div id="storyModal" role="dialog" aria-label="스토리" aria-hidden="true">
   <div class="st-board" aria-hidden="true"></div>
   <div class="st-vig" aria-hidden="true"></div>
   <div class="st-grain" aria-hidden="true"></div>
@@ -4166,7 +4166,7 @@ function wire(){
    20. STORY CUTSCENES — 제1장 《오목의 숲》
    ============================================================ */
 var STORY_SPEAKERS = {
-  narr:      { name:'나레이션', role:'오목의 숲의 기록', art:'crest', vb:'0 0 100 100' },
+  narr:      { name:'나레이션', role:'오목의 숲의 기록', art:'crest', vb:'0 0 120 120' },
   isolde:    { name:'이솔데', role:'왕관 없는 망국의 섭정', art:'pc-queen', vb:'0 0 100 130' },
   balthazar: { name:'발타자르', role:'무너진 성탑의 수문장', art:'pc-rook', vb:'0 0 100 130' },
   edwin:     { name:'에드윈', role:'여덟 번째 칸의 보병', art:'pc-pawn', vb:'0 0 100 130' },
@@ -4231,6 +4231,15 @@ var STORY = {
 var STORY_SEEN = {};
 var storyState = null;
 
+/* 나레이션 컷의 그림 — 오목판 위의 흑돌과 백돌 */
+var STORY_NARR_ART = '<g stroke="rgba(212,175,55,.20)" stroke-width="1">'
+  + '<path d="M60 2v116M2 60h116"/></g>'
+  + '<circle cx="60" cy="60" r="46" fill="none" stroke="rgba(212,175,55,.16)" stroke-width=".8" stroke-dasharray="2 6"/>'
+  + '<circle cx="46" cy="47" r="25" fill="url(#gStoneB)" stroke="#0b0a10" stroke-width="1"/>'
+  + '<circle cx="33" cy="35" r="7" fill="#8f8899" opacity=".32"/>'
+  + '<circle cx="76" cy="75" r="25" fill="url(#gStoneW)" stroke="rgba(11,10,16,.75)" stroke-width="1"/>'
+  + '<circle cx="68" cy="67" r="7" fill="#ffffff" opacity=".55"/>';
+
 function storyPlayOnce(key, next){
   if(!STORY[key] || STORY_SEEN[key]){ next(); return; }
   storyPlay([key], next);
@@ -4243,6 +4252,7 @@ function storyPlay(keys, done){
   if(!modal){ if(done) done(); return; }
   storyState = { keys:keys.slice(), key:0, shot:0, done:done || null, timer:null, full:'', typing:false };
   modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
   storyShowShot();
 }
 
@@ -4267,7 +4277,7 @@ function storyShowShot(){
   el = document.getElementById('storyArt');
   if(el){
     el.setAttribute('viewBox', sp.vb);
-    el.innerHTML = '<use href="#' + sp.art + '"/>';
+    el.innerHTML = isNarr ? STORY_NARR_ART : ('<use href="#' + sp.art + '"/>');
   }
   el = document.getElementById('storyCount');
   if(el) el.textContent = (storyState.shot + 1) + ' / ' + sc.shots.length;
@@ -4343,7 +4353,7 @@ function storyFinish(){
   for(var i=0;i<st.keys.length;i++) STORY_SEEN[st.keys[i]] = 1;
   storyState = null;
   var modal = document.getElementById('storyModal');
-  if(modal) modal.classList.remove('open');
+  if(modal){ modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
   var next = document.getElementById('storyNext');
   if(next) next.classList.remove('on');
   if(st.done) setTimeout(st.done, 200);
