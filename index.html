@@ -2102,6 +2102,7 @@ body.admin-on .admin-state{color:#ffd9a0}
 <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
 <symbol id="ic-seal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 4v16M9 9h6M9 15h6" stroke="currentColor" stroke-width="1.3" opacity=".7"/></symbol>
 <symbol id="ic-odd" viewBox="0 0 24 24"><path d="M6 18V9h6V4l6 6-6 6V9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="6" cy="19.5" r="1.4" fill="currentColor"/></symbol>
+<symbol id="ic-fwd" viewBox="0 0 24 24"><path d="M3.5 6.5L9 12l-5.5 5.5M12 6.5L17.5 12 12 17.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 6v12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="ic-crown" viewBox="0 0 24 24"><path d="M4 18l-1-9 5 3 4-7 4 7 5-3-1 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 20h14" stroke="currentColor" stroke-width="1.6"/></symbol>
 <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 5h7v15H4zM13 5h7v15h-7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M11 6v13M13 6v13" stroke="currentColor" stroke-width="1.2" opacity=".6"/></symbol>
 <symbol id="ic-sound" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6M19 7c2.5 2.5 2.5 7.5 0 10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
@@ -2145,7 +2146,7 @@ body.admin-on .admin-state{color:#ffd9a0}
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.7</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.7.1</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -4193,7 +4194,7 @@ var EFF_META = {
   shuffle:{ ico:'ic-draw',   cls:'draw' },
   mana:   { ico:'ic-stone',  cls:'mana' },
   sp:     { ico:'ic-odd',    cls:'sp' },
-  fwd:    { ico:'ic-odd',    cls:'sp' },
+  fwd:    { ico:'ic-fwd',    cls:'sp' },
   buff:   { ico:'ic-crown',  cls:'buff' },
   taunt:  { ico:'ic-taunt',  cls:'taunt' },
   vuln:   { ico:'ic-seal',   cls:'debuff' },
@@ -4501,7 +4502,7 @@ function allyStatusRows(u){
     desc:'받는 피해를 먼저 흡수한다. 남은 보호막은 <b>다음 아군 턴</b>이 시작되면 사라진다.' });
   if(u.str > 0) rows.push({ tone:'good', ico:icoSvg('ic-sword'), name:'공격력 증가', val:'+' + u.str,
     desc:'이번 턴 모든 공격 피해에 <b>+' + u.str + '</b>. 턴이 바뀌면 사라진다.' });
-  if(u.fwd > 0) rows.push({ tone:'good', ico:icoSvg('ic-odd'), name:'전진', val:u.fwd + ' / 3',
+  if(u.fwd > 0) rows.push({ tone:'good', ico:icoSvg('ic-fwd'), name:'전진', val:u.fwd + ' / 3',
     desc:'공격할 때마다 쌓이다 <b>3</b>이 되면 승진한다 (최대 3회). ‘최후의 한 걸음’은 전진을 최대 6까지 계산해 ×2 피해로 바꾼다.' });
   if(u.promo > 0) rows.push({ tone:'gold', ico:icoSvg('ic-crown'), name:'승진', val:'×' + u.promo + (u.promo >= PROMO_CAP ? ' (최대)' : ''),
     desc:'영구히 공격 <b>+' + (3 * u.promo) + '</b>, 최대 HP <b>+' + (5 * u.promo) + '</b>. 더 이상 승진하지 않는 대신 전진은 <b>9</b>까지 쌓인다.' });
@@ -4741,7 +4742,7 @@ function toast(msg){
    카드 전문과, 그 카드에 실제로 붙어 있는 키워드의 뜻을 함께 보여준다.
    ============================================================ */
 var KEYWORDS = {
-  '전진':      { ico:'ic-odd',    ds:'에드윈이 공격할 때마다 1씩 쌓이는 성장 수치. <b>3</b>이 되면 승진하고, 승진이 끝난 뒤에는 <b>9</b>까지 쌓인다.' },
+  '전진':      { ico:'ic-fwd',    ds:'에드윈이 공격할 때마다 1씩 쌓이는 성장 수치. <b>3</b>이 되면 승진하고, 승진이 끝난 뒤에는 <b>9</b>까지 쌓인다.' },
   '승진':      { ico:'ic-crown',  ds:'전진 3을 채운 에드윈이 한 단계 오르는 것. 영구히 <b>공격 +3 · 최대 HP +5</b>, 최대 <b>3회</b>까지.' },
   '도발':      { ico:'ic-taunt',  ds:'발타자르가 적의 <b>단일 공격을 모두 자신에게</b> 끌어온다. <b>[전체]</b> 공격은 막지 못하고, 아군 턴마다 1씩 줄어든다.' },
   '보호막':    { ico:'ic-shield', ds:'피해를 먼저 흡수하는 임시 HP. <b>그 턴이 끝나면</b> 사라진다.' },
@@ -6017,7 +6018,7 @@ function storyReplayChapterOne(){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v1.7';
+var APP_VER = 'v1.7.1';
 var REPORT_URL = 'https://github.com/Nerser12/forbidden-board';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
