@@ -1392,7 +1392,7 @@ body.admin-on .admin-state{color:#ffd9a0}
 .rp-ctx-list dd{margin:0;flex:1;min-width:0;font-family:var(--mono);font-size:10px;color:var(--ivory-dim);word-break:break-all}
 .rp-actions{display:flex;flex-direction:column;gap:7px;margin-top:16px}
 .rp-go,.rp-copy{width:100%;padding:12px 10px;border-radius:2px;font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;text-indent:.1em;transition:transform .1s,filter .15s}
-.rp-go{color:var(--gold-2);background:linear-gradient(180deg,#3a1220,#1a0a12);box-shadow:inset 0 0 0 1px rgba(204,58,81,.6),0 0 18px rgba(163,29,50,.24)}
+.rp-go{color:#ffeab4;font-weight:600;background:linear-gradient(180deg,#3a1220,#1a0a12);box-shadow:inset 0 0 0 1px rgba(204,58,81,.6),0 0 18px rgba(163,29,50,.24);text-shadow:0 0 10px rgba(212,175,55,.28)}
 .rp-copy{color:var(--ivory-dim);background:rgba(21,19,30,.72);box-shadow:inset 0 0 0 1px rgba(212,175,55,.22)}
 .rp-go:active,.rp-copy:active{transform:translateY(1px)}
 .rp-copy.done{color:var(--gold-2);box-shadow:inset 0 0 0 1px rgba(212,175,55,.55),0 0 12px rgba(212,175,55,.14)}
@@ -5404,6 +5404,8 @@ function boot(){
   refreshAdminUi();
   renderHome();
   showScreen('home');
+  var ver = document.getElementById('verLabel');
+  if(ver) ver.textContent = APP_VER;
 }
 
 boot();
