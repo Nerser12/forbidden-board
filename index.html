@@ -1215,7 +1215,7 @@ body.admin-on .admin-state{color:#ffd9a0}
 .admin-status .admin-flag{margin-left:auto}
 .admin-note{margin-top:11px;font-size:10.5px;line-height:1.7;color:#a9a2b5;word-break:keep-all}
 .admin-note b{color:var(--gold-2);font-weight:600}
-.admin-note .red{color:var(--crimson-2)}
+.admin-note .red{display:block;margin-top:4px;color:#d08b98;font-size:10px}
 .admin-label{display:block;margin:14px 0 5px;font-family:var(--serif);font-size:9.5px;letter-spacing:.2em;color:var(--gold-dim)}
 .admin-input{
   width:100%;padding:11px 12px;border-radius:2px;background:rgba(10,9,15,.9);
@@ -1235,9 +1235,10 @@ body.admin-on .admin-state{color:#ffd9a0}
 .card-cost.admin{background:radial-gradient(circle at 34% 28%,#e6bb62,#8e1f2f 78%);color:#fff6dd;
   box-shadow:inset 0 0 0 1px rgba(255,226,160,.9),0 0 10px rgba(204,58,81,.7),0 2px 6px rgba(0,0,0,.6)}
 .card.admin-card{box-shadow:inset 0 0 0 1px rgba(204,58,81,.55),0 8px 16px rgba(0,0,0,.6),0 0 16px rgba(163,29,50,.22)}
-.admin-tag{display:block;font-family:var(--mono);font-size:8.5px;line-height:1.3;letter-spacing:.02em;
+.admin-tag{display:block;font-family:var(--mono);font-size:8.5px;line-height:1.35;letter-spacing:0;
   color:#ffe0a8;margin-bottom:3px}
-.admin-tag b{color:#ff9fae;font-weight:700}
+.admin-tag b{display:block;white-space:nowrap;font-weight:700}
+.admin-tag b.c{color:#ff9fae}
 .admin-orig{display:block;font-size:8.5px;line-height:1.4;color:#8f8899;opacity:.75}
 </style>
 </head>
@@ -1903,7 +1904,7 @@ body.admin-on .admin-state{color:#ffd9a0}
         <span class="admin-state" id="adminStateText">비활성</span>
         <span class="admin-flag" id="adminFlagModal">ADMIN ON</span>
       </div>
-      <p class="admin-note">코드를 넣으면 모든 카드가 <b>0 코스트</b>가 되고, 카드 효과가 <b>99 고정 피해</b>로 바뀐다. 카드에 적힌 원래 효과는 사라지고 적의 방어·보호막도 무시한다. <span class="red">밸런스를 무너뜨리는 금기의 손</span>이니 켜 두는 것은 권하지 않는다.</p>
+      <p class="admin-note">코드를 넣으면 모든 카드가 <b>0 코스트</b>가 되고, 카드 효과가 <b>99 고정 피해</b>로 바뀐다. 카드에 적힌 원래 효과는 사라지고 적의 방어·보호막도 무시한다.<span class="red">밸런스를 무너뜨리는 금기의 손 — 켜 두는 것은 권하지 않는다.</span></p>
       <label class="admin-label" for="adminCode">접근 코드</label>
       <input class="admin-input" id="adminCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="CODE">
       <div class="admin-err" id="adminErr" role="status" aria-live="polite"></div>
@@ -1911,7 +1912,7 @@ body.admin-on .admin-state{color:#ffd9a0}
         <button class="btn admin-go" id="btnAdminOn">활성화</button>
         <button class="btn ghost" id="btnAdminOff" disabled>비활성화</button>
       </div>
-      <div class="admin-hint">CODE 4 · 금단의 반상</div>
+      <div class="admin-hint">금단의 반상 · ADMIN ONLY</div>
     </div>
   </div>
 </div>
@@ -3544,7 +3545,7 @@ function cardHtml(id, cls, attrs, extra){
   var adm = adminOn();
   var cost = cardCost(c);
   var desc = adm
-    ? '<span class="admin-tag"><b>0코스트</b> · <b>99 고정 피해</b></span>'
+    ? '<span class="admin-tag"><b>0 코스트</b><b class="c">99 고정 피해</b></span>'
       + '<span class="admin-orig">' + c.txt + '</span>'
     : c.txt;
   return '<div class="card ' + (cls||'') + (adm ? ' admin-card' : '') + '" ' + (attrs||'') + ' style="--disc:' + disc + '">'
