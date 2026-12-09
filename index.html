@@ -32,8 +32,8 @@
   --line:rgba(212,175,55,.20);
   --line-2:rgba(212,175,55,.38);
   --ink:0 8px 22px rgba(0,0,0,.66);
-  --card-h:clamp(122px,17.2vh,158px);
-  --card-w:clamp(92px,25.5vw,106px);
+  --card-h:clamp(132px,17.6vh,158px);
+  --card-w:clamp(102px,26.5vw,110px);
   --art-h:clamp(48px,10.2vh,88px);
   --boss-h:clamp(58px,13vh,120px);
   --slot-art:clamp(26px,4.4vh,40px);
@@ -536,6 +536,7 @@ svg{display:block}
 .mini-badge.vuln{color:#ffc9a0;border:1px solid rgba(230,140,80,.6)}
 .mini-badge.weak{color:#b9a6d8;border:1px solid rgba(138,107,191,.6)}
 .mini-badge.bleed{color:#ff9aa6;border:1px solid rgba(204,58,81,.6)}
+.mini-badge.taunt{color:#ffd9a0;border:1px solid rgba(212,175,55,.7);background:rgba(212,175,55,.12)}
 
 /* hand */
 .hand-wrap{
@@ -600,8 +601,8 @@ svg{display:block}
   z-index:2;
 }
 .card-cost.free{background:radial-gradient(circle at 34% 28%,#6f7a58,#2a2d1e 78%);color:#eef0d8;box-shadow:inset 0 0 0 1px rgba(212,175,55,.7),0 2px 6px rgba(0,0,0,.6)}
-.card-head{padding-left:12px;min-height:26px}
-.card-name{font-family:var(--serif);font-size:11.5px;line-height:1.22;letter-spacing:.01em;color:var(--ivory);font-weight:600;word-break:keep-all}
+.card-head{padding-left:12px;min-height:24px}
+.card-name{font-family:var(--serif);font-size:11px;line-height:1.2;letter-spacing:.01em;color:var(--ivory);font-weight:600;word-break:keep-all}
 .card-owner{font-size:8px;color:var(--muted);letter-spacing:.02em;margin-top:1px;display:flex;align-items:center;gap:3px}
 .card-owner .dg{width:5px;height:5px;border-radius:50%;background:var(--disc)}
 .card-desc{
@@ -614,6 +615,22 @@ svg{display:block}
 .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:2px;padding-top:3px;border-top:1px solid rgba(212,175,55,.14)}
 .card-disc{font-family:var(--serif);font-size:8px;letter-spacing:.1em;color:var(--disc);opacity:.95}
 .card-sig{opacity:.5}
+/* card effect chips — every number on a card is readable at a glance */
+.card-eff{display:flex;flex-wrap:wrap;gap:1.5px;margin-top:2px}
+.eff{display:inline-flex;align-items:center;gap:1.5px;font-size:7px;line-height:1;padding:1.5px 2.5px;border-radius:2px;
+  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);color:#cfc8dc;white-space:nowrap;letter-spacing:0}
+.eff svg{opacity:.85;flex:0 0 auto;width:7px;height:7px}
+.eff b{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:0}
+.eff.dmg{color:#ffb8ae;box-shadow:inset 0 0 0 1px rgba(194,69,60,.55)}
+.eff.sh{color:#a9c6ea;box-shadow:inset 0 0 0 1px rgba(91,122,168,.6)}
+.eff.heal{color:#a8e0b6;box-shadow:inset 0 0 0 1px rgba(79,157,120,.55)}
+.eff.draw{color:#8fd8bd;box-shadow:inset 0 0 0 1px rgba(79,157,120,.55)}
+.eff.mana{color:#d8ecff;box-shadow:inset 0 0 0 1px rgba(140,180,230,.5)}
+.eff.sp{color:#d9c3ff;box-shadow:inset 0 0 0 1px rgba(138,107,191,.5)}
+.eff.buff{color:#f2df9b;box-shadow:inset 0 0 0 1px rgba(212,175,55,.5)}
+.eff.debuff{color:#ffc9a0;box-shadow:inset 0 0 0 1px rgba(230,140,80,.5)}
+.eff.taunt{color:#ffd9a0;box-shadow:inset 0 0 0 1px rgba(212,175,55,.6)}
+.eff.cond{color:#b9b2c8;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 
 .hint-bar{
   height:19px;display:flex;align-items:center;justify-content:center;
@@ -951,6 +968,20 @@ svg{display:block}
 .relic-ds{font-size:9px;color:#a8a2b8;line-height:1.4;margin-top:3px}
 .rest-btn{display:block;width:100%;text-align:center;padding:11px;border-radius:3px;background:rgba(163,29,50,.14);box-shadow:inset 0 0 0 1px rgba(204,58,81,.4);font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;color:#f0d3ce}
 .rest-btn.done{opacity:.5;pointer-events:none;text-decoration:line-through}
+/* victory auto-heal report */
+.heal-list{display:flex;flex-direction:column;gap:3px}
+.heal-row{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:3px;
+  background:rgba(79,157,120,.09);box-shadow:inset 0 0 0 1px rgba(79,157,120,.28);font-size:11px;color:#cfe0d6}
+.heal-row.rev{background:rgba(212,175,55,.08);box-shadow:inset 0 0 0 1px rgba(212,175,55,.32);color:#efe2bd}
+.heal-row .hl-nm{font-family:var(--serif);letter-spacing:.04em;color:var(--ivory)}
+.heal-row .hl-hp{margin-left:auto;font-family:var(--mono);font-size:10.5px;color:#a8e0b6}
+.heal-row.rev .hl-hp{color:#f2df9b}
+.heal-row .hl-tag{font-size:9px;letter-spacing:.06em;color:#8fbfa4;padding:1px 5px;border-radius:2px;background:rgba(79,157,120,.16)}
+.heal-row.rev .hl-tag{color:#f0d9a0;background:rgba(212,175,55,.16)}
+.heal-lead{font-size:10.5px;line-height:1.5;color:#a49db3;margin-bottom:6px}
+.heal-lead b{color:#a8e0b6}
+#resHealWrap{margin-top:10px}
+#resHealWrap h4{font-family:var(--serif);font-size:11px;letter-spacing:.12em;color:var(--gold-2);margin:0 0 6px}
 .reward-foot{margin-top:6px;display:flex;flex-direction:column;gap:8px}
 
 .result-stat{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid rgba(212,175,55,.10);font-size:12px}
@@ -1864,6 +1895,9 @@ body.admin-on .admin-state{color:#ffd9a0}
 <symbol id="ic-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 11-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-3 0-5 1-7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
 <symbol id="ic-skull" viewBox="0 0 24 24"><path d="M5 11a7 7 0 1114 0v4l-2 2v3H7v-3l-2-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="9" cy="11" r="1.6" fill="currentColor"/><circle cx="15" cy="11" r="1.6" fill="currentColor"/></symbol>
 <symbol id="ic-stone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="currentColor" opacity=".7"/></symbol>
+<symbol id="ic-heal" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="ic-draw" viewBox="0 0 24 24"><rect x="4" y="7" width="10" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4h9a2 2 0 012 2v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="ic-taunt" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 8v3.6M12 14.6h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 
 <div id="app">
@@ -1980,8 +2014,8 @@ body.admin-on .admin-state{color:#ffd9a0}
       <button class="pick-confirm" id="btnConfirmRelic" disabled>선택 확인</button>
     </div>
     <div class="sec">
-      <div class="sec-head"><span class="sec-title">모닥불</span><span class="sec-note">1회</span></div>
-      <button class="rest-btn" id="btnRest">불을 피워 다섯 기물의 상처를 태운다 · HP 40% 회복</button>
+      <div class="sec-head"><span class="sec-title">승리의 대가 · 자동 회복</span><span class="sec-note">선택 없음</span></div>
+      <div id="healList"></div>
     </div>
     <div class="reward-foot">
       <button class="btn primary" id="btnNextStage">숲의 더 깊은 곳으로</button>
@@ -2003,6 +2037,9 @@ body.admin-on .admin-state{color:#ffd9a0}
     <div class="result-stat"><span>완주 횟수</span><span id="resClears">0</span></div>
     <div class="result-stat"><span>최고 기록</span><span id="resBest">—</span></div>
     <div class="result-stat" style="border:0"><span>도감 수집</span><span id="resCodex">0%</span></div>
+  </div>
+  <div class="sec" id="resHealWrap" style="display:none;margin-bottom:14px">
+    <div id="resHealList"></div>
   </div>
   <div class="reward-foot">
     <button class="btn primary" id="btnRetry">다시 도전</button>
@@ -2154,9 +2191,11 @@ body.admin-on .admin-state{color:#ffd9a0}
     </div>
     <div class="modal-body" id="rulesBody">
       <h4>한 판의 흐름</h4>
-      <div class="rule-li"><b>턴</b><span>턴마다 카드 <b>5장</b>을 뽑고 마력 <b>3</b>을 쓴다. 손패의 카드를 탭해 고른 뒤, 적이나 아군을 탭하면 시전된다.</span></div>
-      <div class="rule-li"><b>마력</b><span>카드 왼쪽 위의 숫자가 비용이다. 턴이 끝나면 남은 마력은 사라지고 다음 턴에 다시 채워진다.</span></div>
-      <div class="rule-li"><b>적의 표식</b><span>적 머리 위의 표식은 다음 행동이다. 검 표식은 공격, ●/○는 그 공격이 남길 돌, 방패는 보호막, 왕관은 강화를 뜻한다.</span></div>
+      <div class="rule-li"><b>고정 드로우</b><span>턴이 시작되면 손패를 전부 버리고 <b>카드 5장</b>을 새로 뽑는다(기하학의 고삐를 지니면 6장). 덱이 바닥나면 버림 더미를 섞어 다시 쌓는다.</span></div>
+      <div class="rule-li"><b>쓰러진 기물</b><span>쓰러진 기물의 카드는 <b>뽑히지 않는다</b>. 덱·버림 더미에서도 걸러져 손패를 막지 않는다.</span></div>
+      <div class="rule-li"><b>마력</b><span>카드 왼쪽 위의 숫자가 비용이다. 턴이 시작되면 마력이 <b>3</b>으로 다시 채워진다.</span></div>
+      <div class="rule-li"><b>카드 표기</b><span>카드 아래 작은 칩이 효과다 — 검표는 피해, 방패는 보호막, 십자는 회복, 카드 두장은 드로우, 방패에 느낌표(도발)는 적의 표적을 빼앗는 효과다.</span></div>
+      <div class="rule-li"><b>적의 표식</b><span>적 머리 위의 표식은 다음 행동이다. 검 표식은 공격, ●/○는 그 공격이 남길 돌, 방패는 보호막, 왕관은 강화, <b>도발</b> 글자는 그 공격이 발타자르에게 유도되었다는 뜻이다.</span></div>
       <h4>계율과 공명</h4>
       <div class="rule-li"><b>다섯 계율</b><span>모든 카드는 돌격·수비·봉인·변칙·지배 중 하나에 속한다.</span></div>
       <div class="rule-li"><b>공명</b><span>한 턴에 같은 계율의 카드를 두 장 이상 쓰면 공명이 일어나 추가 효과가 발동한다.</span></div>
@@ -2164,8 +2203,10 @@ body.admin-on .admin-state{color:#ffd9a0}
       <div class="rule-li"><b>낙인</b><span>적에게 피격될 때마다 아군 슬롯에 흑돌 또는 백돌이 놓인다.</span></div>
       <div class="rule-li"><b>5목 처형</b><span>다섯 슬롯이 같은 색으로 가득 차면 석주가 떨어져 파티 전체가 고정 피해를 입는다. 수비와 정화로 줄을 끊어라.</span></div>
       <h4>기물의 상태</h4>
+      <div class="rule-li"><b>도발</b><span>발타자르가 도발 중이면 적의 <b>단일 공격이 모두 그에게</b> 향한다. 전체 공격(<b>[전체]</b>)은 막지 못하고, 아군 턴마다 1씩 줄어든다.</span></div>
+      <div class="rule-li"><b>전진 · 승진</b><span>에드윈은 전진이 3 모일 때마다 승진한다. 승진은 <b>최대 3회</b>까지만 가능하며, 그 뒤 전진은 9까지 쌓인다.</span></div>
       <div class="rule-li"><b>SP</b><span>-45에서 +45까지 오간다. 높을수록 위력과 치명타 확률이 오르고, -45에 닿으면 심연 잠식이 발동한다.</span></div>
-      <div class="rule-li"><b>쓰러짐</b><span>HP가 0이 되면 그 기물은 쓰러지고, 쓰러진 기물의 카드는 펼칠 수 없다. 판을 넘을 때 HP 35%로 다시 일어난다.</span></div>
+      <div class="rule-li"><b>자동 회복</b><span>판을 이기면 선택 없이 <b>살아 있는 기물은 최대 HP의 30%</b>, <b>쓰러진 기물은 35%</b>로 회복 또는 부활한다.</span></div>
       <div class="rule-li"><b>보호막</b><span>피해를 먼저 흡수하며, 그 턴이 끝나면 소멸한다.</span></div>
     </div>
   </div>
@@ -2234,10 +2275,10 @@ var DISC_COLOR = { '돌격':'#c2453c', '수비':'#5b7aa8', '봉인':'#8a6bbf', '
 var PIECES = [
   {
     id:'balthazar', name:'발타자르', kind:'rook', svg:'pc-rook', color:'#5b7aa8',
-    title:'무너진 성탑의 수문장', role:'수비 · 거점 방어', disc:'수비',
+    title:'무너진 성탑의 수문장', role:'수비 · 도발 탱커', disc:'수비',
     maxHp:66,
     quote:'성벽은 무너졌으되, 문지기는 아직 서 있다.',
-    passive:'받는 피해 25% 감소. 수비 카드의 보호막 +3.',
+    passive:'받는 피해 25% 감소. 수비 카드의 보호막 +3. 도발 카드로 적의 단일 공격을 자신에게 끌어온다.',
     blackout:'성탑 방패로 전장을 내리찍어 피아를 가리지 않고 타격한다.',
     bio:'흑백 왕국의 최후 방어선이던 북쪽 성탑을 홀로 지키던 근위병. 성벽이 무너지던 날, 왕관의 파편이 흩어질 시간을 벌기 위해 자신의 육체를 화강암과 융합시키는 금단의 서약을 맺었다. 왕국이 사라진 지금도 어깨에 부서진 성벽의 잔해를 짊어진 채, 남은 동료를 감싸는 움직이는 요새가 되었다.'
   },
@@ -2246,25 +2287,25 @@ var PIECES = [
     title:'여덟 번째 칸의 보병', role:'돌격 · 성장형 전위', disc:'돌격',
     maxHp:48,
     quote:'한 걸음, 또 한 걸음. 여덟 번째 칸에 닿기 전까진.',
-    passive:'공격할 때마다 전진 +1. 전진 3에서 프로모션 — 공격이 영구히 강화된다.',
+    passive:'공격할 때마다 전진 +1. 전진 3에서 프로모션(최대 3회) — 공격이 영구히 강화된다.',
     blackout:'이성을 잃고 가장 상처 입은 자에게 무차별 난타를 퍼붓는다.',
     bio:'성씨조차 없던 제2전열의 말단 보병. 대탁이 부서지던 날 부대원이 전멸하는 와중에, 부서진 왕관의 가장 작은 파편이 왼쪽 눈가에 박히며 기적적으로 살아남았다. 쓰러진 전우의 투구 조각을 허리에 매달고, 언젠가 적진의 끝에서 정식 기사로 승진하겠다는 강박 하나로 걷는다.'
   },
   {
     id:'agnes', name:'아그네스', kind:'bishop', svg:'pc-bishop', color:'#8a6bbf',
-    title:'사선의 이단 심문관', role:'봉인 · 정화와 회복', disc:'봉인',
+    title:'사선의 이단 심문관', role:'봉인 · 파티 버퍼', disc:'봉인',
     maxHp:48,
     quote:'빛과 어둠이 갈라지는 빗금 위에서, 그대의 죄를 고해하시오.',
-    passive:'턴마다 백의 칸(회복 강화)/흑의 칸(저주 강화)을 오간다. 돌을 정화한다.',
+    passive:'턴마다 백의 칸(회복·보호막 강화)/흑의 칸(저주 강화)을 오간다. 모든 아군의 공격·보호막·SP를 올리고 돌을 정화한다.',
     blackout:'두 눈을 뜨고 가장 정신이 낮은 자를 이단으로 낙인찍어 심판한다.',
     bio:'흑백 왕국 대성당의 수석 주교. 왕과 여왕이 금단의 심연 계약을 맺는 징조를 눈치채고도 침묵했다는 자책 때문에 스스로 두 눈을 검은 성물로 봉인했다. 오직 빛과 어둠이 교차하는 대각선 위만을 걸으며, 이계의 룰에 오염되어 가는 동료들의 정신을 고해로 붙잡아 주는 영적 지주다.'
   },
   {
     id:'morgan', name:'모르간', kind:'knight', svg:'pc-knight', color:'#4f9d78',
-    title:'갈라진 고삐의 흑기사', role:'변칙 · 방어 무시', disc:'변칙',
+    title:'갈라진 고삐의 흑기사', role:'변칙 · 드로우·패 순환', disc:'변칙',
     maxHp:50,
     quote:'직선으로 달리는 놈들은 다 죽었어. 살아남으려면 궤도를 비틀어야지.',
-    passive:'적의 방어·도발을 무시한다. 모든 공격의 치명타율 +15%.',
+    passive:'적의 방어를 무시한다. 모든 공격의 치명타율 +15%. 카드를 뽑고 버린 패를 되돌려 손패를 끊임없이 순환시킨다.',
     blackout:'공간을 접어 무작위 대상의 등 뒤로 도약하고, 자신과 대상 모두에게 출혈을 남긴다.',
     bio:'왕실 척후대의 기사단장이자, 말의 두개골을 주조한 투구를 쓴 장신의 기사. 왕성이 함락될 때 주군을 구하려 정석적인 성문 돌파를 포기하고 무너지는 성벽을 뛰어넘었으나, 왕좌에 닿았을 땐 이미 왕과 여왕이 심연에 삼켜진 뒤였다. 그 죄책감의 대가로, 직선을 걷지 못하는 기하학의 저주에 묶였다.'
   },
@@ -2288,96 +2329,132 @@ PIECES.forEach(function(p){ PIECE_BY_ID[p.id] = p; });
 var CARDS = {
   /* ===== starting deck ===== */
   ed_thrust: { name:'파고들기', o:'edwin', d:'돌격', c:1, t:'enemy', dmg:6, sp:-2,
-    txt:'피해 <span class="num">6</span>. 에드윈 <b>전진 +1</b>.',
+    txt:'베며 한 걸음 나아간다.',
+    eff:[['dmg','6'],['fwd','+1'],['sp','-2']],
     fn:function(s,t){ atk(s,t,6); addForward(s,1); } },
   ed_march: { name:'방패벽 진군', o:'edwin', d:'수비', c:1, t:'none', sp:3,
-    txt:'자신에게 보호막 <span class="num">7</span>. <b>전진 +1</b>.',
+    txt:'방패를 세우고 전진한다.',
+    eff:[['shield','7'],['fwd','+1'],['sp','+3']],
     fn:function(s){ shieldTo(s,7); addForward(s,1); } },
   mo_lunge: { name:'비껴 베기', o:'morgan', d:'변칙', c:1, t:'enemy', dmg:7, crit:15, sp:-2,
-    txt:'피해 <span class="num">7</span>. 방어를 무시한다. 치명타 <span class="num">+15%</span>.',
+    txt:'방어를 무시하고 급소를 벤다.',
+    eff:[['dmg','7'],['pierce','방무'],['crit','+15%'],['sp','-2']],
     fn:function(s,t){ atk(s,t,7,{pierce:true,crit:15}); } },
   mo_step: { name:'L자 도약', o:'morgan', d:'변칙', c:0, t:'none', sp:4,
-    txt:'카드 <b>1장</b>을 뽑는다. 모르간 SP <span class="num">+4</span>.',
+    txt:'궤도를 비틀어 한 장을 더 쥔다.',
+    eff:[['draw','1'],['sp','+4']],
     fn:function(s){ drawCards(1); } },
   ag_judge: { name:'이단 심판', o:'agnes', d:'봉인', c:1, t:'enemy', dmg:5, sp:-2,
-    txt:'피해 <span class="num">5</span>. 대상에게 <b>취약</b> 1턴.',
-    fn:function(s,t){ atk(s,t,5); applyVuln(t,1); } },
+    txt:'심판의 빛이 아군의 칼을 벼린다.',
+    eff:[['dmg','5'],['buff','아군 +2'],['sp','-2']],
+    fn:function(s,t){ atk(s,t,5); addStrAll(2); } },
   ag_purify: { name:'돌 정화', o:'agnes', d:'봉인', c:1, t:'ally',
-    txt:'대상의 <b>돌을 제거</b>하고 HP <span class="num">5</span> 회복. SP <span class="num">+6</span>.',
-    fn:function(s,t){ cleanse(t); healTo(t,5); addSp(t,6); } },
+    txt:'봉인을 풀고 상처를 덮는다.',
+    eff:[['cleanse','돌'],['heal','8'],['shield','3'],['sp','+6']],
+    fn:function(s,t){ cleanse(t); healTo(t,8); shieldTo(t,3,true); addSp(t,6); } },
   ba_wall: { name:'성벽 세우기', o:'balthazar', d:'수비', c:1, t:'none', sp:2,
-    txt:'모든 아군에게 보호막 <span class="num">4</span>. 발타자르는 <span class="num">+4</span> 추가.',
-    fn:function(s){ alivePieces().forEach(function(p){ shieldTo(p, p===s?8:4, true); }); } },
+    txt:'성벽을 세우고 적의 표적이 된다.',
+    eff:[['shield','전체 4'],['shield','발타 +4'],['taunt','2턴'],['sp','+2']],
+    fn:function(s){ alivePieces().forEach(function(p){ shieldTo(p, p===s?8:4, true); }); addTaunt(s,2); } },
   ba_bash: { name:'방패 강타', o:'balthazar', d:'수비', c:1, t:'enemy', dmg:6, sp:-2,
-    txt:'피해 <span class="num">6</span>. 발타자르에게 보호막 <span class="num">4</span>.',
+    txt:'방패 모서리로 내리친다.',
+    eff:[['dmg','6'],['shield','4'],['sp','-2']],
     fn:function(s,t){ atk(s,t,6); shieldTo(s,4,true); } },
   is_pierce: { name:'여왕의 찌르기', o:'isolde', d:'지배', c:1, t:'enemy', dmg:9, sp:-4,
-    txt:'피해 <span class="num">9</span>. 이솔데 SP <span class="num">-4</span>.',
+    txt:'왕관의 권능을 칼끝에 싣는다.',
+    eff:[['dmg','9'],['sp','-4']],
     fn:function(s,t){ atk(s,t,9); } },
   is_decree: { name:'왕의 칙령', o:'isolde', d:'지배', c:2, t:'none', dmg:10, sp:-12, aoe:1,
-    txt:'모든 적에게 피해 <span class="num">10</span>. 이솔데 SP <span class="num">-12</span>.',
+    txt:'반상의 모든 적에게 칙령이 내린다.',
+    eff:[['dmg','전체 10'],['sp','-12']],
     fn:function(s){ aliveEnemies().slice().forEach(function(e){ atk(s,e,10,{aoe:true}); }); } },
 
   /* ===== draft pool ===== */
   ed_eighth: { name:'여덟 번째 칸', o:'edwin', d:'돌격', c:2, t:'enemy', dmg:9, sp:-2,
-    txt:'피해 <span class="num">9</span>. 에드윈 <b>전진 +2</b>.',
+    txt:'여덟 번째 칸이 가까워진다.',
+    eff:[['dmg','9'],['fwd','+2'],['sp','-2']],
     fn:function(s,t){ atk(s,t,9); addForward(s,1); addForward(s,1); } },
   ed_horn: { name:'돌격의 나팔', o:'edwin', d:'돌격', c:1, t:'none', sp:2,
-    txt:'이번 턴 모든 아군의 공격 <span class="num">+3</span>. <b>전진 +1</b>.',
+    txt:'나팔이 울리면 모두가 달린다.',
+    eff:[['buff','아군 +3'],['fwd','+1'],['sp','+2']],
     fn:function(s){ addStrAll(3); addForward(s,1); } },
-  ed_last: { name:'최후의 한 걸음', o:'edwin', d:'돌격', c:1, t:'enemy', sp:-3,
-    txt:'피해 <span class="num">3</span> + <b>전진</b>×<span class="num">3</span>. 전진을 모두 소모한다.',
-    fn:function(s,t){ var bonus = s.fwd*3; s.fwd=0; s.badges=null; atk(s,t,3+bonus); } },
+  ed_last: { name:'최후의 한 걸음', o:'edwin', d:'돌격', c:2, t:'enemy', sp:-3,
+    txt:'쌓은 전진을 모두 걸고 내딛는다.',
+    eff:[['dmg','3+전진×2'],['cond','전진 소모'],['sp','-3']],
+    fn:function(s,t){ var bonus = Math.min(s.fwd,6)*2; s.fwd=0; s.badges=null; atk(s,t,3+bonus); } },
   mo_shadow: { name:'그림자의 궤도', o:'morgan', d:'변칙', c:1, t:'enemy', dmg:9, crit:25, sp:-2,
-    txt:'피해 <span class="num">9</span>. 방어를 무시한다. 치명타 <span class="num">+25%</span>.',
+    txt:'그림자 너머로 파고든다.',
+    eff:[['dmg','9'],['pierce','방무'],['crit','+25%'],['sp','-2']],
     fn:function(s,t){ atk(s,t,9,{pierce:true,crit:25}); } },
-  mo_insight: { name:'기하학적 통찰', o:'morgan', d:'변칙', c:0, t:'none', sp:4,
-    txt:'카드 <b>1장</b>을 뽑는다. 모르간 SP <span class="num">+4</span>.',
-    fn:function(s){ drawCards(1); } },
+  mo_insight: { name:'기하학적 통찰', o:'morgan', d:'변칙', c:1, t:'none', sp:2,
+    txt:'판을 읽고 두 장을 더 펼친다.',
+    eff:[['draw','2'],['mana','+1'],['sp','+2']],
+    fn:function(s){ drawCards(2); gainMana(1); } },
   mo_steal: { name:'합 뺏기', o:'morgan', d:'변칙', c:1, t:'enemy', sp:-2,
-    txt:'대상의 보호막을 <span class="num">8</span>까지 빼앗아 모르간의 보호막으로 삼는다.',
-    fn:function(s,t){ var got=Math.min(t.shield,8); t.shield-=got; shieldTo(s,got); if(got<=0) atk(s,t,3,{pierce:true}); } },
+    txt:'보호막을 뺏어 한 장을 더 잡는다.',
+    eff:[['shield','8 훔침'],['dmg','3'],['draw','1'],['sp','-2']],
+    fn:function(s,t){ var got=Math.min(t.shield,8); t.shield-=got; shieldTo(s,got); if(got<=0) atk(s,t,3,{pierce:true}); drawCards(1); } },
+  mo_reprise: { name:'되감기', o:'morgan', d:'변칙', c:1, t:'none', sp:2,
+    txt:'버린 패를 덱에 섞고 다시 펼친다.',
+    eff:[['shuffle','버림→덱'],['draw','2'],['sp','+2']],
+    fn:function(s){ state.draw = shuffle(state.draw.concat(state.discard)); state.discard = []; drawCards(2); } },
   ag_sanct: { name:'성역의 빗금', o:'agnes', d:'봉인', c:2, t:'none', sp:3,
-    txt:'모든 아군의 <b>돌을 제거</b>하고 HP <span class="num">5</span>씩 회복.',
-    fn:function(s){ alivePieces().forEach(function(p){ cleanse(p); healTo(p,5); }); } },
+    txt:'모든 기물을 감싸고 상처를 씻는다.',
+    eff:[['cleanse','전체 돌'],['heal','5'],['shield','8'],['sp','+3']],
+    fn:function(s){ alivePieces().forEach(function(p){ cleanse(p); healTo(p,5); shieldTo(p,8,true); }); } },
   ag_curse: { name:'흑의 칸', o:'agnes', d:'봉인', c:1, t:'enemy', sp:-3,
-    txt:'대상에게 <b>취약</b> 2턴, <b>출혈</b> <span class="num">4</span>.',
+    txt:'어둠의 칸에서 죄를 새긴다. 흑의 칸이면 더 깊이.',
+    eff:[['vuln','2턴'],['bleed','4'],['sp','-3']],
     fn:function(s,t){ applyVuln(t,2); applyBleed(t,4); } },
-  ag_hymn: { name:'고해의 찬가', o:'agnes', d:'봉인', c:1, t:'ally', sp:3,
-    txt:'대상 HP <span class="num">12</span> 회복, SP <span class="num">+10</span>.',
-    fn:function(s,t){ healTo(t,12); addSp(t,10); } },
+  ag_hymn: { name:'고해의 찬가', o:'agnes', d:'봉인', c:1, t:'none', sp:2,
+    txt:'모두의 고해를 받아낸다.',
+    eff:[['heal','전체 5'],['sp','아군 +4']],
+    fn:function(s){ alivePieces().forEach(function(p){ healTo(p,5); addSp(p,4); }); } },
+  ag_bless: { name:'백의 칸', o:'agnes', d:'봉인', c:1, t:'none', sp:2,
+    txt:'빛의 칸에서 성역을 두른다. <b>백의 칸</b>이면 더 강해진다.',
+    eff:[['shield','전체 5'],['heal','3'],['cond','백의 칸 +3/+2']],
+    fn:function(s){ var w = (ACTOR && ACTOR.stance === 'white') ? 1 : 0; alivePieces().forEach(function(p){ shieldTo(p, 5 + w*3, true); healTo(p, 3 + w*2); }); } },
   ba_castle: { name:'캐슬링', o:'balthazar', d:'수비', c:1, t:'ally', sp:2,
-    txt:'대상 보호막 <span class="num">10</span> + <b>돌 제거</b>. 발타자르 보호막 <span class="num">6</span>.',
-    fn:function(s,t){ shieldTo(t,10,true); cleanse(t); shieldTo(s,6,true); } },
+    txt:'성을 바꿔 끼우듯 감싸고 표적을 받는다.',
+    eff:[['shield','10'],['cleanse','돌'],['shield','발타 6'],['taunt','1턴'],['sp','+2']],
+    fn:function(s,t){ shieldTo(t,10,true); cleanse(t); shieldTo(s,6,true); addTaunt(s,1); } },
   ba_bulwark: { name:'철벽', o:'balthazar', d:'수비', c:2, t:'none', sp:2,
-    txt:'모든 아군에게 보호막 <span class="num">9</span>.',
-    fn:function(s){ alivePieces().forEach(function(p){ shieldTo(p,9,true); }); } },
+    txt:'전원 뒤에 철벽이 선다.',
+    eff:[['shield','전체 9'],['taunt','2턴'],['sp','+2']],
+    fn:function(s){ alivePieces().forEach(function(p){ shieldTo(p,9,true); }); addTaunt(s,2); } },
   ba_ram: { name:'성문 강타', o:'balthazar', d:'수비', c:1, t:'enemy', dmg:8, sp:-2,
-    txt:'피해 <span class="num">8</span>. 발타자르에게 보호막 <span class="num">5</span>.',
-    fn:function(s,t){ atk(s,t,8); shieldTo(s,5,true); } },
+    txt:'성문을 걷어차듯 내리찍고 자리를 지킨다.',
+    eff:[['dmg','8'],['shield','5'],['taunt','1턴'],['sp','-2']],
+    fn:function(s,t){ atk(s,t,8); shieldTo(s,5,true); addTaunt(s,1); } },
   is_crown: { name:'왕관의 무게', o:'isolde', d:'지배', c:1, t:'enemy', dmg:14, sp:-8,
-    txt:'피해 <span class="num">14</span>. 이솔데 SP <span class="num">-8</span>.',
+    txt:'무너진 왕국의 무게를 내리누른다.',
+    eff:[['dmg','14'],['sp','-8']],
     fn:function(s,t){ atk(s,t,14); } },
   is_blades: { name:'섭정의 칼날', o:'isolde', d:'지배', c:1, t:'none', dmg:6, sp:-3, aoe:1,
-    txt:'모든 적에게 피해 <span class="num">6</span>.',
+    txt:'모든 적을 한 번에 베어낸다.',
+    eff:[['dmg','전체 6'],['sp','-3']],
     fn:function(s){ aliveEnemies().slice().forEach(function(e){ atk(s,e,6,{aoe:true}); }); } },
   ne_confess: { name:'고해성사', o:null, d:'봉인', c:1, t:'ally',
-    txt:'대상 HP <span class="num">8</span> 회복, <b>돌 제거</b>.',
+    txt:'죄를 씻고 상처를 덮는다.',
+    eff:[['heal','8'],['cleanse','돌']],
     fn:function(s,t){ healTo(t,8); cleanse(t); } },
   ne_focus: { name:'묵상', o:null, d:'변칙', c:1, t:'none',
-    txt:'마력 <span class="num">+1</span>, 카드 <b>1장</b>을 뽑는다.',
+    txt:'숨을 고르고 판을 다시 읽는다.',
+    eff:[['mana','+1'],['draw','1']],
     fn:function(s){ gainMana(1); drawCards(1); } },
   ne_smite: { name:'금단의 각인', o:null, d:'지배', c:2, t:'enemy', dmg:15,
-    txt:'피해 <span class="num">15</span>. 대상이 <b>취약</b>하면 <span class="num">+6</span>.',
+    txt:'금기의 문양이 적을 태운다. <b>취약</b>이면 더 아프다.',
+    eff:[['dmg','15'],['dmg','+6 (취약)']],
     fn:function(s,t){ atk(s,t,15+(t.vuln>0?6:0)); } },
   ne_stone: { name:'오목의 한 수', o:null, d:'변칙', c:0, t:'ally',
-    txt:'대상의 <b>돌을 제거</b>하고 SP <span class="num">+5</span>.',
+    txt:'돌 하나를 들어낸다.',
+    eff:[['cleanse','돌'],['sp','+5']],
     fn:function(s,t){ cleanse(t); addSp(t,5); } }
 };
 
 var START_DECK = ['ed_thrust','ed_march','mo_lunge','mo_step','ag_judge','ag_purify','ba_wall','ba_bash','is_pierce','is_decree'];
 
-var DRAFT_POOL = ['ed_eighth','ed_horn','ed_last','mo_shadow','mo_insight','mo_steal','ag_sanct','ag_curse','ag_hymn','ba_castle','ba_bulwark','ba_ram','is_crown','is_blades','ne_confess','ne_focus','ne_smite','ne_stone'];
+var DRAFT_POOL = ['ed_eighth','ed_horn','ed_last','mo_shadow','mo_insight','mo_steal','mo_reprise','ag_sanct','ag_curse','ag_hymn','ag_bless','ba_castle','ba_bulwark','ba_ram','is_crown','is_blades','ne_confess','ne_focus','ne_smite','ne_stone'];
 
 /* ---------- relics ---------- */
 var RELICS = {
@@ -2764,7 +2841,7 @@ var state = {
   pendingPulse:[],
   pendingVfx:[],
   run:{ deck:[], relics:[], turns:0 },
-  reward:{ cards:[], relics:[], takenCard:null, takenRelic:null, pendCard:null, pendRelic:null, rested:false },
+  reward:{ cards:[], relics:[], takenCard:null, takenRelic:null, pendCard:null, pendRelic:null, heal:[] },
   lastResult:null
 };
 
@@ -2873,7 +2950,7 @@ function makePiece(def){
     id:def.id, name:def.name, svg:def.svg, color:def.color, kind:def.kind,
     maxHp:def.maxHp, hp:def.maxHp, shield:0, sp:0, stone:null,
     fwd:0, promo:0, alive:true, str:0, vuln:0, weak:0, bleed:0,
-    stance:'white', flash:0
+    stance:'white', flash:0, taunt:0
   };
 }
 
@@ -2895,7 +2972,7 @@ function ownerPower(owner){
   if(!owner) return 0;
   n += owner.str || 0;
   n += Math.floor(Math.max(0, owner.sp) / 9);
-  if(owner.id === 'edwin' && owner.promo) n += 4 * owner.promo;
+  if(owner.id === 'edwin' && owner.promo) n += 3 * owner.promo;
   if(hasRelic('count_eye') && owner.stone === 'black') n += 3;
   return n;
 }
@@ -3011,10 +3088,14 @@ function addStrAll(n){
   alivePieces().forEach(function(p){ p.str += n; });
 }
 
+/* 에드윈 성장 한도 — 전진은 쌓아도 프로모션은 3회까지, 전진 자체도 9까지 */
+var PROMO_CAP = 3;
+var FWD_CAP = 9;
+
 function addForward(p, n){
   if(!p || !p.alive) return;
-  p.fwd += n;
-  while(p.fwd >= 3){
+  p.fwd = Math.min(FWD_CAP, p.fwd + n);
+  while(p.fwd >= 3 && p.promo < PROMO_CAP){
     p.fwd -= 3;
     p.promo += 1;
     p.maxHp += 5;
@@ -3024,6 +3105,26 @@ function addForward(p, n){
     log('<span class="g">에드윈이 승진했다.</span> 여덟 번째 칸이 가까워진다.');
     pushFx('pc-' + p.id, '승진 ×' + p.promo, 'crit');
   }
+  if(p.promo < PROMO_CAP) p.fwd = Math.min(p.fwd, 2);
+}
+
+/* 도발 — 발타자르가 살아 있는 동안 적의 단일 공격을 자기에게 끌어온다 */
+function addTaunt(p, n){
+  if(!p || !p.alive || !n) return;
+  p.taunt = Math.max(p.taunt, n);
+  pushFx('pc-' + p.id, '도발 ' + p.taunt, 'shield');
+  pushPulse('pc-' + p.id, 'aura-shield', 460);
+  pushVfx('pc-' + p.id, 'shield', { size:56, delay:20 });
+  sfx('res');
+  log('<span class="g">' + p.name + '</span>이(가) 도발을 걸었다 — 적의 단일 공격이 그에게 향한다.');
+}
+
+function tauntHolder(){
+  var alive = alivePieces();
+  for(var i=0;i<alive.length;i++){
+    if(alive[i].id === 'balthazar' && alive[i].taunt > 0) return alive[i];
+  }
+  return null;
 }
 
 function agnesDark(){ return ACTOR && ACTOR.id === 'agnes' && ACTOR.stance === 'black'; }
@@ -3134,18 +3235,53 @@ async function checkOmok(){
 }
 
 /* ============================================================
-   8. DECK / DRAW
+   8. DECK / DRAW  — 고정 드로우 · 쓰러진 기물의 카드 제외
+   손패는 턴마다 정해진 장수(기본 5, 기하학의 고삐 6)로 다시 뽑는다.
+   덱이 비면 버림 더미를 섞어 다시 쌓는다. 쓰러진 아군의 카드는
+   덱·버림·손패 어느 곳에도 남아 손패를 막지 않는다.
+   관리자 모드(GM99)에서는 이 필터를 걸지 않아 모든 카드로 시전할 수 있다.
    ============================================================ */
+function cardUsableNow(id){
+  var c = CARDS[id];
+  if(!c) return false;
+  if(adminOn()) return true;
+  if(!c.o) return true;
+  var p = getPiece(c.o);
+  return !!(p && p.alive);
+}
+
+/* 쓰러진 기물의 카드를 덱·버림·손패에서 걸러낸다 */
+function pruneDeadCards(){
+  state.draw = (state.draw || []).filter(cardUsableNow);
+  state.discard = (state.discard || []).filter(cardUsableNow);
+  state.hand = (state.hand || []).filter(cardUsableNow);
+}
+
 function drawCards(n){
   var got = 0;
   for(var i=0;i<n;i++){
     if(state.hand.length >= 8) break;
     if(state.draw.length === 0){
       if(state.discard.length === 0) break;
-      state.draw = shuffle(state.discard);
+      state.draw = shuffle(state.discard.filter(cardUsableNow));
       state.discard = [];
+      if(state.draw.length === 0) break;
     }
-    state.hand.push(state.draw.pop());
+    // 덱 위에서 지금 쓸 수 있는 카드를 찾아 뽑는다
+    var picked = null;
+    while(state.draw.length){
+      var top = state.draw.pop();
+      if(cardUsableNow(top)){ picked = top; break; }
+    }
+    if(picked === null){
+      if(state.discard.length === 0) break;
+      state.draw = shuffle(state.discard.filter(cardUsableNow));
+      state.discard = [];
+      if(!state.draw.length) break;
+      i--;
+      continue;
+    }
+    state.hand.push(picked);
     got++;
   }
   return got;
@@ -3283,6 +3419,7 @@ function beginPlayerTurn(first){
     p.str = 0;
     if(p.weak > 0) p.weak--;
     if(p.vuln > 0) p.vuln--;
+    if(p.taunt > 0) p.taunt--;
     if(p.bleed > 0){
       p.hp = Math.max(1, p.hp - p.bleed);
       pushFx('pc-' + p.id, '-' + p.bleed, '');
@@ -3310,6 +3447,8 @@ function beginPlayerTurn(first){
     if(al.length) applyBleed(pick(al), 3);
   }
 
+  // 쓰러진 기물의 카드는 손패·덱에서 걷어내고, 고정 장수를 다시 뽑는다
+  pruneDeadCards();
   drawCards(handSize());
   planIntents();
 
@@ -3533,6 +3672,9 @@ async function executeIntent(e, it){
 function pickTarget(e, it){
   var alive = alivePieces();
   if(!alive.length) return null;
+  // 도발 — 발타자르가 살아 있고 도발 중이면 단일 공격은 모두 그를 향한다
+  var th = tauntHolder();
+  if(th && !it.aoe && it.kind !== 'omok') return th;
   var pool = alive;
   if(e.key === 'hound'){
     var b = alive.filter(function(p){ return p.stone === 'black'; });
@@ -3612,7 +3754,7 @@ function startBattleNow(){
 
   state.party.forEach(function(p){
     p.shield = 0; p.stone = null; p.sp = 0; p.fwd = 0; p.promo = 0;
-    p.str = 0; p.vuln = 0; p.weak = 0; p.bleed = 0; p.flash = 0;
+    p.str = 0; p.vuln = 0; p.weak = 0; p.bleed = 0; p.flash = 0; p.taunt = 0;
     p.alive = p.hp > 0;
   });
 
@@ -3638,7 +3780,6 @@ function startBattleNow(){
 }
 
 function showReward(){
-  state.reward.rested = false;
   state.reward.takenCard = null;
   state.reward.takenRelic = null;
   state.reward.pendCard = null;
@@ -3653,20 +3794,51 @@ function showReward(){
   var unowned = Object.keys(RELICS).filter(function(id){ return !hasRelic(id); });
   state.reward.relics = shuffle(unowned).slice(0,2);
 
-  // 쓰러진 기물 일으키기
-  state.party.forEach(function(p){
-    if(!p.alive){
-      p.alive = true;
-      p.hp = Math.max(1, Math.round(p.maxHp * 0.35));
-      p.stone = null;
-    } else {
-      p.hp = Math.min(p.maxHp, p.hp + 4);
-    }
-    p.shield = 0; p.stone = null;
-  });
+  /* 승리하면 선택 없이 자동으로 회복한다 */
+  state.reward.heal = applyVictoryHeal();
 
   showScreen('reward');
   renderReward();
+}
+
+/* ============================================================
+   승리 후 자동 회복 — 고르지 않고 정해진 만큼 회복한다
+   살아 있는 기물은 최대 HP의 30%, 쓰러진 기물은 35%로 다시 일어난다.
+   (이전의 ‘모닥불’ 수동 회복 선택을 없앴다)
+   ============================================================ */
+var VICTORY_HEAL_RATE = 0.30;
+var VICTORY_REVIVE_RATE = 0.35;
+
+function applyVictoryHeal(){
+  var report = [];
+  state.party.forEach(function(p){
+    var before = p.hp;
+    var max = p.maxHp;
+    if(!p.alive){
+      p.alive = true;
+      p.hp = Math.max(1, Math.round(max * VICTORY_REVIVE_RATE));
+      report.push({ name:p.name, from:0, to:p.hp, max:max, revived:true });
+    } else {
+      var gain = Math.max(3, Math.round(max * VICTORY_HEAL_RATE));
+      p.hp = Math.min(max, p.hp + gain);
+      report.push({ name:p.name, from:before, to:p.hp, max:max, revived:false });
+    }
+    p.shield = 0; p.stone = null; p.taunt = 0; p.vuln = 0; p.weak = 0; p.bleed = 0;
+  });
+  return report;
+}
+
+function healReportHtml(report, lead){
+  if(!report || !report.length) return '';
+  var html = (lead ? '<div class="heal-lead">' + lead + '</div>' : '') + '<div class="heal-list">';
+  report.forEach(function(h){
+    html += '<div class="heal-row' + (h.revived ? ' rev' : '') + '">'
+      + '<span class="hl-nm">' + h.name + '</span>'
+      + '<span class="hl-tag">' + (h.revived ? '다시 일어섬' : '회복') + '</span>'
+      + '<span class="hl-hp">' + h.from + ' → ' + h.to + ' / ' + h.max + '</span>'
+      + '</div>';
+  });
+  return html + '</div>';
 }
 
 /* 보상 선택은 2단계: 먼저 고르고(예약), '선택 확인'을 눌러야 실제로 획득된다. */
@@ -3715,13 +3887,7 @@ function confirmRewardRelic(){
 }
 
 function doRest(){
-  if(state.reward.rested) return;
-  state.reward.rested = true;
-  state.party.forEach(function(p){
-    if(p.alive) p.hp = Math.min(p.maxHp, p.hp + Math.round(p.maxHp * 0.40));
-  });
-  sfx('heal');
-  renderReward();
+  /* 모닥불 수동 회복은 v1.6에서 자동 회복으로 대체되었다 (applyVictoryHeal) */
 }
 
 function nextStage(){
@@ -3753,7 +3919,10 @@ function showResult(win){
   /* 6장 3연패 → 번외 지뢰찾기 해금 (해금된 바로 그 패배에만 true) */
   var eeReveal = noteChapterOutcome(state.chapter, win);
 
-  state.lastResult = { win: win, stage: reached, turns: state.run.turns + (win?state.turn:0), clears: clears, best: Math.max(best, win?3:best), eeReveal: eeReveal };
+  /* 완주했을 때도 같은 규칙으로 자동 회복한 결과를 보여준다 */
+  var healReport = win ? applyVictoryHeal() : null;
+
+  state.lastResult = { win: win, stage: reached, turns: state.run.turns + (win?state.turn:0), clears: clears, best: Math.max(best, win?3:best), eeReveal: eeReveal, heal: healReport };
   sfx(win ? 'win' : 'lose');
   showScreen('result');
   renderResult();
@@ -3771,6 +3940,41 @@ var DISC_ICON = {
 };
 var KIND_SIGIL = { rook:'♜', pawn:'♟', bishop:'♝', knight:'♞', queen:'♛' };
 
+/* 카드의 효과 칩 — 숫자와 아이콘만으로 한눈에 읽히게 */
+var EFF_META = {
+  dmg:    { ico:'ic-sword',  cls:'dmg' },
+  pierce: { ico:'ic-sword',  cls:'dmg' },
+  crit:   { ico:'ic-skull',  cls:'dmg' },
+  shield: { ico:'ic-shield', cls:'sh' },
+  heal:   { ico:'ic-heal',   cls:'heal' },
+  cleanse:{ ico:'ic-seal',   cls:'heal' },
+  draw:   { ico:'ic-draw',   cls:'draw' },
+  shuffle:{ ico:'ic-draw',   cls:'draw' },
+  mana:   { ico:'ic-stone',  cls:'mana' },
+  sp:     { ico:'ic-odd',    cls:'sp' },
+  fwd:    { ico:'ic-odd',    cls:'sp' },
+  buff:   { ico:'ic-crown',  cls:'buff' },
+  taunt:  { ico:'ic-taunt',  cls:'taunt' },
+  vuln:   { ico:'ic-seal',   cls:'debuff' },
+  bleed:  { ico:'ic-flame',  cls:'debuff' },
+  cond:   { ico:'ic-book',   cls:'cond' }
+};
+var EFF_LABEL = {
+  dmg:'피해', pierce:'방어 무시', crit:'치명', shield:'보호막', heal:'회복',
+  cleanse:'정화', draw:'뽑기', shuffle:'재순환', mana:'마력', sp:'SP',
+  fwd:'전진', buff:'공격', taunt:'도발', vuln:'취약', bleed:'출혈', cond:'조건'
+};
+
+function cardEffHtml(c){
+  if(!c || !c.eff || !c.eff.length) return '';
+  return '<div class="card-eff">' + c.eff.map(function(e){
+    var m = EFF_META[e[0]] || { ico:'ic-stone', cls:'' };
+    var lbl = EFF_LABEL[e[0]] || e[0];
+    return '<span class="eff ' + m.cls + '" title="' + lbl + ' ' + e[1] + '">'
+      + '<svg width="8" height="8"><use href="#' + m.ico + '"/></svg><b>' + e[1] + '</b></span>';
+  }).join('') + '</div>';
+}
+
 function cardHtml(id, cls, attrs, extra){
   var c = CARDS[id];
   var owner = c.o ? PIECE_BY_ID[c.o] : null;
@@ -3787,6 +3991,7 @@ function cardHtml(id, cls, attrs, extra){
     + '<div class="card-head"><div class="card-name">' + c.name + '</div>'
     + '<div class="card-owner"><span class="dg"></span>' + (owner ? owner.name : '이계') + ' · ' + c.d + '</div></div>'
     + '<div class="card-desc">' + desc + '</div>'
+    + cardEffHtml(c)
     + '<div class="card-foot"><span class="card-disc">' + c.d + '</span>'
     + '<span class="card-sig" style="color:' + disc + '"><svg width="12" height="12"><use href="#' + (DISC_ICON[c.d]||'ic-stone') + '"/></svg></span></div>'
     + '</div>';
@@ -3820,6 +4025,7 @@ function intentValueHtml(it, e){
   if(it.aoe) s += '<span class="i-tag">전체</span>';
   if(it.weak) s += '<span class="i-tag">약화</span>';
   if(it.stone) s += '<span class="st ' + it.stone + '"></span>';
+  if(!it.aoe && it.kind !== 'omok' && tauntHolder()) s += '<span class="i-tag">도발</span>';
   return s;
 }
 
@@ -3871,6 +4077,7 @@ function renderParty(){
     var badges = '';
     if(p.fwd > 0) badges += '<span class="mini-badge fwd">전진 ' + p.fwd + '</span>';
     if(p.promo > 0) badges += '<span class="mini-badge prm">승진 ' + p.promo + '</span>';
+    if(p.taunt > 0) badges += '<span class="mini-badge taunt">도발 ' + p.taunt + '</span>';
     if(p.bleed > 0) badges += '<span class="mini-badge bleed">출혈 ' + p.bleed + '</span>';
     if(p.vuln > 0) badges += '<span class="mini-badge vuln">취약</span>';
     if(p.weak > 0) badges += '<span class="mini-badge weak">약화</span>';
@@ -4054,9 +4261,11 @@ function allyStatusRows(u){
   if(u.str > 0) rows.push({ tone:'good', ico:icoSvg('ic-sword'), name:'공격력 증가', val:'+' + u.str,
     desc:'이번 턴 모든 공격 피해에 <b>+' + u.str + '</b>. 턴이 바뀌면 사라진다.' });
   if(u.fwd > 0) rows.push({ tone:'good', ico:icoSvg('ic-odd'), name:'전진', val:u.fwd + ' / 3',
-    desc:'공격할 때마다 쌓인다. <b>3</b>이 되면 승진한다. ‘최후의 한 걸음’은 전진 ×3의 추가 피해를 준다.' });
-  if(u.promo > 0) rows.push({ tone:'gold', ico:icoSvg('ic-crown'), name:'승진', val:'×' + u.promo,
-    desc:'영구히 공격 <b>+' + (4 * u.promo) + '</b>, 최대 HP <b>+' + (5 * u.promo) + '</b>.' });
+    desc:'공격할 때마다 쌓이다 <b>3</b>이 되면 승진한다 (최대 3회). ‘최후의 한 걸음’은 전진을 최대 6까지 계산해 ×2 피해로 바꾼다.' });
+  if(u.promo > 0) rows.push({ tone:'gold', ico:icoSvg('ic-crown'), name:'승진', val:'×' + u.promo + (u.promo >= PROMO_CAP ? ' (최대)' : ''),
+    desc:'영구히 공격 <b>+' + (3 * u.promo) + '</b>, 최대 HP <b>+' + (5 * u.promo) + '</b>. 더 이상 승진하지 않는 대신 전진은 <b>9</b>까지 쌓인다.' });
+  if(u.taunt > 0) rows.push({ tone:'gold', ico:icoSvg('ic-taunt'), name:'도발', val:u.taunt + '턴',
+    desc:'적의 <b>단일 공격이 모두 이 기물로 향한다</b>. 전체 공격(<b>[전체]</b>)과 오목 처형은 막지 못한다. 아군 턴이 시작될 때마다 1씩 줄어든다.' });
   if(u.vuln > 0) rows.push({ tone:'bad', ico:icoSvg('ic-seal'), name:'취약', val:u.vuln + '턴',
     desc:'받는 피해가 <b>1.5배</b>가 된다. 아군 턴이 시작될 때마다 1씩 줄어든다.' });
   if(u.weak > 0) rows.push({ tone:'bad', ico:icoSvg('ic-odd'), name:'약화', val:u.weak + '턴',
@@ -4140,6 +4349,8 @@ function intentKindLabel(it){
 function intentTargetLabel(e, it){
   if(it.kind === 'guard' || it.kind === 'charge') return '자신';
   if(it.aoe || it.kind === 'omok') return '모든 아군 기물';
+  var th = tauntHolder();
+  if(th) return th.name + ' · 도발로 유도';
   if(e.key === 'hound') return '흑돌을 지닌 기물 우선 · 없으면 무작위';
   if(e.key === 'sentinel') return '무작위 · 45% 확률로 발타자르';
   return '무작위 아군 1기물';
@@ -4167,6 +4378,7 @@ function intentDetailRows(e, it){
     rows.push(['낙인', it.aoe ? (nm + ' 2개 · 무작위 기물') : (nm + ' 1개')]);
   }
   if(it.splash) rows.push(['연쇄', '옆 기물의 칸에도 흑돌 1개']);
+  if(!it.aoe && it.kind !== 'omok' && tauntHolder()) rows.push(['도발', '발타자르가 단일 공격을 모두 받는다']);
   return rows;
 }
 
@@ -4455,9 +4667,9 @@ function renderReward(){
   rb.className = 'pick-confirm' + (r.takenRelic ? ' done' : (rb.disabled ? '' : ' ready'));
   rb.textContent = r.takenRelic ? '획득 완료' : (r.relics.length ? '선택 확인' : '남은 성유물 없음');
 
-  var rest = document.getElementById('btnRest');
-  rest.className = 'rest-btn' + (r.rested ? ' done' : '');
-  rest.textContent = r.rested ? '모닥불은 이미 꺼졌다' : '불을 피워 다섯 기물의 상처를 태운다 · HP 40% 회복';
+  var rest = document.getElementById('healList');
+  if(rest) rest.innerHTML = healReportHtml(state.reward.heal,
+    '판을 넘기면 <b>살아 있는 기물은 최대 HP의 30%</b>, <b>쓰러진 기물은 35%</b>로 다시 일어난다.');
 
   var nb = document.getElementById('btnNextStage');
   nb.textContent = state.stage >= 3 ? '오목의 숲을 떠난다' : '숲의 더 깊은 곳으로';
@@ -4479,6 +4691,17 @@ function renderResult(){
   document.getElementById('resCodex').textContent = Math.round(codexCount() / codexTotal() * 100) + '%';
   var emb = document.getElementById('resultEmblem');
   if(emb) emb.style.filter = r.win ? 'none' : 'grayscale(.85) brightness(.7)';
+
+  var hw = document.getElementById('resHealWrap');
+  var hl = document.getElementById('resHealList');
+  if(hw && hl){
+    if(r.heal && r.heal.length){
+      hl.innerHTML = '<h4>승리의 대가 · 자동 회복</h4>' + healReportHtml(r.heal);
+      hw.style.display = '';
+    } else {
+      hw.style.display = 'none';
+    }
+  }
 }
 
 /* ============================================================
@@ -4808,7 +5031,6 @@ function wire(){
     selectRewardRelic(t.getAttribute('data-rr'));
   });
   document.getElementById('btnConfirmRelic').addEventListener('click', function(){ confirmRewardRelic(); });
-  document.getElementById('btnRest').addEventListener('click', function(){ doRest(); });
   document.getElementById('btnNextStage').addEventListener('click', function(){ sfx('click'); nextStage(); });
 
   /* result */
@@ -5187,7 +5409,7 @@ function storyReplayChapterOne(){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v1.5';
+var APP_VER = 'v1.6';
 var REPORT_URL = 'https://github.com/Nerser12/forbidden-board';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
