@@ -1269,6 +1269,120 @@ svg{display:block}
 #storyStage.anim .story-frame{animation:storyRise .5s ease both}
 #storyStage.anim .story-text{animation:storyRise .42s ease both}
 
+/* ============================================================
+   v2.0 — 0장 《무너진 반상》 튜토리얼
+   기보사 이름 입력 · 이솔데 안내 · 0장 마무리
+   ============================================================ */
+/* ---------- 스토리 안의 인라인 이름 입력 ---------- */
+#storyNameBox{
+  display:none;margin-top:2px;padding:11px 12px 10px;border-radius:3px;
+  background:linear-gradient(170deg,rgba(38,33,51,.94),rgba(12,10,18,.97));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.28),0 10px 26px rgba(0,0,0,.5);
+  cursor:default;-webkit-user-select:text;user-select:text;
+}
+#storyNameBox.on{display:block;animation:storyRise .42s ease both}
+.sn-kick{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--gold-dim)}
+.sn-row{display:flex;gap:7px;margin-top:8px}
+.sn-input{
+  flex:1 1 auto;min-width:0;padding:10px 12px;border-radius:2px;
+  font-family:var(--serif);font-size:15px;letter-spacing:.06em;color:var(--ivory);
+  background:rgba(11,10,16,.88);border:0;box-shadow:inset 0 0 0 1px rgba(212,175,55,.26);
+}
+.sn-input::placeholder{color:#6d6679}
+.sn-input:focus{outline:none;box-shadow:inset 0 0 0 1px rgba(212,175,55,.72)}
+.sn-go{
+  flex:0 0 auto;padding:0 17px;border-radius:2px;font-family:var(--serif);font-size:13px;letter-spacing:.14em;
+  color:var(--gold-2);background:linear-gradient(180deg,#2a1220,#160a11);
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.5),0 0 16px rgba(163,29,50,.3);
+}
+.sn-go:active{transform:translateY(1px)}
+.sn-skip{display:block;margin-top:7px;font-size:9.5px;letter-spacing:.06em;color:#7d7690;text-decoration:underline;text-underline-offset:3px}
+.sn-err{min-height:13px;margin-top:5px;font-size:9.5px;color:#e58a99}
+.sn-hint{margin-top:2px;font-size:9.5px;line-height:1.6;color:#8b8599;word-break:keep-all}
+.sn-hint b{color:var(--gold-2);font-weight:600}
+
+/* ---------- 장 선택 · 프롤로그 카드 ---------- */
+.act-tut .act-no{color:var(--gold)}
+.act-tut .act-head{border-bottom-color:rgba(212,175,55,.30)}
+.ch-card.tut{box-shadow:inset 0 0 0 1px rgba(212,175,55,.34),0 6px 16px rgba(0,0,0,.45)}
+.ch-card.tut .ch-ico{color:var(--gold-2);box-shadow:inset 0 0 0 1px rgba(212,175,55,.34)}
+.ch-badge.tut{color:var(--gold-2);border-color:rgba(212,175,55,.46);background:rgba(212,175,55,.13);letter-spacing:.02em}
+
+/* ---------- 인게임 이솔데 안내 — 손패·탭을 막지 않는다 ---------- */
+.arena.tut-on .arena-hint{top:2px;bottom:auto}
+#tutorTip{
+  position:absolute;left:6px;right:6px;bottom:2px;z-index:6;
+  display:none;align-items:flex-start;gap:8px;
+  padding:6px 8px 6px 6px;border-radius:4px;
+  background:linear-gradient(160deg,rgba(41,34,56,.97),rgba(11,10,16,.98));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.34),0 -4px 20px rgba(0,0,0,.6);
+  pointer-events:none;
+}
+#tutorTip.on{display:flex;animation:storyRise .32s ease both}
+.tt-face{
+  flex:0 0 auto;width:27px;height:34px;border-radius:50% 50% 4px 4px/44% 44% 4px 4px;
+  display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 34%,rgba(212,175,55,.20),rgba(11,10,16,.24));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.3);
+}
+.tt-face svg{width:88%;height:88%;overflow:visible}
+.tt-body{flex:1 1 auto;min-width:0}
+.tt-head{display:flex;align-items:center;gap:5px}
+.tt-who{font-family:var(--serif);font-size:9.5px;letter-spacing:.13em;color:var(--gold-2);margin-right:auto;white-space:nowrap}
+.tt-tx{display:block;margin-top:1px;font-size:10.5px;line-height:1.45;color:#cfc8dc;word-break:keep-all}
+.tt-tx b{color:var(--gold-2);font-weight:600}
+.tt-n{font-family:var(--mono);font-size:8px;letter-spacing:.08em;color:#6d6679;margin-right:2px}
+.tt-next,.tt-x{
+  pointer-events:auto;font-size:9px;letter-spacing:.04em;padding:2px 7px;border-radius:2px;
+  color:var(--gold-2);background:rgba(212,175,55,.12);box-shadow:inset 0 0 0 1px rgba(212,175,55,.36);
+}
+.tt-x{color:#8b8599;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);padding:2px 6px}
+.tt-next:active,.tt-x:active{transform:translateY(1px)}
+/* 안내 중에는 적 그림을 조금 줄여 HP·예고가 가려지지 않게 */
+.arena.tut-on .enemy .e-art{height:calc(var(--art-h) - 18px)}
+.arena.tut-on .enemy.boss .e-art{height:calc(var(--boss-h) - 26px)}
+/* 화면이 낮으면 안내 문구가 우선 — 그동안 로그 줄을 접어 자리를 내준다 */
+@media (max-height:660px){
+  .arena.tut-on + .log-strip{display:none}
+}
+
+/* 넉넉한 가로 — 전장 오른쪽 빈 자리에 코치 패널처럼 붙여 적의 HP·예고를 가리지 않는다 */
+@media (min-width:1024px){
+  #tutorTip{
+    left:auto;right:10px;bottom:6px;width:300px;max-width:300px;
+    box-shadow:inset 0 0 0 1px rgba(212,175,55,.34),0 12px 34px rgba(0,0,0,.62);
+  }
+}
+
+/* ---------- 타이틀 · 기보사 이름 칩 ---------- */
+.cloud-pill.rec{
+  margin-top:8px;padding:5px 12px;
+  background:linear-gradient(180deg,rgba(44,36,26,.72),rgba(16,12,9,.9));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.22),0 4px 14px rgba(0,0,0,.4);
+}
+.cloud-pill.rec .cp-tx{font-family:var(--mono);font-size:10px;color:#cbc0a4;letter-spacing:.02em}
+.cloud-pill.rec.on{box-shadow:inset 0 0 0 1px rgba(212,175,55,.55),0 0 14px rgba(212,175,55,.16),0 4px 14px rgba(0,0,0,.4)}
+.cloud-pill.rec.on .cp-tx{color:var(--gold-2)}
+
+/* ---------- 0장 마무리 시트 ---------- */
+#ch0End .sheet-card{max-width:404px}
+.c0-mark{width:58px;height:58px;margin:0 auto 8px;display:grid;place-items:center;border-radius:50%;color:var(--gold-dim);box-shadow:inset 0 0 0 1px rgba(212,175,55,.24);background:radial-gradient(circle,rgba(212,175,55,.10),transparent 70%)}
+.c0-kick{font-family:var(--mono);font-size:8px;letter-spacing:.4em;text-indent:.4em;color:var(--gold-dim);text-align:center}
+.c0-title{font-family:var(--serif);font-size:19px;letter-spacing:.06em;margin-top:6px;text-align:center;line-height:1.35}
+.c0-tx{margin-top:11px;font-family:var(--serif);font-size:12px;line-height:1.9;color:#b9b2c8;text-align:center;word-break:keep-all}
+.c0-tx b{color:var(--gold-2)}
+.c0-stats{display:flex;justify-content:center;gap:14px;margin-top:11px;font-family:var(--mono);font-size:9.5px;color:#8b8599}
+.c0-stats b{color:var(--ivory);font-weight:600}
+.c0-btns{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.c0-btns .btn{width:100%;margin-top:0;padding:11px 18px;letter-spacing:.16em;text-indent:.16em}
+
+/* ---------- 계정 모달 · 기보사 이름 ---------- */
+.acc-name{margin-bottom:14px;padding:11px 12px 9px;border-radius:3px;background:rgba(212,175,55,.045);box-shadow:inset 0 0 0 1px rgba(212,175,55,.16)}
+.acc-name-row{display:flex;gap:7px;align-items:stretch;margin-top:5px}
+.acc-name-row .rp-input{flex:1 1 auto;min-width:0}
+.acc-name-go{flex:0 0 auto;padding:0 13px;font-size:10.5px;letter-spacing:.06em}
+.acc-name-hint{margin-top:5px;font-size:9.5px;line-height:1.6;color:#7d7690;word-break:keep-all}
+
 /* wide screens */
 @media (min-width:560px){
   #app{max-width:620px}
@@ -2048,6 +2162,13 @@ body.admin-on .admin-inbox{display:flex}
   <path d="M11.6 6.4V2.8" stroke="currentColor" stroke-width="1.1"/>
   <path d="M11.6 2.8h6.2l-2 2 2 2h-6.2z" fill="currentColor" opacity=".9"/>
 </symbol>
+<symbol id="ch-tut" viewBox="0 0 24 24">
+  <path d="M3.5 20.8h17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M7 20.8V7.4h2.6v2.2h2.2V7.4h2.4v2.2h2.2V7.4H19v13.4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M10.7 12.6l1.9 2.2-1.5 2.4 2.3 1.5" fill="none" stroke="currentColor" stroke-width="1" opacity=".75"/>
+  <path d="M8.8 20.8v-3.2h5.8v3.2" fill="none" stroke="currentColor" stroke-width="1" opacity=".55"/>
+  <path d="M2.9 16.7l1.5-2.5 1.4 1.6 1.3-2.1 1.1 3z" fill="currentColor" opacity=".55"/>
+</symbol>
 
 <!-- ===== ROOK : Balthazar ===== -->
 <symbol id="pc-rook" viewBox="0 0 100 130">
@@ -2280,6 +2401,58 @@ body.admin-on .admin-inbox{display:flex}
   <path d="M52 100l-6 18M68 100l6 18" stroke="#0b0a10" stroke-width="1" opacity=".5"/>
 </symbol>
 
+<!-- ===== 0장 · 무너진 반상 (튜토리얼) : 부서진 병정 잔해 ===== -->
+<symbol id="en-debris" viewBox="0 0 120 100">
+  <ellipse cx="60" cy="93" rx="40" ry="5.5" fill="url(#gAura)"/>
+  <path d="M16 91h88l-4-4H20z" fill="#0b0a10" opacity=".55"/>
+  <g fill="url(#gObs2)" stroke="#0b0a10" stroke-width=".8">
+    <path d="M18 89l11-6 8 3-3 5-10 1z"/>
+    <path d="M83 88l12-5 8 4-4 4-12 1z"/>
+    <path d="M38 91l9-4 6 3-2 3-9 1z"/>
+  </g>
+  <path d="M44 89l-5-23 5-8 18-2 8 7 3 26z" fill="url(#gObs)" stroke="#0b0a10" stroke-width="1.2"/>
+  <path d="M48 58l10-4 9 3-5 15-12 1z" fill="url(#gIvory2)" opacity=".20"/>
+  <path d="M45 34l6-9 16 1 7 10-4 12-16 2z" fill="url(#gObs)" stroke="#0b0a10" stroke-width="1.2"/>
+  <path d="M57 25l2 9-5 6 7 8" fill="none" stroke="#0b0a10" stroke-width="1.6" opacity=".85"/>
+  <path d="M52 38l7 2-1 4-7-2z" fill="url(#gCrimGlow)" filter="url(#fGlow)"/>
+  <path d="M78 77l20-34" stroke="#3a3448" stroke-width="3" stroke-linecap="round"/>
+  <path d="M78 77l20-34" stroke="#6b6478" stroke-width="1" stroke-linecap="round" opacity=".8"/>
+  <path d="M96 44l9-1-6 9-4-1z" fill="url(#gIvory2)" opacity=".7" stroke="#0b0a10" stroke-width=".6"/>
+  <path d="M28 64l15-2 2 13-16 1z" fill="url(#gObs2)" stroke="#0b0a10" stroke-width="1"/>
+  <path d="M31 68h9M33 72h6" stroke="#0b0a10" stroke-width=".8" opacity=".55"/>
+  <g fill="url(#gStoneB)" stroke="#0b0a10" stroke-width=".4" opacity=".8">
+    <circle cx="24" cy="80" r="2.6"/><circle cx="100" cy="82" r="2"/>
+  </g>
+</symbol>
+
+<!-- ===== 0장 보스 : 뒤틀린 융합 기물 ===== -->
+<symbol id="en-fused" viewBox="0 0 120 130">
+  <ellipse cx="60" cy="121" rx="44" ry="7" fill="url(#gAura)"/>
+  <path d="M22 120h76l-5-7H27z" fill="url(#gObs2)" stroke="#0b0a10" stroke-width="1.2"/>
+  <path d="M34 114q-11-30 1-52l11-8 20 2 14 12q6 26-2 46z" fill="url(#gObs)" stroke="#0b0a10" stroke-width="1.3"/>
+  <path d="M38 56V42h7v6h5v-6h9v6h5v-6h7v14z" fill="url(#gObs2)" stroke="#0b0a10" stroke-width="1.1"/>
+  <path d="M38 56h40v4H38z" fill="#0b0a10" opacity=".7"/>
+  <path d="M34 78q-6 2-8 12l6 8 8-6z" fill="url(#gObs2)" stroke="#0b0a10" stroke-width="1"/>
+  <path d="M84 76q9 4 10 14l-8 8-7-8z" fill="url(#gObs2)" stroke="#0b0a10" stroke-width="1"/>
+  <g transform="translate(57 26) rotate(7)">
+    <path d="M0 26q0-15 9-21l6 6 6-8 4 10 8 2q4 4 4 11v10q-10 6-23 2z" fill="url(#gIvory)" stroke="#0b0a10" stroke-width="1.1"/>
+    <path d="M12 20q4-4 8 0" fill="none" stroke="#0b0a10" stroke-width="1.2"/>
+    <path d="M21 22l6 1-2 4-5-1z" fill="#0b0a10"/>
+    <path d="M22 23.2l4 .6-1 2.4-4-.6z" fill="url(#gCrimGlow)" filter="url(#fGlow)"/>
+    <path d="M8 6l-3-6 6 3z" fill="url(#gObs)" stroke="#0b0a10" stroke-width=".8"/>
+    <path d="M24 4l3-6 2 6z" fill="url(#gObs)" stroke="#0b0a10" stroke-width=".8"/>
+  </g>
+  <path d="M40 62q10 14 4 30t10 20" fill="none" stroke="url(#gCrimGlow)" stroke-width="2" filter="url(#fGlow)" opacity=".85"/>
+  <path d="M66 58q-6 18 2 28t-3 26" fill="none" stroke="#0b0a10" stroke-width="1.4" opacity=".7"/>
+  <path d="M46 96h28" stroke="#0b0a10" stroke-width="1" opacity=".45"/>
+  <g fill="url(#gStoneB)" stroke="#0b0a10" stroke-width=".4" opacity=".85">
+    <circle cx="20" cy="58" r="3"/><circle cx="101" cy="50" r="2.6"/><circle cx="95" cy="70" r="2"/>
+  </g>
+  <g fill="url(#gStoneW)" stroke="#0b0a10" stroke-width=".4" opacity=".7">
+    <circle cx="14" cy="70" r="2.2"/><circle cx="106" cy="62" r="2.2"/>
+  </g>
+</symbol>
+
 <!-- ===== icons ===== -->
 <symbol id="ic-sword" viewBox="0 0 24 24"><path d="M5 19l4-4M7 15l2 2M14 4h6v6l-7 7-3-3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 13l2 2" stroke="currentColor" stroke-width="1.7"/></symbol>
 <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
@@ -2323,6 +2496,10 @@ body.admin-on .admin-inbox{display:flex}
       <span class="cp-ico" aria-hidden="true">☁️</span>
       <span class="cp-tx" id="accPillText">계정 · 이어하기</span>
     </button>
+    <button class="cloud-pill rec" id="btnPlayerName" type="button" aria-label="기보사 이름 · 바꾸기">
+      <span class="cp-ico" aria-hidden="true">🖋</span>
+      <span class="cp-tx" id="recNameTx">기보사 · 이름 짓기</span>
+    </button>
     <div class="title-actions">
       <button class="btn-deploy" id="btnStart"><span class="sheen"></span>출정하기<span class="dsub">장 선택</span></button>
       <button class="btn ghost" id="btnCodexHome">
@@ -2333,7 +2510,7 @@ body.admin-on .admin-inbox{display:flex}
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.9</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.0</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -2383,6 +2560,7 @@ body.admin-on .admin-inbox{display:flex}
   <div class="arena">
     <div class="enemy-zone" id="enemyZone"></div>
     <div class="arena-hint" id="arenaHint"></div>
+    <div id="tutorTip" role="status" aria-live="polite"></div>
   </div>
   <div class="log-strip"><div id="logText"></div></div>
   <div class="party-wrap">
@@ -2508,7 +2686,7 @@ body.admin-on .admin-inbox{display:flex}
       <div class="menu-row" id="menuDeck"><span>원정 덱 보기</span><span class="r">현재 덱</span></div>
       <div class="menu-row" id="menuAccount"><span>☁️ 계정 · 이어하기</span><span class="r" id="menuAccountState">미연결</span></div>
       <div class="menu-row" id="menuChapterRules"><span>장별 규칙</span><span class="r" id="menuChapterRulesState">1장 · 오목의 저주</span></div>
-      <div class="menu-row" id="menuStory"><span>1장 스토리 다시 보기</span><span class="r">프롤로그 → 에필로그</span></div>
+      <div class="menu-row" id="menuStory"><span id="menuStoryTx">1장 스토리 다시 보기</span><span class="r">프롤로그 → 에필로그</span></div>
       <div class="menu-row" id="menuSound"><span>효과음</span><span class="r" id="menuSoundState">켜짐</span></div>
       <div class="menu-row" id="menuAdmin"><span>관리자 모드</span><span class="r" id="menuAdminState">꺼짐</span></div>
       <div class="menu-row inbox-entry" id="menuInbox"><span>📬 문의함</span><span class="r" id="menuInboxState">접수 · 완료</span></div>
@@ -2592,6 +2770,16 @@ body.admin-on .admin-inbox{display:flex}
         <p>닉네임과 <b>4자리 PIN</b>만 정하면, 이 기기의 기록을 구름 위에 올려 두고 다른 기기에서도 이어서 판을 세울 수 있어요. 등록된 기록이 없는 닉네임은 <b>저장</b>하며 새로 만들어집니다.</p>
       </div>
 
+      <div class="acc-name">
+        <label class="rp-label" for="accPlayerName">기보사 이름<span class="rp-req">2~12자</span></label>
+        <div class="acc-name-row">
+          <input class="rp-input" id="accPlayerName" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="기보사">
+          <button type="button" class="rp-copy acc-name-go" id="accNameSave">이름 저장</button>
+        </div>
+        <div class="rp-err" id="accNameErr" role="status" aria-live="polite"></div>
+        <p class="acc-name-hint">프롤로그와 대사에 쓰이는 이름입니다. 클라우드 저장본에도 함께 담깁니다.</p>
+      </div>
+
       <div class="acc-linked" id="accLinked">
         <span class="al-ico" aria-hidden="true">☁️</span>
         <span class="al-tx">
@@ -2647,10 +2835,35 @@ body.admin-on .admin-inbox{display:flex}
       <span class="story-role" id="storyRole">오목의 숲의 기록</span>
     </div>
     <p class="story-text" id="storyText" aria-live="polite"></p>
+    <div id="storyNameBox" role="group" aria-label="기보사 이름 입력">
+      <span class="sn-kick">RECORDER · 기보사</span>
+      <div class="sn-row">
+        <input class="sn-input" id="storyNameInput" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="기보사" aria-label="기보사 이름 2~12자">
+        <button type="button" class="sn-go" id="storyNameGo">기록</button>
+      </div>
+      <div class="sn-err" id="storyNameErr" role="status" aria-live="polite"></div>
+      <p class="sn-hint">2~12자. 이 이름이 앞으로의 대사에 쓰인다. 나중에 타이틀의 <b>🖋 기보사</b> 칩에서 바꿀 수 있다.</p>
+      <button type="button" class="sn-skip" id="storyNameSkip">이름 없이 넘어가기 · 기본 이름 ‘기보사’</button>
+    </div>
     <div class="story-mark" id="storyMark"></div>
     <div class="story-foot">
       <span class="story-count" id="storyCount">1 / 1</span>
       <span class="story-next" id="storyNext">다음 <b>▼</b></span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHAPTER 0 END — 무너진 반상 마무리 ============ -->
+<div class="sheet" id="ch0End" role="dialog" aria-label="0장 마무리">
+  <div class="sheet-card">
+    <div class="c0-mark"><svg viewBox="0 0 24 24" width="26" height="26"><use href="#ch-tut"/></svg></div>
+    <p class="c0-kick">PROLOGUE CLEAR</p>
+    <p class="c0-title gold-text">무너진 반상, 그 너머</p>
+    <p class="c0-tx" id="ch0EndTx">잔해가 잠잠해졌다.</p>
+    <div class="c0-stats" id="ch0EndStats"></div>
+    <div class="c0-btns">
+      <button class="btn primary" id="ch0ToCh1">1장 《오목의 숲》으로</button>
+      <button class="btn ghost" id="ch0ToSelect">장 선택으로</button>
     </div>
   </div>
 </div>
@@ -2989,7 +3202,7 @@ var RELICS = {
 /* ---------- enemies ---------- */
 var ENEMIES = {
   hound:{
-    name:'격자 숲의 돌사냥개', role:'일반', svg:'en-hound', hp:48, def:0, cls:'minion',
+    name:'격자 숲의 돌사냥개', role:'일반', svg:'en-hound', vb:'120 100', hp:48, def:0, cls:'minion',
     passive:'흑돌을 지닌 아군을 우선 노린다.',
     bio:'숲의 경계를 순찰하며 침입자의 살갗에 검은 돌 낙인을 찍는 석상 사냥개. 한 번 낙인이 찍힌 자는 숲이 끝날 때까지 냄새로 기억된다.',
     intents:[
@@ -3019,6 +3232,25 @@ var ENEMIES = {
       { name:'사목의 선고', kind:'charge' },
       { name:'오목 완성 · 석주 낙하', dmg:6, aoe:true, kind:'omok' }
     ]
+  },
+
+  /* ---------- 0장 · 무너진 반상 (튜토리얼) ---------- */
+  debris:{
+    name:'부서진 병정 잔해', role:'잔해', svg:'en-debris', vb:'120 100', hp:26, def:0, cls:'minion',
+    passive:'예고된 찌르기 한 번을 톡톡히 내지른다. 느리지만 정직하다.',
+    bio:'무너진 성문 앞에 반쯤 묻힌 폰의 잔해. 성이 부서질 때 함께 깨졌지만, 마지막 명령을 아직 수행하고 있다. 창은 부러졌고 투구는 반쯤 녹았는데도, 지나가는 자를 향해 한 걸음씩 내딛는다.',
+    intents:[
+      { name:'부서진 창 찌르기', dmg:4 }
+    ]
+  },
+  fused:{
+    name:'뒤틀린 융합 기물', role:'0장 보스', svg:'en-fused', vb:'120 130', hp:60, def:1, cls:'boss',
+    passive:'예고된 일격 다음에 융합의 비명으로 아군을 약화시킨다.',
+    bio:'성탑의 룩과 기사의 말이 하나로 녹아붙은 존재. 두 기물이 같은 몸을 쓰려다 서로의 형체를 잃었고, 그 틈에서 검은 빛이 새어 나온다. 성이 무너진 뒤에도 이 기물만은 옥좌를 지키고 있다.',
+    intents:[
+      { name:'뒤틀린 일격', dmg:8 },
+      { name:'융합의 비명', dmg:4, weak:2 }
+    ]
   }
 };
 
@@ -3027,6 +3259,16 @@ var STAGES = [
   { no:2, name:'흑백의 문', sub:'문지기 석상이 서 있는 곳', spawn:['sentinel'] },
   { no:3, name:'연속의 정원', sub:'오목눈이 백작의 예법', spawn:['count'] }
 ];
+
+/* 0장 — 무너진 반상 (튜토리얼). 2개 판. */
+var TUTORIAL_STAGES = [
+  { no:1, name:'성문의 잔해', sub:'부서진 병정의 잔해', spawn:['debris'] },
+  { no:2, name:'무너진 옥좌', sub:'뒤틀린 융합 기물', spawn:['fused'] }
+];
+
+function stageList(chNo){ return (chNo === 0) ? TUTORIAL_STAGES : STAGES; }
+function stageAt(chNo, n){ var l = stageList(chNo); return l[n-1] || null; }
+function stageCount(chNo){ return stageList(chNo).length; }
 
 var STAGE_LABEL = ['—', '격자 숲의 입구', '흑백의 문', '연속의 정원'];
 
@@ -3039,6 +3281,10 @@ var ACTS = [
 ];
 
 var CHAPTERS = [
+  /* 0장 — 튜토리얼. 기본 전투만 익힌다. 처음부터 열려 있고 언제든 다시 할 수 있다. */
+  { act:-1, no:0, title:'무너진 반상', rule:'기본 전투', genre:'튜토리얼',
+    ico:'ch-tut', play:true, stages:2, boss:'뒤틀린 융합 기물', tutorial:true,
+    theme:'무너진 성의 잔해들과 기본 전투' },
   { act:0, no:1, title:'오목의 숲', book:'《흑백 얽힘의 정원》', rule:'연속 오목 · 석주 낙하',
     genre:'오목', ico:'ch-omok', play:true, stages:3, boss:'오목눈이 백작',
     theme:'같은 색 돌이 다섯 줄로 이어지면, 하늘에서 석주가 떨어진다.' },
@@ -3069,7 +3315,11 @@ var CHAPTERS = [
     theme:'잿빛 석판 위의 숫자는 거짓말을 하지 않는다. 우상은 그저 웃고 있을 뿐이다.' }
 ];
 
-function chapterLabel(c){ return (c.side ? '번외. ' : c.no + '장. ') + c.title; }
+function chapterLabel(c){
+  if(!c) return '';
+  if(c.no === 0) return '0장 · ' + c.title;
+  return (c.side ? '번외. ' : c.no + '장. ') + c.title;
+}
 function chapterByNo(n){
   for(var i=0;i<CHAPTERS.length;i++) if(CHAPTERS[i].no === n) return CHAPTERS[i];
   return null;
@@ -3092,6 +3342,32 @@ var LS = {
   get:function(k, d){ try{ var v = localStorage.getItem(k); return v===null ? d : v; }catch(e){ return d; } },
   set:function(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
 };
+
+/* ============================================================
+   2b. 기록자(기보사) 이름 — 프롤로그에서 정하고, 구름 저장에도 담긴다
+   ============================================================ */
+var PLAYER_NAME_KEY = 'fb_player_name';
+function pName(){ return String(LS.get(PLAYER_NAME_KEY, '') || '').trim(); }
+function setPName(v){
+  var n = String(v == null ? '' : v).replace(/[\r\n\t]+/g, ' ').trim().slice(0, 12);
+  LS.set(PLAYER_NAME_KEY, n);
+  refreshPlayerName();
+  return n;
+}
+/* 대사·문구의 {playerName} 자리 */
+function pf(s){ return String(s == null ? '' : s).replace(/\{playerName\}/g, pName() || '기보사'); }
+function refreshPlayerName(){
+  var nm = pName();
+  var tx = document.getElementById('recNameTx');
+  if(tx) tx.textContent = nm ? ('기보사 · ' + nm) : '기보사 · 이름 짓기';
+  var chip = document.getElementById('btnPlayerName');
+  if(chip){
+    chip.classList.toggle('on', !!nm);
+    chip.setAttribute('aria-label', nm ? ('기보사 이름 · ' + nm + ' · 바꾸기') : '기보사 이름 짓기');
+  }
+  var ai = document.getElementById('accPlayerName');
+  if(ai && !String(ai.value || '').trim()) ai.value = nm || '';
+}
 
 /* ============================================================
    ADMIN MODE — 금기의 손
@@ -3475,7 +3751,7 @@ function makePiece(def){
 function makeEnemy(key, i){
   var d = ENEMIES[key];
   return {
-    key:key, uid:'e'+i, name:d.name, svg:d.svg, cls:d.cls, role:d.role,
+    key:key, uid:'e'+i, name:d.name, svg:d.svg, cls:d.cls, role:d.role, vb:(d.vb || '120 130'),
     maxHp:d.hp, hp:d.hp, shield:0, def:d.def||0,
     str:0, vuln:0, weak:0, bleed:0, alive:true,
     intents:[], lastIntent:-1, seq:0, enraged:false, chargeCd:0
@@ -3911,6 +4187,7 @@ function playCard(idx, targetObj){
   }
 
   render();
+  tutorEvent('play');
   if(!checkWin()) checkLose();
   return true;
 }
@@ -3969,12 +4246,17 @@ function beginPlayerTurn(first){
   planIntents();
 
   if(first){
+    var st0 = stageAt(state.chapter, state.stage) || { name:'', sub:'' };
     if(state.stage === 1){
-      log('적의 공격은 아군 칸에 <span class="w">돌</span>을 놓는다 — 같은 색이 5개 이어지면 <span class="c">석주</span>가 떨어진다.');
+      if(state.chapter === 0){
+        log('잔해가 움직인다 — 적 머리 위의 표식이 <span class="c">다음 행동</span>이다. 카드를 골라 적을 누르면 시전된다.');
+      } else {
+        log('적의 공격은 아군 칸에 <span class="w">돌</span>을 놓는다 — 같은 색이 5개 이어지면 <span class="c">석주</span>가 떨어진다.');
+      }
     } else {
-      log('<b>' + STAGES[state.stage-1].name + '</b> — ' + STAGES[state.stage-1].sub);
+      log('<b>' + st0.name + '</b> — ' + st0.sub);
     }
-    banner('제 ' + state.turn + ' 턴', STAGES[state.stage-1].name, false, 1500);
+    banner('제 ' + state.turn + ' 턴', st0.name, false, 1500);
   } else {
     log('제 ' + state.turn + ' 턴 — 마력 ' + state.mana + '. 손패를 펼친다.');
     sfx('turn');
@@ -3985,6 +4267,7 @@ function beginPlayerTurn(first){
 
 function endTurn(){
   if(state.busy || state.phase !== 'player') return;
+  tutorEvent('endturn');
   state.busy = true;
   state.phase = 'enemy';
   state.sel = null;
@@ -4057,8 +4340,18 @@ function planIntents(){
     if(!e.alive) return;
     if(e.key === 'count') e.intents = planCount(e);
     else if(e.key === 'sentinel') e.intents = planSentinel(e);
+    else if(e.key === 'debris' || e.key === 'fused') e.intents = planTutorial(e);
     else e.intents = planHound(e);
   });
+}
+
+/* 0장 잔해 — 자기 카드의 스킬을 순서대로 예고한다 */
+function planTutorial(e){
+  var src = (ENEMIES[e.key] && ENEMIES[e.key].intents) || [];
+  if(!src.length) return [];
+  var idx = e.seq % src.length;
+  e.seq++;
+  return [buildIntent(src[idx], e)];
 }
 
 function planHound(e){
@@ -4221,10 +4514,11 @@ function checkWin(){
   sfx('win');
   state.run.turns += state.turn;
   render();
-  var win = state.stage >= 3;
+  var win = state.stage >= stageCount(state.chapter);
   setTimeout(function(){
     if(win){
       if(state.chapter === 1) storyPlayOnce('ch1_epilogue', function(){ showResult(true); });
+      else if(state.chapter === 0) storyPlayOnce('ch0_epilogue', showChapter0End);
       else showResult(true);
     } else showReward();
   }, 760);
@@ -4243,25 +4537,32 @@ function checkLose(){
    13. RUN / STAGE FLOW
    ============================================================ */
 function startRun(chNo){
-  state.chapter = chNo || state.chapter || 1;
+  state.chapter = (chNo === undefined || chNo === null || chNo === '') ? (state.chapter || 1) : chNo;
   state.party = PIECES.map(makePiece);
   state.run = { deck: START_DECK.slice(), relics: [], turns: 0 };
   state.stage = 1;
   state.lastResult = null;
+  tutorHide();
   PIECES.forEach(function(p){ unlock('piece', p.id); });
   START_DECK.forEach(function(id){ unlock('card', id); });
-  if(state.chapter === 1){ storyPlayOnce('ch1_prologue', startBattle); }
+  if(state.chapter === 0){
+    if(STORY_SEEN.ch0_prologue){ startBattle(); }
+    else { storyPlay(['ch0_prologue','ch0_name_echo'], startBattle); }
+  }
+  else if(state.chapter === 1){ storyPlayOnce('ch1_prologue', startBattle); }
   else { startBattle(); }
 }
 
 function startBattle(){
-  var storyKey = state.chapter === 1 ? ({ 2:'ch1_s2', 3:'ch1_boss' })[state.stage] : null;
+  var storyKey = null;
+  if(state.chapter === 1) storyKey = ({ 2:'ch1_s2', 3:'ch1_boss' })[state.stage] || null;
+  else if(state.chapter === 0) storyKey = ({ 2:'ch0_s2' })[state.stage] || null;
   if(storyKey && !STORY_SEEN[storyKey]){ storyPlay([storyKey], startBattleNow); return; }
   startBattleNow();
 }
 
 function startBattleNow(){
-  var st = STAGES[state.stage - 1];
+  var st = stageAt(state.chapter, state.stage);
   var ch = chapterByNo(state.chapter);
   var chapEl = document.getElementById('chapName');
   if(chapEl) chapEl.textContent = ch ? ch.title : '오목의 숲';
@@ -4292,6 +4593,7 @@ function startBattleNow(){
   if(hasRelic('wall_fragment')) state.party.forEach(function(p){ if(p.alive) p.shield += 6; });
 
   showScreen('battle');
+  tutorBegin();
   beginPlayerTurn(true);
 }
 
@@ -4315,6 +4617,31 @@ function showReward(){
 
   showScreen('reward');
   renderReward();
+}
+
+/* ---------- 0장 완주 — 무너진 성을 빠져나와 1장으로 ---------- */
+function showChapter0End(){
+  LS.set('fb_ch0_clear', '1');
+  var nm = pName() || '기보사';
+  var turns = state.run.turns + state.turn;
+  var tx = document.getElementById('ch0EndTx');
+  if(tx) tx.innerHTML = '<b>' + nm + '</b> — 그 이름이 무너진 판 위에 남았다.<br>이제 안개 긴 <b>오목의 숲</b>이, 첫 번째 왕관의 파편을 삼킨 채 기다린다.';
+  var stats = document.getElementById('ch0EndStats');
+  if(stats) stats.innerHTML = '<span>넘어선 턴 <b>' + turns + '</b></span>'
+    + '<span>도감 <b>' + Math.round(codexCount() / codexTotal() * 100) + '%</b></span>';
+  closeChapter0End();
+  showScreen('home');
+  renderHome();
+  var el = document.getElementById('ch0End');
+  if(el) el.classList.add('open');
+  renderChapters();
+  renderHome();
+  sfx('win');
+}
+
+function closeChapter0End(){
+  var el = document.getElementById('ch0End');
+  if(el) el.classList.remove('open');
 }
 
 /* ============================================================
@@ -4405,8 +4732,10 @@ function confirmRewardRelic(){
 
 function nextStage(){
   state.stage += 1;
-  if(state.stage > 3){
+  var maxSt = stageCount(state.chapter);
+  if(state.stage > maxSt){
     if(state.chapter === 1) storyPlayOnce('ch1_epilogue', function(){ showResult(true); });
+    else if(state.chapter === 0) storyPlayOnce('ch0_epilogue', showChapter0End);
     else showResult(true);
     return;
   }
@@ -4415,11 +4744,16 @@ function nextStage(){
 
 function showResult(win){
   state.busy = true;
+  var tut = (state.chapter === 0);
+  var maxSt = stageCount(state.chapter);
   var best = parseInt(LS.get('fb_best','0'), 10) || 0;
   var clears = parseInt(LS.get('fb_clears','0'), 10) || 0;
-  var reached = win ? 3 : Math.max(1, state.stage);
+  var reached = win ? maxSt : Math.max(1, state.stage);
 
-  if(win){
+  /* 튜토리얼(0장)은 완주 횟수·최고 기록을 건드리지 않는다 */
+  if(tut){
+    /* nothing recorded */
+  } else if(win){
     clears += 1;
     LS.set('fb_clears', clears);
     LS.set('fb_best', 3);
@@ -4430,12 +4764,12 @@ function showResult(win){
   }
 
   /* 6장 3연패 → 번외 지뢰찾기 해금 (해금된 바로 그 패배에만 true) */
-  var eeReveal = noteChapterOutcome(state.chapter, win);
+  var eeReveal = tut ? false : noteChapterOutcome(state.chapter, win);
 
   /* 완주했을 때도 같은 규칙으로 자동 회복한 결과를 보여준다 */
   var healReport = win ? applyVictoryHeal() : null;
 
-  state.lastResult = { win: win, stage: reached, turns: state.run.turns + (win?state.turn:0), clears: clears, best: Math.max(best, win?3:best), eeReveal: eeReveal, heal: healReport };
+  state.lastResult = { win: win, stage: reached, max: maxSt, tut: tut, turns: state.run.turns + (win?state.turn:0), clears: clears, best: Math.max(best, (win && !tut)?3:best), eeReveal: eeReveal, heal: healReport };
   sfx(win ? 'win' : 'lose');
   showScreen('result');
   renderResult();
@@ -4568,7 +4902,7 @@ function renderEnemies(){
     if(e.vuln > 0) meta.push('<span style="color:#ffc9a0">취약 ' + e.vuln + '</span>');
     return '<div class="enemy ' + e.cls + (e.alive ? '' : ' dead') + tgt + '" data-e="' + e.uid + '" id="en-' + e.uid + '">'
       + '<div class="e-intents">' + intents + '</div>'
-      + '<div class="e-art"><span class="u-info" data-inspect="enemy:' + e.uid + '" role="button" aria-label="상태 보기">i</span><svg viewBox="0 0 ' + (e.key==='hound'?'120 100':'120 130') + '"><use href="#' + e.svg + '"/></svg></div>'
+      + '<div class="e-art"><span class="u-info" data-inspect="enemy:' + e.uid + '" role="button" aria-label="상태 보기">i</span><svg viewBox="0 0 ' + (e.vb || '120 130') + '"><use href="#' + e.svg + '"/></svg></div>'
       + '<div class="e-name">' + e.name + '</div>'
       + '<div class="e-bars">'
       +   '<div class="bar hp"><i style="width:' + pct + '%"></i><div class="txt">' + e.hp + ' / ' + e.maxHp + '</div></div>'
@@ -4616,6 +4950,14 @@ function renderParty(){
 function renderOmok(){
   var wrap = document.getElementById('omokLine');
   if(!wrap) return;
+  /* 0장(튜토리얼)은 아직 오목의 저주가 없다 — 돌 칸을 그리지 않는다 */
+  if(state.chapter === 0){
+    wrap.innerHTML = '';
+    wrap.className = 'omok-line';
+    wrap.style.display = 'none';
+    return;
+  }
+  wrap.style.display = '';
   var dom = dominantStone();
   wrap.innerHTML = state.party.map(function(p){
     return '<div class="omok-cell"><span class="omok-dot ' + (p.alive && p.stone ? p.stone : '') + '" id="od-' + p.id + '"></span></div>';
@@ -4652,7 +4994,7 @@ function renderMana(){
   if(pile) pile.textContent = '덱 ' + state.draw.length + ' · 버림 ' + state.discard.length;
 
   var st = document.getElementById('stageChip');
-  if(st) st.textContent = state.stage + ' / 3';
+  if(st) st.textContent = state.stage + ' / ' + stageCount(state.chapter);
   var tc = document.getElementById('turnChip');
   if(tc) tc.textContent = '턴 ' + state.turn;
 
@@ -4724,6 +5066,7 @@ function openUnitInspect(kind, id){
   body.scrollTop = 0;
   document.getElementById('unitInspectModal').classList.add('open');
   sfx('click');
+  tutorEvent('inspect');
 }
 
 function closeUnitInspect(){
@@ -5153,6 +5496,7 @@ function openCardInspect(id){
   m.classList.add('open');
   CARD_INSPECT_AT = Date.now();
   sfx('select');
+  tutorEvent('hold');
 }
 function closeCardInspect(){
   var m = document.getElementById('cardInspectModal');
@@ -5247,6 +5591,22 @@ function playPromotion(p){
    14e. 장별 규칙 — 장마다 다른 규칙을 전투 규칙에서 분리
    ============================================================ */
 var CHAPTER_RULES = {
+  0: {
+    kick:'CHAPTER RULE · CH.00',
+    name:'무너진 성의 잔해',
+    sub:'기본 전투 · 잔해의 습격',
+    lede:'성이 무너진 직후의 반상. 이 장에서는 아직 어떤 저주도 판에 내려앉지 않았다 — <b>기본 전투</b>만으로 다섯 기물의 손을 익힌다. 아래는 0장에서 처음 배우는 규칙이다.',
+    items:[
+      ['코스트와 마력', '카드 왼쪽 위의 숫자가 <b>코스트</b>다. 턴이 시작될 때마다 마력이 <b>3</b>으로 차고, 그 안에서만 카드를 낼 수 있다.'],
+      ['시전', '카드를 눌러 고르고, <b>적이나 아군을 눌러</b> 시전한다. 대상을 고르지 않는 카드는 누르는 즉시 발동한다.'],
+      ['스킬 예고', '적 머리 위의 표식이 <b>다음 행동</b>이다. 숫자는 예상 피해, 방패는 보호막, 글자는 상태이상 생성이다.'],
+      ['턴 종료', '할 일을 마쳤으면 <b>턴 종료</b>를 누른다. 적이 움직이고, 다음 턴에 마력이 다시 채워진다.'],
+      ['상태창과 키워드', '적·아군의 <b>i</b> 표식을 누르면 상태창이 열린다. 카드를 <b>길게 누르거나 우클릭</b>하면 키워드 설명이 열린다.'],
+      ['잔해의 규칙', '0장의 적은 <b>돌을 놓지 않는다</b>. 그래서 이 장에서는 오목의 저주가 없다. 잔해를 쓰러뜨리면 성을 빠져나와 1장으로 간다.']
+    ],
+    kw:['마력','보호막','도발','취약','약화'],
+    note:'여기서 배운 기본 전투는 <b>1장 《오목의 숲》</b>에서 오목의 저주 위에 그대로 겹쳐진다. 언제든 장 선택에서 다시 할 수 있다.'
+  },
   1: {
     kick:'CHAPTER RULE · CH.01',
     name:'오목의 저주',
@@ -5294,7 +5654,7 @@ function chapterRulePanelHtml(no){
 function renderChapterRules(no){
   var box = document.getElementById('chapterRulesBody');
   if(!box) return;
-  if(no) chapterRulesSel = no;
+  if(no !== undefined && no !== null && no !== '') chapterRulesSel = no;
   var chs = CHAPTERS.filter(function(c){ return !c.side; });
   var rail = chs.map(function(c){
     var on = c.no === chapterRulesSel;
@@ -5308,7 +5668,7 @@ function openChapterRules(no){
   var box = document.getElementById('chapterRulesBody');
   var m = document.getElementById('chapterRulesModal');
   if(!box || !m) return;
-  chapterRulesSel = no || chapterRulesSel || 1;
+  chapterRulesSel = (no === undefined || no === null || no === '') ? (chapterRulesSel || 1) : no;
   renderChapterRules(chapterRulesSel);
   m.classList.add('open');
   sfx('click');
@@ -5334,6 +5694,7 @@ function rulesLegendHtml(){
    ============================================================ */
 function showScreen(name){
   state.screen = name;
+  if(name !== 'battle') tutorHide();
   ['home','chapters','battle','reward','result'].forEach(function(s){
     var el = document.getElementById(s);
     if(!el) return;
@@ -5362,11 +5723,13 @@ function chCardHtml(c){
   var idx = CHAPTERS.indexOf(c);
   var lock = !c.play;
   var ee = c.ee === 'minesweeper' && eeMinesweeper();
+  var tut = !!c.tutorial;
   var clears = parseInt(LS.get('fb_clears','0'), 10) || 0;
-  var h = '<button class="ch-card' + (lock ? ' lock' : ' on') + (ee ? ' ee' : '') + '" data-ch="' + idx + '">';
+  var ch0Clear = LS.get('fb_ch0_clear','') === '1';
+  var h = '<button class="ch-card' + (lock ? ' lock' : ' on') + (ee ? ' ee' : '') + (tut ? ' tut' : '') + '" data-ch="' + idx + '">';
   h += '<span class="ch-ico"><svg viewBox="0 0 24 24" width="21" height="21"><use href="#' + c.ico + '"/></svg></span>';
   h += '<span class="ch-main">';
-  h += '<span class="ch-no">' + (c.side ? 'SIDE STAGE' : 'CH.' + (c.no < 10 ? '0' : '') + c.no) + '</span>';
+  h += '<span class="ch-no">' + (tut ? 'PROLOGUE' : (c.side ? 'SIDE STAGE' : 'CH.' + (c.no < 10 ? '0' : '') + c.no)) + '</span>';
   h += '<span class="ch-nm">' + chapterLabel(c) + '</span>';
   if(c.book) h += '<span class="ch-book">' + c.book + '</span>';
   else if(c.theme) h += '<span class="ch-book ch-theme">' + c.theme + '</span>';
@@ -5374,11 +5737,13 @@ function chCardHtml(c){
   if(c.play){
     h += '<span class="ch-tag">' + c.stages + '개 판</span>';
     h += '<span class="ch-tag mut">보스 ' + c.boss + '</span>';
-    if(clears > 0) h += '<span class="ch-tag win">완주 ' + clears + '회</span>';
+    if(tut){ if(ch0Clear) h += '<span class="ch-tag win">튜토리얼 완료</span>'; }
+    else if(clears > 0) h += '<span class="ch-tag win">완주 ' + clears + '회</span>';
   }
   h += '</span></span>';
   h += '<span class="ch-side">';
   if(ee) h += '<span class="ch-badge ee">이스터에그</span>';
+  else if(tut) h += '<span class="ch-badge tut">튜토리얼 · 프롤로그</span>';
   else if(lock) h += '<span class="ch-badge">준비 중</span>';
   else h += '<span class="ch-badge ready">출정 가능</span>';
   h += lock
@@ -5395,6 +5760,16 @@ function renderChapters(){
   if(hr) hr.innerHTML = '완주 <b>' + clears + '</b><br>최고 <b>' + (best ? best + '판' : '—') + '</b>';
 
   var html = '';
+  /* 프롤로그 — 0장 튜토리얼은 1장 앞에 따로 세운다 */
+  var tutList = CHAPTERS.filter(function(c){ return c.tutorial && chapterVisible(c); });
+  if(tutList.length){
+    html += '<div class="act act-tut"><div class="act-head">'
+      + '<span class="act-no">프롤로그</span>'
+      + '<span class="act-nm">무너진 반상</span>'
+      + '<span class="act-note">튜토리얼 · 처음이라면 여기서부터</span></div>';
+    tutList.forEach(function(c){ html += chCardHtml(c); });
+    html += '</div>';
+  }
   ACTS.forEach(function(a, ai){
     var list = CHAPTERS.filter(function(c){ return c.act === ai && chapterVisible(c); });
     if(!list.length) return;
@@ -5425,7 +5800,7 @@ function openChapterPreview(i){
   el = document.getElementById('shSigil');
   if(el) el.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28"><use href="#' + c.ico + '"/></svg>';
   el = document.getElementById('shKick');
-  if(el) el.textContent = c.ee ? 'HIDDEN STAGE' : (c.side ? 'SIDE STAGE' : 'CHAPTER ' + (c.no < 10 ? '0' : '') + c.no);
+  if(el) el.textContent = c.ee ? 'HIDDEN STAGE' : (c.side ? 'SIDE STAGE' : (c.tutorial ? 'PROLOGUE' : 'CHAPTER ' + (c.no < 10 ? '0' : '') + c.no));
   el = document.getElementById('shTitle');
   if(el) el.textContent = chapterLabel(c);
   el = document.getElementById('shBook');
@@ -5434,7 +5809,10 @@ function openChapterPreview(i){
   if(el) el.innerHTML = '<span class="ch-tag">' + c.rule + '</span><span class="ch-tag mut">' + c.genre + '</span>';
   el = document.getElementById('shNote');
   if(el){
-    if(c.ee){
+    if(c.tutorial){
+      el.innerHTML = '<b>튜토리얼 · 프롤로그</b><br><span style="color:#a49db3">' + c.theme
+        + ' — 기본 전투를 익히는 두 개의 판. 언제든 다시 할 수 있다.</span>';
+    } else if(c.ee){
       el.innerHTML = '<b>잿빛 석판이 깨어났다</b><br><span style="color:#a49db3">' + c.theme
         + ' 이 판은 아직 열리지 않았다 — 잿빛 석판이 준비되고 있다.</span>';
     } else {
@@ -5458,10 +5836,16 @@ function codexBadgeHtml(kind, id){
 
 function renderReward(){
   var r = state.reward;
-  var st = STAGES[state.stage - 1];
-  document.getElementById('rewardKicker').textContent = 'STAGE ' + state.stage + ' CLEAR';
-  document.getElementById('rewardTitle').textContent = state.stage === 1 ? '숲이 잠시 숨을 고른다' : '문이 열리고, 예법이 시작된다';
-  document.getElementById('rewardSub').textContent = (st ? st.name : '') + ' · ' + (state.stage === 1 ? '이계의 카드와 성유물을 손에 넣어라' : '더 깊은 판으로 들어가기 전에');
+  var st = stageAt(state.chapter, state.stage);
+  var tut = (state.chapter === 0);
+  var last = state.stage >= stageCount(state.chapter);
+  document.getElementById('rewardKicker').textContent = (tut ? 'TUTORIAL ' : 'STAGE ') + state.stage + ' CLEAR';
+  document.getElementById('rewardTitle').textContent = tut
+    ? '잔해가 잠잠해졌다'
+    : (state.stage === 1 ? '숲이 잠시 숨을 고른다' : '문이 열리고, 예법이 시작된다');
+  document.getElementById('rewardSub').textContent = (st ? st.name : '') + ' · '
+    + (tut ? '이계의 카드와 성유물을 손에 넣어라'
+      : (state.stage === 1 ? '이계의 카드와 성유물을 손에 넣어라' : '더 깊은 판으로 들어가기 전에'));
 
   document.getElementById('cardPickRow').innerHTML = r.cards.map(function(id){
     var cls = '', badge = '';
@@ -5514,19 +5898,24 @@ function renderReward(){
     '판을 넘기면 <b>살아 있는 기물은 최대 HP의 30%</b>, <b>쓰러진 기물은 35%</b>로 다시 일어난다.');
 
   var nb = document.getElementById('btnNextStage');
-  nb.textContent = state.stage >= 3 ? '오목의 숲을 떠난다' : '숲의 더 깊은 곳으로';
-  if(state.stage >= 3) nb.textContent = '오목의 숲을 떠난다';
+  if(tut) nb.textContent = last ? '무너진 성을 떠난다' : '무너진 옥좌로';
+  else nb.textContent = last ? '오목의 숲을 떠난다' : '숲의 더 깊은 곳으로';
 }
 
 function renderResult(){
   var r = state.lastResult || { win:false, stage:1, turns:0, clears:0, best:0 };
-  document.getElementById('resultKicker').textContent = r.win ? 'CHAPTER CLEAR' : 'DEFEAT';
-  document.getElementById('resultTitle').textContent = r.win ? '오목의 숲을 넘어섰다' : '다섯 기물이 쓰러졌다';
-  document.getElementById('resultSub').innerHTML = r.win
-    ? '석주가 멈추고, 다음 판의 문이 열린다'
-    : '석주 아래에서 이름을 잃었다 · 다시 판을 세워라'
-      + (r.eeReveal ? '<span class="ee-whisper">…그리고 잿빛 석판이, 웃었다</span>' : '');
-  document.getElementById('resStage').textContent = r.stage + ' / 3';
+  var maxSt = r.max || stageCount(state.chapter);
+  document.getElementById('resultKicker').textContent = r.tut ? 'TUTORIAL' : (r.win ? 'CHAPTER CLEAR' : 'DEFEAT');
+  document.getElementById('resultTitle').textContent = r.tut
+    ? '잔해에 묻혔다'
+    : (r.win ? '오목의 숲을 넘어섰다' : '다섯 기물이 쓰러졌다');
+  document.getElementById('resultSub').innerHTML = r.tut
+    ? '0장 · 무너진 반상 — 다시 판을 세우면 된다 · 장 선택에서 언제든 다시'
+    : (r.win
+      ? '석주가 멈추고, 다음 판의 문이 열린다'
+      : '석주 아래에서 이름을 잃었다 · 다시 판을 세워라'
+        + (r.eeReveal ? '<span class="ee-whisper">…그리고 잿빛 석판이, 웃었다</span>' : ''));
+  document.getElementById('resStage').textContent = r.stage + ' / ' + maxSt;
   document.getElementById('resTurns').textContent = r.turns;
   document.getElementById('resClears').textContent = r.clears;
   document.getElementById('resBest').textContent = bestLabel(r.best);
@@ -5585,17 +5974,25 @@ function renderCodex(tab){
   }
 
   if(tab === 'enemies'){
-    html += '<h4>1장 · 오목의 숲의 주민들</h4>';
-    Object.keys(ENEMIES).forEach(function(k){
+    var tutKeys = ['debris','fused'];
+    var cxEnemy = function(k){
       var e = ENEMIES[k];
+      if(!e) return '';
       var has = unlocked('enemy', k);
-      html += '<div class="cx-item' + (has ? '' : ' locked') + '">'
-        + '<div class="cx-art"><svg viewBox="0 0 120 130"><use href="#' + e.svg + '"/></svg></div>'
+      return '<div class="cx-item' + (has ? '' : ' locked') + '">'
+        + '<div class="cx-art"><svg viewBox="0 0 ' + (e.vb || '120 130') + '"><use href="#' + e.svg + '"/></svg></div>'
         + '<div class="cx-main"><div class="cx-nm">' + (has ? e.name : '???') + '</div>'
         + '<div class="cx-role">' + e.role + ' · HP ' + e.hp + '</div>'
         + '<div class="cx-txt">' + (has ? e.bio : '아직 마주치지 않은 존재. 원정에서 조우하면 이 페이지가 채워진다.') + '</div>'
         + (has ? '<div class="cx-txt" style="margin-top:5px"><b>패시브</b> — ' + e.passive + '</div>' : '')
         + '</div></div>';
+    };
+    html += '<h4>0장 · 무너진 반상의 잔해 (튜토리얼)</h4>';
+    for(var ti=0; ti<tutKeys.length; ti++){ html += cxEnemy(tutKeys[ti]); }
+    html += '<h4>1장 · 오목의 숲의 주민들</h4>';
+    Object.keys(ENEMIES).forEach(function(k){
+      if(tutKeys.indexOf(k) >= 0) return;
+      html += cxEnemy(k);
     });
   }
 
@@ -5770,6 +6167,15 @@ function onPartyTap(pid){
 
 function closeMenu(){ document.getElementById('menuModal').classList.remove('open'); }
 
+/* 메뉴의 장 안내 문구 — 지금 하는 장에 맞춘다 */
+function refreshMenuChapterLabels(){
+  var inRun = (state.screen === 'battle' || state.screen === 'reward');
+  var cols = (inRun && state.chapter === 0);
+  var st = document.getElementById('menuChapterRulesState');
+  if(st) st.textContent = cols ? '0장 · 기본 전투' : '1장 · 오목의 저주';
+  var tx = document.getElementById('menuStoryTx');
+  if(tx) tx.textContent = cols ? '0장 스토리 다시 보기' : '1장 스토리 다시 보기';
+}
 function wire(){
   /* title */
   document.getElementById('btnStart').addEventListener('click', function(){ sfx('click'); goChapters(); });
@@ -5786,6 +6192,8 @@ function wire(){
   document.getElementById('btnAccountHome').addEventListener('click', function(){
     openAccount();
   });
+  var btnPlayerName = document.getElementById('btnPlayerName');
+  if(btnPlayerName) btnPlayerName.addEventListener('click', function(){ sfx('click'); openAccount(); });
   document.getElementById('rulesClose').addEventListener('click', function(){
     document.getElementById('rulesModal').classList.remove('open');
   });
@@ -5856,6 +6264,7 @@ function wire(){
     sfx('click');
     document.getElementById('confirmRestart').classList.remove('on');
     refreshAdminUi();
+    refreshMenuChapterLabels();
     document.getElementById('menuModal').classList.add('open');
   });
   document.getElementById('btnDeck').addEventListener('click', function(){ sfx('click'); openDeck(); });
@@ -5962,12 +6371,17 @@ function wire(){
   document.getElementById('menuChapterRules').addEventListener('click', function(){
     sfx('click');
     closeMenu();
-    openChapterRules(state.screen === 'battle' || state.screen === 'reward' ? (state.chapter || 1) : 1);
+    var onCh = (state.screen === 'battle' || state.screen === 'reward') ? state.chapter : 1;
+    openChapterRules((onCh === undefined || onCh === null) ? 1 : onCh);
   });
   document.getElementById('menuStory').addEventListener('click', function(){
     sfx('click');
     closeMenu();
-    storyReplayChapterOne();
+    if(state.chapter === 0 && (state.screen === 'battle' || state.screen === 'reward')){
+      storyPlay(['ch0_prologue','ch0_name_echo','ch0_s2','ch0_epilogue'], null);
+    } else {
+      storyReplayChapterOne();
+    }
   });
   document.getElementById('menuReport').addEventListener('click', function(){
     sfx('click');
@@ -6128,15 +6542,65 @@ function wire(){
       if(ev.key === 'Enter'){ ev.preventDefault(); cloudSave(); }
     });
   }
+  var accNameEl = document.getElementById('accPlayerName');
+  if(accNameEl){
+    accNameEl.addEventListener('input', function(){ var e = document.getElementById('accNameErr'); if(e) e.textContent = ''; });
+    accNameEl.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter'){ ev.preventDefault(); savePlayerNameFromAccount(); }
+    });
+  }
+  var accNameGo = document.getElementById('accNameSave');
+  if(accNameGo) accNameGo.addEventListener('click', function(){ sfx('click'); savePlayerNameFromAccount(); });
 
   /* story cutscene */
   var storyModal = document.getElementById('storyModal');
   if(storyModal){
     storyModal.addEventListener('click', function(ev){
       if(ev.target && ev.target.closest && ev.target.closest('#storySkip')) return;
+      if(ev.target && ev.target.closest && ev.target.closest('#storyNameBox')) return;
       storyAdvance();
     });
   }
+  /* 프롤로그 이름 입력 */
+  var nameGo = document.getElementById('storyNameGo');
+  if(nameGo) nameGo.addEventListener('click', function(ev){
+    if(ev.stopPropagation) ev.stopPropagation();
+    sfx('click'); storyNameSubmit(false);
+  });
+  var nameSkip = document.getElementById('storyNameSkip');
+  if(nameSkip) nameSkip.addEventListener('click', function(ev){
+    if(ev.stopPropagation) ev.stopPropagation();
+    sfx('click'); storyNameSubmit(true);
+  });
+  var nameInput = document.getElementById('storyNameInput');
+  if(nameInput){
+    nameInput.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter'){
+        ev.preventDefault();
+        if(ev.stopPropagation) ev.stopPropagation();
+        storyNameSubmit(false);
+      }
+    });
+    nameInput.addEventListener('input', function(){
+      var e = document.getElementById('storyNameErr');
+      if(e) e.textContent = '';
+    });
+  }
+  /* 이솔데 안내 — 다시 그려지는 판이라 위임으로 받는다 */
+  var tipEl = document.getElementById('tutorTip');
+  if(tipEl) tipEl.addEventListener('click', function(ev){
+    var t = ev.target;
+    while(t && t !== this && !(t.getAttribute && t.getAttribute('data-tut'))) t = t.parentNode;
+    if(!t || t === this) return;
+    var a = t.getAttribute('data-tut');
+    if(a === 'next') tutorNext();
+    else if(a === 'off') tutorOff();
+  });
+  /* 0장 마무리 */
+  var c0n = document.getElementById('ch0ToCh1');
+  if(c0n) c0n.addEventListener('click', function(){ sfx('click'); closeChapter0End(); startRun(1); });
+  var c0s = document.getElementById('ch0ToSelect');
+  if(c0s) c0s.addEventListener('click', function(){ sfx('select'); closeChapter0End(); goChapters(); });
   var storySkipBtn = document.getElementById('storySkip');
   if(storySkipBtn){
     storySkipBtn.addEventListener('click', function(ev){
@@ -6149,6 +6613,7 @@ function wire(){
     if(ev.key === 'Escape' && accOpen()){ closeAccount(); return; }
     if(ev.key === 'Escape' && cardInspectOpen()){ closeCardInspect(); return; }
     if(!storyState) return;
+    if(storyState.nameOpen) return;
     if(ev.key === 'Escape'){ storySkip(); }
     else if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); storyAdvance(); }
   });
@@ -6170,6 +6635,64 @@ var STORY_SPEAKERS = {
 };
 
 var STORY = {
+  /* ============================================================
+     0장 《무너진 반상》 — 프롤로그에서 기보사가 이름을 남긴다
+     마지막 컷에서 nameGate:true → 인라인 이름 입력이 열린다
+     ============================================================ */
+  ch0_prologue: {
+    label:'프롤로그 · 무너진 반상',
+    nameGate:true,
+    shots:[
+      { who:'narr', mark:'제0장 《무너진 반상》',
+        text:'대탁이 산산조각 난 직후. 무너진 성의 반상 위로, 한 권의 기보가 펼쳐진다.' },
+      { who:'narr',
+        text:'기물들은 제각각 흘어졌다. 룩은 성벽 아래, 폰은 계단에, 비숍은 부서진 제단에. 격자는 아직 남아 있었지만, 규칙을 쥔 손은 사라졌다.' },
+      { who:'balthazar',
+        text:'…눈을 떴나. 성벽은 무너졌고, 왕은 없다. 하지만 판은 아직 여기 있다. 네가 이 판을 읽는 자냐?' },
+      { who:'edwin',
+        text:'읽는 자! 기보를 쓰는 사람! 그, 그럼 우리를… 여기서 꺼내 줄 수 있는 거예요?' },
+      { who:'agnes',
+        text:'조용히. 이 자의 손끝에 규칙이 걸려 있소. 함부로 재촉하면 판이 먼저 무너지오.' },
+      { who:'morgan',
+        text:'직선은 이미 무너졌어. 이 자가 어느 쪽으로 선을 그을지 — 그게 우리의 다음 수다.' },
+      { who:'isolde',
+        text:'나는 이솔데. 왕관 없는 이 판의 섭정이다. …기록하는 자여, 그대의 이름을 알려다오. 이름이 있어야, 이 판에 그대를 새길 수 있다.' }
+    ]
+  },
+  ch0_name_echo: {
+    label:'프롤로그 · 이름',
+    shots:[
+      { who:'isolde',
+        text:'…{playerName}. 좋은 이름이다. 오늘부터 이 이름이 무너진 판 위에 남는 첫 줄이 된다.' },
+      { who:'narr',
+        text:'이름이 새겨지자 잔해들이 일제히 고개를 돌린다. 성문 쪽에서 부서진 갑옷이 일어서고, 무너진 옥좌 너머에서 무언가가 녹아붙는 소리가 난다.' },
+      { who:'isolde', mark:'첫 번째 판',
+        text:'{playerName}, 물러서라. 잔해가 먼저 움직인다. …싸움은 이렇게 시작된다.' }
+    ]
+  },
+  /* 0장 2판 — 융합 기물 앞 */
+  ch0_s2: {
+    label:'2판 · 무너진 옥좌',
+    shots:[
+      { who:'isolde',
+        text:'저것은 룩과 기사가 한 몸에 녹아붙은 기물. 예고된 일격을 맞으면 아군이 약해진다.' },
+      { who:'balthazar',
+        text:'내가 문이 되마. 도발로 놈의 칼을 받아내니, 그 틈에 베어라.' }
+    ]
+  },
+  /* 0장 에필로그 — 무너진 성을 버리고 오목의 숲 입구로 */
+  ch0_epilogue: {
+    label:'에필로그 · 오목의 숲의 입구',
+    shots:[
+      { who:'narr',
+        text:'뒤틀린 기물이 무너지자, 무너진 성의 격자가 하나씩 흙으로 돌아간다. 성의 반상이, 더 이상 필요 없다는 듯 조용히 사라진다.' },
+      { who:'isolde',
+        text:'{playerName}, 이제 도망치는 게 아니다. 판을 건너는 거다. …숲의 냄새가 난다.' },
+      { who:'narr', mark:'제1장 《오목의 숲》',
+        text:'잔해를 넘어, 검은 돌이 뿌리처럼 얽힌 숲의 입구가 열린다. 다음 판의 규칙이 안개 너머에서 숨을 고른다.' }
+    ]
+  },
+
   /* 1장 출정 직후 — 대탁 붕괴 후 첫 파편을 찾아 숲에 드는 장면 */
   ch1_prologue: {
     label:'프롤로그 · 안개 낀 정원',
@@ -6253,6 +6776,10 @@ function storyPlay(keys, done){
 function storyShowShot(){
   var sc = STORY[storyState.keys[storyState.key]];
   if(!sc){ storyFinish(); return; }
+  if(!storyState.nameOpen){
+    var nb0 = document.getElementById('storyNameBox');
+    if(nb0) nb0.classList.remove('on');
+  }
   var shot = sc.shots[storyState.shot] || sc.shots[0];
   var sp = STORY_SPEAKERS[shot.who] || STORY_SPEAKERS.narr;
   var isNarr = shot.who === 'narr';
@@ -6288,7 +6815,7 @@ function storyShowShot(){
     stage.classList.add('anim');
   }
 
-  storyType(shot.text);
+  storyType(pf(shot.text));
 }
 
 function storyType(text){
@@ -6321,6 +6848,7 @@ function storyTypeDone(){
 
 function storyAdvance(){
   if(!storyState) return;
+  if(storyState.nameOpen) return;              /* 이름 입력 중에는 넘기지 않는다 */
   if(storyState.typing){ storyTypeDone(); return; }
   var sc = STORY[storyState.keys[storyState.key]];
   if(!sc){ storyFinish(); return; }
@@ -6330,6 +6858,8 @@ function storyAdvance(){
     storyShowShot();
     return;
   }
+  /* 이 장면의 마지막 컷을 넘기려는 순간 — 이름을 묻는 장면이면 입력창을 연다 */
+  if(sc.nameGate && !storyState.named){ storyNameAsk(); return; }
   if(storyState.key + 1 < storyState.keys.length){
     storyState.key += 1;
     storyState.shot = 0;
@@ -6340,6 +6870,56 @@ function storyAdvance(){
   storyFinish();
 }
 
+/* ---------- 프롤로그 안의 이름 입력 (alert/prompt 없이) ---------- */
+function storyNameAsk(){
+  if(!storyState) return;
+  storyState.nameOpen = true;
+  var box = document.getElementById('storyNameBox');
+  var inp = document.getElementById('storyNameInput');
+  var err = document.getElementById('storyNameErr');
+  var next = document.getElementById('storyNext');
+  var cnt = document.getElementById('storyCount');
+  if(err) err.textContent = '';
+  if(inp) inp.value = pName() || '';
+  if(box) box.classList.add('on');
+  if(next) next.classList.remove('on');
+  if(cnt) cnt.textContent = '이름 기록';
+  try{ if(document.activeElement && document.activeElement.blur) document.activeElement.blur(); }catch(e){}
+  setTimeout(function(){ try{ if(inp) inp.focus(); }catch(e){} }, 180);
+}
+
+function storyNameSubmit(blank){
+  if(!storyState || !storyState.nameOpen) return;
+  var inp = document.getElementById('storyNameInput');
+  var err = document.getElementById('storyNameErr');
+  var v = blank ? '' : String((inp && inp.value) || '').trim();
+  if(!blank){
+    if(v.length < 2){ if(err) err.textContent = '이름은 2자 이상이어야 한다.'; return; }
+    if(v.length > 12){ if(err) err.textContent = '이름은 12자까지 새길 수 있다.'; return; }
+  }
+  setPName(v || '기보사');
+  storyState.nameOpen = false;
+  storyState.named = true;
+  var box = document.getElementById('storyNameBox');
+  if(box) box.classList.remove('on');
+  if(err) err.textContent = '';
+  sfx('select');
+  var sc = STORY[storyState.keys[storyState.key]];
+  if(sc && sc.nameGate){
+    if(storyState.key + 1 < storyState.keys.length){
+      storyState.key += 1;
+      storyState.shot = 0;
+      storyShowShot();
+      return;
+    }
+    var cnt = document.getElementById('storyCount');
+    if(cnt) cnt.textContent = (storyState.shot + 1) + ' / ' + sc.shots.length;
+    storyFinish();
+    return;
+  }
+  storyShowShot();
+}
+
 function storyFinish(){
   if(!storyState) return;
   var st = storyState;
@@ -6348,6 +6928,8 @@ function storyFinish(){
   storyState = null;
   var modal = document.getElementById('storyModal');
   if(modal){ modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); }
+  var box = document.getElementById('storyNameBox');
+  if(box) box.classList.remove('on');
   var next = document.getElementById('storyNext');
   if(next) next.classList.remove('on');
   if(st.done) setTimeout(st.done, 200);
@@ -6365,6 +6947,8 @@ function storyStop(quiet){
   storyState = null;
   var modal = document.getElementById('storyModal');
   if(modal && !quiet) modal.classList.remove('open');
+  var box = document.getElementById('storyNameBox');
+  if(box) box.classList.remove('on');
 }
 
 function storyReplayChapterOne(){
@@ -6372,9 +6956,123 @@ function storyReplayChapterOne(){
 }
 
 /* ============================================================
+   20b. 이솔데의 인게임 안내 — 0장 튜토리얼
+   · 안내 판은 .arena 아래쪽에 떠 있고 포인터는 통과된다 → 손패·적·아군 탭을 막지 않는다
+   · 각 단계는 플레이어가 그 행동을 하면 자동으로 넘어간다
+   · '다음'으로 건너뛰거나 ✕로 이번 판의 안내를 끌 수 있다
+   ============================================================ */
+var TUTOR = {
+  0: {
+    1: [
+      { t:'손패 카드 왼쪽 위의 숫자가 <b>코스트</b>다. 마력 구슬의 숫자만큼 한 턴에 쓸 수 있어.', wait:'play' },
+      { t:'카드를 누르고 → 적을 누르면 시전된다. 적 머리 위의 표식이 <b>다음 행동</b>이야. 적의 <b>i</b>를 눌러 확인해 봐.', wait:'inspect' },
+      { t:'할 일을 마쳤으면 <b>턴 종료</b>를 눌러. 적이 움직이고, 다음 턴에 마력이 다시 3이 된다.', wait:'endturn' },
+      { t:'두 번째 잔해다. 이번엔 남은 마력을 다 써서 마무리해 보자.', wait:null }
+    ],
+    2: [
+      { t:'저 기물은 <b>예고된 일격</b>과 <b>약화</b>를 쓴다. 발타자르의 <b>도발</b> 카드로 공격을 끌어와 아군을 지켜.', wait:'play' },
+      { t:'아그네스의 <b>버프</b>, 모르간의 <b>드로우</b>로 판을 벌려. 같은 계율 두 장이면 <b>공명</b>도 일어난다.', wait:'play' },
+      { t:'아군을 누르면 상태창이 열린다. 카드를 <b>길게 누르면</b> 키워드 설명도 볼 수 있어.', wait:'inspect,hold' }
+    ]
+  }
+};
+
+var tutorState = null;
+var tutorTimer = null;
+
+function tutorSteps(){
+  if(state.chapter !== 0) return null;
+  var g = TUTOR[state.chapter];
+  return (g && g[state.stage]) || null;
+}
+
+function tutorBegin(){
+  if(tutorTimer){ clearTimeout(tutorTimer); tutorTimer = null; }
+  tutorHide();
+  var steps = tutorSteps();
+  if(!steps || !steps.length) return;
+  /* ‘제1턴’ 시작 배너가 사라진 뒤에 안내를 띄운다 */
+  tutorTimer = setTimeout(function(){
+    tutorTimer = null;
+    tutorState = { steps: steps, i: 0 };
+    tutorShow();
+  }, 1560);
+}
+
+function tutorShow(){
+  var tip = document.getElementById('tutorTip');
+  if(!tip) return;
+  if(!tutorState){ tip.classList.remove('on'); tip.innerHTML = ''; return; }
+  var st = tutorState.steps[tutorState.i];
+  if(!st){ tutorHide(); return; }
+  var last = tutorState.i >= tutorState.steps.length - 1;
+  tip.innerHTML =
+      '<span class="tt-face" aria-hidden="true"><svg viewBox="0 0 100 130"><use href="#pc-queen"/></svg></span>'
+    + '<span class="tt-body">'
+    +   '<span class="tt-head">'
+    +     '<span class="tt-who">이솔데 · 안내</span>'
+    +     '<span class="tt-n">' + (tutorState.i + 1) + '/' + tutorState.steps.length + '</span>'
+    +     '<button type="button" class="tt-next" data-tut="next">' + (last ? '알겠어' : '다음') + '</button>'
+    +     '<button type="button" class="tt-x" data-tut="off" aria-label="안내 끄기">✕</button>'
+    +   '</span>'
+    +   '<span class="tt-tx">' + st.t + '</span>'
+    + '</span>';
+  tip.classList.add('on');
+  var arena = document.querySelector('#battle .arena');
+  if(arena){
+    arena.classList.add('tut-on');
+    tutorFit();
+  }
+}
+
+/* 안내 판이 적의 HP·예고를 가리지 않도록, 전장 바닥에 안내 판 높이만큼 자리를 비켜준다.
+   (전장이 너무 짧으면 적이 잘리지 않을 만큼만) */
+function tutorFit(){
+  var tip = document.getElementById('tutorTip');
+  var arena = document.querySelector('#battle .arena');
+  if(!tip || !arena || !arena.classList.contains('tut-on')) return;
+  var th = tip.offsetHeight + 8;
+  var ah = arena.clientHeight;
+  var room = Math.max(0, ah - 108);
+  arena.style.paddingBottom = Math.min(th, room) + 'px';
+}
+
+function tutorAdvance(silent){
+  if(!tutorState) return;
+  if(!silent) sfx('click');
+  tutorState.i += 1;
+  if(tutorState.i >= tutorState.steps.length){ tutorHide(); return; }
+  tutorShow();
+}
+
+function tutorNext(){ tutorAdvance(false); }
+
+function tutorOff(){
+  sfx('click');
+  toast('안내를 껐다');
+  tutorHide();
+}
+
+function tutorHide(){
+  if(tutorTimer){ clearTimeout(tutorTimer); tutorTimer = null; }
+  tutorState = null;
+  var tip = document.getElementById('tutorTip');
+  if(tip){ tip.classList.remove('on'); tip.innerHTML = ''; }
+  var arena = document.querySelector('#battle .arena');
+  if(arena){ arena.classList.remove('tut-on'); arena.style.paddingBottom = ''; }
+}
+
+function tutorEvent(name){
+  if(!tutorState) return;
+  var st = tutorState.steps[tutorState.i];
+  if(!st || !st.wait) return;
+  if(String(st.wait).split(',').indexOf(name) >= 0) tutorAdvance(true);
+}
+
+/* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v1.9';
+var APP_VER = 'v2.0';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
@@ -6821,6 +7519,7 @@ function cloudApply(raw){
 
 function refreshAfterCloud(){
   refreshAccountUi();
+  refreshPlayerName();
   renderHome();
   if(state.screen === 'reward') renderReward();
   if(state.screen === 'result') renderResult();
@@ -6895,10 +7594,13 @@ function accReveal(){
 function openAccount(){
   accErr('');
   accState('');
+  var nameErr = document.getElementById('accNameErr');
+  if(nameErr) nameErr.textContent = '';
   var conf = document.getElementById('accConfirm');
   if(conf) conf.classList.remove('on');
   accNote();
   refreshAccountUi();
+  refreshPlayerName();
   var pi = document.getElementById('accPin');
   if(pi) pi.value = '';
   var m = document.getElementById('accountModal');
@@ -6944,6 +7646,19 @@ function accForm(){
   }
   accErr('');
   return { nick: nick, pin: pin };
+}
+
+/* ---------- 기보사 이름 — 계정 모달 안에서 바꾸다 ---------- */
+function savePlayerNameFromAccount(){
+  var inp = document.getElementById('accPlayerName');
+  var err = document.getElementById('accNameErr');
+  var v = String((inp && inp.value) || '').trim();
+  if(v.length < 2){ if(err){ err.textContent = '이름은 2자 이상이어야 합니다.'; err.style.color = ''; } return; }
+  if(v.length > 12){ if(err){ err.textContent = '이름은 12자까지입니다.'; err.style.color = ''; } return; }
+  setPName(v);
+  sfx('select');
+  if(err){ err.textContent = '✅ 기보사 이름을 저장했습니다.'; err.style.color = '#8fd8bd'; }
+  setTimeout(function(){ if(err){ err.textContent = ''; err.style.color = ''; } }, 2200);
 }
 
 /* ---------- 전송 ---------- */
@@ -7390,6 +8105,7 @@ function boot(){
   refreshAdminUi();
   renderHome();
   refreshAccountUi();
+  refreshPlayerName();
   accNote();
   showScreen('home');
   var lg = document.getElementById('rulesLegend');
