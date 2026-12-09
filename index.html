@@ -1016,6 +1016,127 @@ svg{display:block}
 }
 #toast.on{opacity:1;transform:translate(-50%,0)}
 
+/* ============================================================
+   STORY CUTSCENE — 제1장 《오목의 숲》
+   ============================================================ */
+#storyModal{
+  position:fixed;inset:0;z-index:92;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+  background:
+    radial-gradient(ellipse 118% 64% at 50% -10%,rgba(163,29,50,.34),rgba(163,29,50,.07) 46%,transparent 74%),
+    radial-gradient(ellipse 92% 48% at 50% 110%,rgba(212,175,55,.12),transparent 72%),
+    linear-gradient(180deg,#09080e,#07060b 52%,#0a0810);
+  overflow:hidden;
+  -webkit-user-select:none;user-select:none;
+  cursor:pointer;
+}
+#storyModal.open{opacity:1;pointer-events:auto}
+#storyModal .st-board{
+  position:absolute;inset:-16%;opacity:.5;
+  background-image:
+    linear-gradient(rgba(235,228,214,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(235,228,214,.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(ellipse 76% 66% at 50% 38%,#000 6%,rgba(0,0,0,.5) 52%,transparent 84%);
+  mask-image:radial-gradient(ellipse 76% 66% at 50% 38%,#000 6%,rgba(0,0,0,.5) 52%,transparent 84%);
+}
+#storyModal .st-vig{position:absolute;inset:0;background:radial-gradient(ellipse 84% 78% at 50% 44%,transparent 34%,rgba(0,0,0,.82) 100%);pointer-events:none}
+#storyModal .st-grain{position:absolute;inset:0;opacity:.16;mix-blend-mode:overlay;background-image:radial-gradient(rgba(255,255,255,.35) .5px,transparent .5px);background-size:3px 3px;pointer-events:none}
+
+.story-top{
+  position:relative;z-index:3;flex:0 0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;max-width:520px;margin:0 auto;
+  padding:calc(14px + env(safe-area-inset-top)) 18px 0;
+}
+.story-scene{
+  font-family:var(--mono);font-size:9px;letter-spacing:.2em;
+  color:rgba(212,175,55,.68);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.story-scene::before{content:"";display:inline-block;width:13px;height:1px;background:rgba(212,175,55,.55);vertical-align:middle;margin-right:8px}
+.story-skip{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+  font-size:10.5px;letter-spacing:.12em;color:#9d96aa;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(18,16,26,.62);
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.22);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+}
+.story-skip:active{color:var(--ivory);box-shadow:inset 0 0 0 1px rgba(212,175,55,.5)}
+.story-skip svg{opacity:.7}
+
+.story-stage{
+  position:relative;z-index:2;flex:1 1 auto;min-height:0;
+  display:flex;align-items:center;justify-content:center;
+  width:100%;max-width:520px;margin:0 auto;padding:8px 18px 4px;
+}
+.story-frame{
+  position:relative;width:min(50vw,196px);height:min(32vh,272px);max-height:100%;
+  display:grid;place-items:center;
+  border-radius:50% 50% 8px 8px / 42% 42% 8px 8px;
+  background:linear-gradient(180deg,rgba(38,33,51,.52),rgba(11,10,16,.16));
+  box-shadow:
+    inset 0 0 0 1px rgba(212,175,55,.26),
+    inset 0 0 36px rgba(212,175,55,.06),
+    0 18px 42px rgba(0,0,0,.55);
+}
+.story-frame::before{
+  content:"";position:absolute;left:50%;top:58%;width:168%;height:76%;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse,rgba(212,175,55,.14),transparent 66%);
+}
+.story-frame::after{
+  content:"";position:absolute;inset:6px;pointer-events:none;
+  border-radius:50% 50% 5px 5px / 42% 42% 5px 5px;
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.13);
+}
+.story-frame svg{position:relative;width:74%;height:74%;overflow:visible;filter:drop-shadow(0 8px 18px rgba(0,0,0,.7))}
+.story-frame.narr{box-shadow:inset 0 0 0 1px rgba(212,175,55,.16),inset 0 0 30px rgba(212,175,55,.05),0 18px 42px rgba(0,0,0,.5)}
+.story-frame.narr svg{opacity:.42;width:60%;height:60%}
+
+.story-panel{
+  position:relative;z-index:3;flex:0 0 auto;
+  width:100%;max-width:520px;margin:0 auto;
+  padding:16px 24px calc(18px + env(safe-area-inset-bottom));
+  background:linear-gradient(180deg,rgba(7,6,11,0),rgba(7,6,11,.84) 20%,rgba(7,6,11,.97));
+}
+.story-panel::before{
+  content:"";position:absolute;top:0;left:24px;right:24px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(212,175,55,.42),transparent);
+}
+.story-who{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:8px}
+.story-name{font-family:var(--serif);font-size:15px;letter-spacing:.13em;color:var(--gold-2)}
+.story-role{font-size:9px;letter-spacing:.11em;color:rgba(212,175,55,.58)}
+.story-panel.narr .story-name{color:#b3abbb;font-size:13px;letter-spacing:.2em}
+.story-panel.narr .story-role{color:rgba(139,133,153,.7)}
+.story-text{
+  font-family:var(--serif);font-size:15px;line-height:1.95;letter-spacing:.01em;
+  color:#e7e0d2;word-break:keep-all;min-height:5.85em;
+  text-shadow:0 1px 8px rgba(0,0,0,.6);
+}
+.story-panel.narr .story-text{color:#c4bcae}
+.story-mark{
+  display:none;margin-top:11px;padding-top:10px;
+  border-top:1px solid rgba(212,175,55,.16);
+  font-family:var(--serif);font-size:11px;letter-spacing:.2em;
+  color:rgba(212,175,55,.82);text-align:center;
+}
+.story-mark.on{display:block;animation:storyRise .55s ease both}
+.story-foot{display:flex;align-items:center;justify-content:space-between;margin-top:9px}
+.story-count{font-family:var(--mono);font-size:9.5px;letter-spacing:.18em;color:rgba(139,133,153,.9)}
+.story-next{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:10.5px;letter-spacing:.16em;color:rgba(212,175,55,.42);
+  opacity:0;transition:opacity .2s;
+}
+.story-next.on{opacity:1;animation:storyBob 1.7s ease-in-out infinite}
+.story-next b{font-size:9px}
+@keyframes storyRise{0%{opacity:0;transform:translateY(10px) scale(.985)}100%{opacity:1;transform:none}}
+@keyframes storyBob{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+#storyStage.anim .story-frame{animation:storyRise .5s ease both}
+#storyStage.anim .story-text{animation:storyRise .42s ease both}
+
 /* wide screens */
 @media (min-width:560px){
   #app{max-width:620px}
@@ -1696,6 +1817,7 @@ svg{display:block}
     <div class="modal-body" id="menuBody">
       <div class="menu-row" id="menuCodex"><span>도감</span><span class="r">기물 · 적 · 카드</span></div>
       <div class="menu-row" id="menuDeck"><span>원정 덱 보기</span><span class="r">현재 덱</span></div>
+      <div class="menu-row" id="menuStory"><span>1장 스토리 다시 보기</span><span class="r">프롤로그 → 에필로그</span></div>
       <div class="menu-row" id="menuSound"><span>효과음</span><span class="r" id="menuSoundState">켜짐</span></div>
       <div class="menu-row" id="menuRestart"><span style="color:#e08a96">원정 포기하고 처음부터</span><span class="r">런 초기화</span></div>
       <div class="menu-row" id="menuHome"><span>타이틀로 돌아가기</span><span class="r">홈</span></div>
@@ -1706,6 +1828,34 @@ svg{display:block}
           <button class="btn" id="btnRestartYes" style="flex:1;color:#f0d3ce">포기</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ STORY CUTSCENE ============ -->
+<div id="storyModal" role="dialog" aria-label="스토리">
+  <div class="st-board" aria-hidden="true"></div>
+  <div class="st-vig" aria-hidden="true"></div>
+  <div class="st-grain" aria-hidden="true"></div>
+  <div class="story-top">
+    <span class="story-scene" id="storyScene">프롤로그</span>
+    <button class="story-skip" id="storySkip">건너뛰기<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="story-stage" id="storyStage">
+    <div class="story-frame" id="storyFrame">
+      <svg id="storyArt" viewBox="0 0 100 130" aria-hidden="true"><use href="#crest"/></svg>
+    </div>
+  </div>
+  <div class="story-panel" id="storyPanel">
+    <div class="story-who">
+      <span class="story-name" id="storyName">나레이션</span>
+      <span class="story-role" id="storyRole">오목의 숲의 기록</span>
+    </div>
+    <p class="story-text" id="storyText" aria-live="polite"></p>
+    <div class="story-mark" id="storyMark"></div>
+    <div class="story-foot">
+      <span class="story-count" id="storyCount">1 / 1</span>
+      <span class="story-next" id="storyNext">다음 <b>▼</b></span>
     </div>
   </div>
 </div>
@@ -2973,7 +3123,12 @@ function checkWin(){
   state.run.turns += state.turn;
   render();
   var win = state.stage >= 3;
-  setTimeout(function(){ if(win) showResult(true); else showReward(); }, 760);
+  setTimeout(function(){
+    if(win){
+      if(state.chapter === 1) storyPlayOnce('ch1_epilogue', function(){ showResult(true); });
+      else showResult(true);
+    } else showReward();
+  }, 760);
   return true;
 }
 
@@ -2996,10 +3151,17 @@ function startRun(chNo){
   state.lastResult = null;
   PIECES.forEach(function(p){ unlock('piece', p.id); });
   START_DECK.forEach(function(id){ unlock('card', id); });
-  startBattle();
+  if(state.chapter === 1){ storyPlayOnce('ch1_prologue', startBattle); }
+  else { startBattle(); }
 }
 
 function startBattle(){
+  var storyKey = state.chapter === 1 ? ({ 2:'ch1_s2', 3:'ch1_boss' })[state.stage] : null;
+  if(storyKey && !STORY_SEEN[storyKey]){ storyPlay([storyKey], startBattleNow); return; }
+  startBattleNow();
+}
+
+function startBattleNow(){
   var st = STAGES[state.stage - 1];
   var ch = chapterByNo(state.chapter);
   var chapEl = document.getElementById('chapName');
@@ -3123,7 +3285,11 @@ function doRest(){
 
 function nextStage(){
   state.stage += 1;
-  if(state.stage > 3){ showResult(true); return; }
+  if(state.stage > 3){
+    if(state.chapter === 1) storyPlayOnce('ch1_epilogue', function(){ showResult(true); });
+    else showResult(true);
+    return;
+  }
   startBattle();
 }
 
@@ -3951,6 +4117,11 @@ function wire(){
   });
   document.getElementById('menuCodex').addEventListener('click', function(){ closeMenu(); openCodex('pieces'); });
   document.getElementById('menuDeck').addEventListener('click', function(){ closeMenu(); openDeck(); });
+  document.getElementById('menuStory').addEventListener('click', function(){
+    sfx('click');
+    closeMenu();
+    storyReplayChapterOne();
+  });
   document.getElementById('menuSound').addEventListener('click', toggleSound);
   document.getElementById('menuRestart').addEventListener('click', function(){
     document.getElementById('confirmRestart').classList.add('on');
@@ -3968,10 +4139,236 @@ function wire(){
     showScreen('home');
     renderHome();
   });
+
+  /* story cutscene */
+  var storyModal = document.getElementById('storyModal');
+  if(storyModal){
+    storyModal.addEventListener('click', function(ev){
+      if(ev.target && ev.target.closest && ev.target.closest('#storySkip')) return;
+      storyAdvance();
+    });
+  }
+  var storySkipBtn = document.getElementById('storySkip');
+  if(storySkipBtn){
+    storySkipBtn.addEventListener('click', function(ev){
+      if(ev.stopPropagation) ev.stopPropagation();
+      storySkip();
+    });
+  }
+  document.addEventListener('keydown', function(ev){
+    if(!storyState) return;
+    if(ev.key === 'Escape'){ storySkip(); }
+    else if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); storyAdvance(); }
+  });
 }
 
 /* ============================================================
-   20. BOOT
+   20. STORY CUTSCENES — 제1장 《오목의 숲》
+   ============================================================ */
+var STORY_SPEAKERS = {
+  narr:      { name:'나레이션', role:'오목의 숲의 기록', art:'crest', vb:'0 0 100 100' },
+  isolde:    { name:'이솔데', role:'왕관 없는 망국의 섭정', art:'pc-queen', vb:'0 0 100 130' },
+  balthazar: { name:'발타자르', role:'무너진 성탑의 수문장', art:'pc-rook', vb:'0 0 100 130' },
+  edwin:     { name:'에드윈', role:'여덟 번째 칸의 보병', art:'pc-pawn', vb:'0 0 100 130' },
+  agnes:     { name:'아그네스', role:'사선의 이단 심문관', art:'pc-bishop', vb:'0 0 100 130' },
+  morgan:    { name:'모르간', role:'갈라진 고삐의 흑기사', art:'pc-knight', vb:'0 0 100 130' },
+  count:     { name:'오목눈이 백작', role:'연속의 정원사 · 1장 보스', art:'en-count', vb:'0 0 120 130' }
+};
+
+var STORY = {
+  /* 1장 출정 직후 — 대탁 붕괴 후 첫 파편을 찾아 숲에 드는 장면 */
+  ch1_prologue: {
+    label:'프롤로그 · 안개 낀 정원',
+    shots:[
+      { who:'narr', mark:'제1장 《오목의 숲》',
+        text:'대탁이 부서진 지 사흘 밤. 왕관의 첫 조각이, 안개에 잠긴 오목의 숲에서 숨을 쉬고 있다.' },
+      { who:'balthazar',
+        text:'성벽은 무너졌다. …그래도 여기서부터는 내가 문이다. 다들, 내 뒤로 붙어라.' },
+      { who:'edwin',
+        text:'다섯이 들어가면 다섯이 나오는 거죠? …그, 그런 거죠? 대답해 주세요.' },
+      { who:'isolde',
+        text:'첫 조각이 저 안개 속에 있다. 흔들리면 내가 길을 긋는다. …걸어라.' }
+    ]
+  },
+  /* 2판 진입 — 문지기 석상 앞 */
+  ch1_s2: {
+    label:'2판 · 흑백의 문',
+    shots:[
+      { who:'agnes',
+        text:'흑과 백을 번갈아 심는 석상이오. 돌이 저절로 다시 놓이니, 줄을 끊어도 끊은 것이 아니오.' },
+      { who:'morgan',
+        text:'직선으로 가면 그 방패에 눌려 죽어. 나는 궤도를 비틀 테니, 심문관은 네 빗금이나 지켜.' }
+    ]
+  },
+  /* 3판 보스 조우 */
+  ch1_boss: {
+    label:'3판 · 연속의 정원',
+    shots:[
+      { who:'count',
+        text:'어서 오시오, 다섯 개의 기물이여. 이 정원은 오래된 예법으로 손님을 맞이하지요.' },
+      { who:'isolde',
+        text:'예법. 왕관의 조각을 삼킨 자가 입에 올릴 말은 아니다.' },
+      { who:'count',
+        text:'사목이 서면, 하늘에서 석주가 내려옵니다. …마지막 수는 이미 두어 두었지요.' }
+    ]
+  },
+  /* 1장 클리어 — 첫 파편 회수, 2장 예고 */
+  ch1_epilogue: {
+    label:'에필로그 · 첫 번째 파편',
+    shots:[
+      { who:'narr',
+        text:'정원사의 석주가 부서지고, 흑백의 돌이 재가 되어 흩날린다. 숲의 법칙이 조용히 눈을 감았다.' },
+      { who:'isolde',
+        text:'첫 번째 파편. …틀림없다. 손끝이 아직, 금이 간 것처럼 저리구나.' },
+      { who:'narr', mark:'제2장 《바둑의 심연》',
+        text:'파편의 봉인이 풀리자 숲 너머에서 잉크 냄새가 밀려온다. 활로가 막힌 19줄의 석판이, 다음 파편을 삼킨 채 기다리고 있다.' }
+    ]
+  }
+};
+
+/* 한 세션 안에서 이미 본 장면은 다시 띄우지 않는다 — 재도전이 빨라진다.
+   메뉴의 '1장 스토리 다시 보기'는 이 기록과 상관없이 재생한다. */
+var STORY_SEEN = {};
+var storyState = null;
+
+function storyPlayOnce(key, next){
+  if(!STORY[key] || STORY_SEEN[key]){ next(); return; }
+  storyPlay([key], next);
+}
+
+function storyPlay(keys, done){
+  if(!keys || !keys.length){ if(done) done(); return; }
+  if(storyState) storyStop(true);
+  var modal = document.getElementById('storyModal');
+  if(!modal){ if(done) done(); return; }
+  storyState = { keys:keys.slice(), key:0, shot:0, done:done || null, timer:null, full:'', typing:false };
+  modal.classList.add('open');
+  storyShowShot();
+}
+
+function storyShowShot(){
+  var sc = STORY[storyState.keys[storyState.key]];
+  if(!sc){ storyFinish(); return; }
+  var shot = sc.shots[storyState.shot] || sc.shots[0];
+  var sp = STORY_SPEAKERS[shot.who] || STORY_SPEAKERS.narr;
+  var isNarr = shot.who === 'narr';
+
+  var el;
+  el = document.getElementById('storyScene');
+  if(el) el.textContent = sc.label;
+  el = document.getElementById('storyName');
+  if(el) el.textContent = sp.name;
+  el = document.getElementById('storyRole');
+  if(el) el.textContent = sp.role;
+  el = document.getElementById('storyPanel');
+  if(el){ if(isNarr) el.classList.add('narr'); else el.classList.remove('narr'); }
+  el = document.getElementById('storyFrame');
+  if(el){ if(isNarr) el.classList.add('narr'); else el.classList.remove('narr'); }
+  el = document.getElementById('storyArt');
+  if(el){
+    el.setAttribute('viewBox', sp.vb);
+    el.innerHTML = '<use href="#' + sp.art + '"/>';
+  }
+  el = document.getElementById('storyCount');
+  if(el) el.textContent = (storyState.shot + 1) + ' / ' + sc.shots.length;
+  el = document.getElementById('storyMark');
+  if(el){
+    if(shot.mark){ el.textContent = shot.mark; el.classList.add('on'); }
+    else { el.textContent = ''; el.classList.remove('on'); }
+  }
+
+  var stage = document.getElementById('storyStage');
+  if(stage){
+    stage.classList.remove('anim');
+    void stage.offsetWidth;
+    stage.classList.add('anim');
+  }
+
+  storyType(shot.text);
+}
+
+function storyType(text){
+  var el = document.getElementById('storyText');
+  var next = document.getElementById('storyNext');
+  if(next) next.classList.remove('on');
+  if(!el){ if(storyState) storyState.typing = false; return; }
+  storyState.full = text || '';
+  storyState.typing = true;
+  el.textContent = '';
+  if(storyState.timer){ clearInterval(storyState.timer); storyState.timer = null; }
+
+  var i = 0;
+  storyState.timer = setInterval(function(){
+    i += 1;
+    el.textContent = storyState.full.slice(0, i);
+    if(i >= storyState.full.length) storyTypeDone();
+  }, 17);
+}
+
+function storyTypeDone(){
+  if(!storyState) return;
+  if(storyState.timer){ clearInterval(storyState.timer); storyState.timer = null; }
+  var el = document.getElementById('storyText');
+  if(el) el.textContent = storyState.full;
+  storyState.typing = false;
+  var next = document.getElementById('storyNext');
+  if(next) next.classList.add('on');
+}
+
+function storyAdvance(){
+  if(!storyState) return;
+  if(storyState.typing){ storyTypeDone(); return; }
+  var sc = STORY[storyState.keys[storyState.key]];
+  if(!sc){ storyFinish(); return; }
+  if(storyState.shot + 1 < sc.shots.length){
+    storyState.shot += 1;
+    sfx('click');
+    storyShowShot();
+    return;
+  }
+  if(storyState.key + 1 < storyState.keys.length){
+    storyState.key += 1;
+    storyState.shot = 0;
+    sfx('select');
+    storyShowShot();
+    return;
+  }
+  storyFinish();
+}
+
+function storyFinish(){
+  if(!storyState) return;
+  var st = storyState;
+  if(st.timer){ clearInterval(st.timer); st.timer = null; }
+  for(var i=0;i<st.keys.length;i++) STORY_SEEN[st.keys[i]] = 1;
+  storyState = null;
+  var modal = document.getElementById('storyModal');
+  if(modal) modal.classList.remove('open');
+  var next = document.getElementById('storyNext');
+  if(next) next.classList.remove('on');
+  if(st.done) setTimeout(st.done, 200);
+}
+
+function storySkip(){
+  if(!storyState) return;
+  sfx('click');
+  storyFinish();
+}
+
+function storyStop(quiet){
+  if(!storyState) return;
+  if(storyState.timer) clearInterval(storyState.timer);
+  storyState = null;
+  var modal = document.getElementById('storyModal');
+  if(modal && !quiet) modal.classList.remove('open');
+}
+
+function storyReplayChapterOne(){
+  storyPlay(['ch1_prologue','ch1_s2','ch1_boss','ch1_epilogue'], null);
+}
+
+/* ============================================================
+   21. BOOT
    ============================================================ */
 function boot(){
   wire();
