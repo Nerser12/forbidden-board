@@ -1187,6 +1187,58 @@ svg{display:block}
   .sheet{align-items:center}
   .sheet-card{margin-bottom:0}
 }
+
+/* ============================================================
+   ADMIN MODE
+   ============================================================ */
+.admin-flag{
+  display:none;align-items:center;gap:4px;
+  font-family:var(--mono);font-size:8px;letter-spacing:.14em;line-height:1;
+  padding:3px 5px;border-radius:2px;color:#ffe6b8;white-space:nowrap;
+  background:linear-gradient(180deg,rgba(163,29,50,.92),rgba(63,10,19,.95));
+  box-shadow:inset 0 0 0 1px rgba(255,214,140,.75),0 0 9px rgba(204,58,81,.55);
+}
+body.admin-on .admin-flag{display:inline-flex}
+body.admin-on .foot-admin{color:var(--gold-2);text-decoration-color:var(--gold)}
+.foot-ver{cursor:pointer}
+.foot-admin{padding:0;background:none;border:0}
+
+.admin-sheet{max-width:430px;height:auto;margin:auto;border-radius:4px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.22),0 20px 50px rgba(0,0,0,.7)}
+.admin-panel{padding:14px 18px calc(20px + env(safe-area-inset-bottom))}
+.admin-status{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:3px;
+  background:rgba(20,17,28,.85);box-shadow:inset 0 0 0 1px rgba(212,175,55,.16)}
+.admin-lamp{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:#3b3547;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:background .2s,box-shadow .2s}
+body.admin-on .admin-lamp{background:var(--crimson-2);box-shadow:0 0 8px rgba(204,58,81,.9)}
+.admin-state{font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;color:var(--ivory-dim)}
+body.admin-on .admin-state{color:#ffd9a0}
+.admin-status .admin-flag{margin-left:auto}
+.admin-note{margin-top:11px;font-size:10.5px;line-height:1.7;color:#a9a2b5;word-break:keep-all}
+.admin-note b{color:var(--gold-2);font-weight:600}
+.admin-note .red{color:var(--crimson-2)}
+.admin-label{display:block;margin:14px 0 5px;font-family:var(--serif);font-size:9.5px;letter-spacing:.2em;color:var(--gold-dim)}
+.admin-input{
+  width:100%;padding:11px 12px;border-radius:2px;background:rgba(10,9,15,.9);
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.28);color:var(--gold-2);
+  font-family:var(--mono);font-size:15px;letter-spacing:.34em;text-transform:uppercase;
+}
+.admin-input:focus{outline:none;box-shadow:inset 0 0 0 1px rgba(212,175,55,.62),0 0 14px rgba(212,175,55,.16)}
+.admin-err{min-height:15px;margin-top:5px;font-size:10px;letter-spacing:.02em;color:var(--crimson-2);opacity:0;transition:opacity .15s}
+.admin-err.on{opacity:1}
+.admin-actions{display:flex;gap:7px;margin-top:9px}
+.admin-actions .btn{flex:1;padding:11px 8px;font-size:11px;letter-spacing:.14em;text-indent:.14em}
+.admin-actions .btn.admin-go{background:linear-gradient(180deg,#3a1220,#1a0a12);color:var(--gold-2);box-shadow:inset 0 0 0 1px rgba(204,58,81,.6),0 0 18px rgba(163,29,50,.28)}
+.admin-actions .btn[disabled]{opacity:.4;pointer-events:none}
+.admin-hint{margin-top:10px;text-align:center;font-family:var(--mono);font-size:8.5px;letter-spacing:.12em;color:#5f5a6d}
+
+/* card under admin mode */
+.card-cost.admin{background:radial-gradient(circle at 34% 28%,#e6bb62,#8e1f2f 78%);color:#fff6dd;
+  box-shadow:inset 0 0 0 1px rgba(255,226,160,.9),0 0 10px rgba(204,58,81,.7),0 2px 6px rgba(0,0,0,.6)}
+.card.admin-card{box-shadow:inset 0 0 0 1px rgba(204,58,81,.55),0 8px 16px rgba(0,0,0,.6),0 0 16px rgba(163,29,50,.22)}
+.admin-tag{display:block;font-family:var(--mono);font-size:8.5px;line-height:1.3;letter-spacing:.02em;
+  color:#ffe0a8;margin-bottom:3px}
+.admin-tag b{color:#ff9fae;font-weight:700}
+.admin-orig{display:block;font-size:8.5px;line-height:1.4;color:#8f8899;opacity:.75}
 </style>
 </head>
 <body>
@@ -1671,7 +1723,10 @@ svg{display:block}
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
-      <span class="foot-ver">v1.4</span>
+      <button class="foot-txt foot-admin" id="btnAdminHome" aria-label="관리자 모드">관리자</button>
+      <span class="admin-flag" id="adminFlagHome">ADMIN ON</span>
+      <span class="sep">·</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.4</span>
     </div>
   </div>
 </section>
@@ -1700,6 +1755,7 @@ svg{display:block}
       <span class="stage-chip" id="stageChip">1 / 3</span>
     </div>
     <div class="tb-right">
+      <span class="admin-flag" id="adminFlagBattle">ADMIN ON</span>
       <span class="turn-chip" id="turnChip">턴 1</span>
       <button class="icon-btn" id="btnSound" aria-label="소리"><svg width="16" height="16"><use href="#ic-sound"/></svg></button>
       <button class="icon-btn" id="btnCodex" aria-label="도감"><svg width="16" height="16"><use href="#ic-book"/></svg></button>
@@ -1820,6 +1876,7 @@ svg{display:block}
       <div class="menu-row" id="menuDeck"><span>원정 덱 보기</span><span class="r">현재 덱</span></div>
       <div class="menu-row" id="menuStory"><span>1장 스토리 다시 보기</span><span class="r">프롤로그 → 에필로그</span></div>
       <div class="menu-row" id="menuSound"><span>효과음</span><span class="r" id="menuSoundState">켜짐</span></div>
+      <div class="menu-row" id="menuAdmin"><span>관리자 모드</span><span class="r" id="menuAdminState">꺼짐</span></div>
       <div class="menu-row" id="menuRestart"><span style="color:#e08a96">원정 포기하고 처음부터</span><span class="r">런 초기화</span></div>
       <div class="menu-row" id="menuHome"><span>타이틀로 돌아가기</span><span class="r">홈</span></div>
       <div class="confirm-box" id="confirmRestart">
@@ -1829,6 +1886,32 @@ svg{display:block}
           <button class="btn" id="btnRestartYes" style="flex:1;color:#f0d3ce">포기</button>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN MODE ============ -->
+<div class="modal" id="adminModal" role="dialog" aria-label="관리자 모드">
+  <div class="modal-sheet admin-sheet">
+    <div class="modal-head">
+      <span class="modal-title">관리자 모드</span>
+      <button class="modal-close" id="adminClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="admin-panel">
+      <div class="admin-status">
+        <span class="admin-lamp" id="adminLamp"></span>
+        <span class="admin-state" id="adminStateText">비활성</span>
+        <span class="admin-flag" id="adminFlagModal">ADMIN ON</span>
+      </div>
+      <p class="admin-note">코드를 넣으면 모든 카드가 <b>0 코스트</b>가 되고, 카드 효과가 <b>99 고정 피해</b>로 바뀐다. 카드에 적힌 원래 효과는 사라지고 적의 방어·보호막도 무시한다. <span class="red">밸런스를 무너뜨리는 금기의 손</span>이니 켜 두는 것은 권하지 않는다.</p>
+      <label class="admin-label" for="adminCode">접근 코드</label>
+      <input class="admin-input" id="adminCode" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="CODE">
+      <div class="admin-err" id="adminErr" role="status" aria-live="polite"></div>
+      <div class="admin-actions">
+        <button class="btn admin-go" id="btnAdminOn">활성화</button>
+        <button class="btn ghost" id="btnAdminOff" disabled>비활성화</button>
+      </div>
+      <div class="admin-hint">CODE 4 · 금단의 반상</div>
     </div>
   </div>
 </div>
@@ -1997,7 +2080,7 @@ var CARDS = {
   is_pierce: { name:'여왕의 찌르기', o:'isolde', d:'지배', c:1, t:'enemy', dmg:9, sp:-4,
     txt:'피해 <span class="num">9</span>. 이솔데 SP <span class="num">-4</span>.',
     fn:function(s,t){ atk(s,t,9); } },
-  is_decree: { name:'왕의 칙령', o:'isolde', d:'지배', c:2, t:'none', dmg:10, sp:-12,
+  is_decree: { name:'왕의 칙령', o:'isolde', d:'지배', c:2, t:'none', dmg:10, sp:-12, aoe:1,
     txt:'모든 적에게 피해 <span class="num">10</span>. 이솔데 SP <span class="num">-12</span>.',
     fn:function(s){ aliveEnemies().slice().forEach(function(e){ atk(s,e,10,{aoe:true}); }); } },
 
@@ -2041,7 +2124,7 @@ var CARDS = {
   is_crown: { name:'왕관의 무게', o:'isolde', d:'지배', c:1, t:'enemy', dmg:14, sp:-8,
     txt:'피해 <span class="num">14</span>. 이솔데 SP <span class="num">-8</span>.',
     fn:function(s,t){ atk(s,t,14); } },
-  is_blades: { name:'섭정의 칼날', o:'isolde', d:'지배', c:1, t:'none', dmg:6, sp:-3,
+  is_blades: { name:'섭정의 칼날', o:'isolde', d:'지배', c:1, t:'none', dmg:6, sp:-3, aoe:1,
     txt:'모든 적에게 피해 <span class="num">6</span>.',
     fn:function(s){ aliveEnemies().slice().forEach(function(e){ atk(s,e,6,{aoe:true}); }); } },
   ne_confess: { name:'고해성사', o:null, d:'봉인', c:1, t:'ally',
@@ -2182,6 +2265,113 @@ var LS = {
   get:function(k, d){ try{ var v = localStorage.getItem(k); return v===null ? d : v; }catch(e){ return d; } },
   set:function(k, v){ try{ localStorage.setItem(k, String(v)); }catch(e){} }
 };
+
+/* ============================================================
+   ADMIN MODE — 금기의 손
+   fb_admin '1' 이면 모든 카드의 코스트가 0, 효과가 99 고정 피해가 된다.
+   ============================================================ */
+var ADMIN_KEY = 'fb_admin';
+var ADMIN_CODE = 'GM99';
+var ADMIN_ON = (LS.get(ADMIN_KEY, '') === '1');
+
+function adminOn(){ return ADMIN_ON === true; }
+
+/* 카드의 지금 유효 코스트 — 관리자 모드에서는 항상 0 */
+function cardCost(card){ return adminOn() ? 0 : (card ? card.c : 0); }
+
+/* 카드가 지금 요구하는 대상 — 관리자 모드에서는 어떤 카드든 적을 지정한다 */
+function cardTarget(card){ return adminOn() ? 'enemy' : (card ? card.t : 'none'); }
+
+function refreshAdminUi(){
+  var on = adminOn();
+  if(document.body && document.body.classList){
+    document.body.classList.toggle('admin-on', on);
+  }
+  var txt = document.getElementById('adminStateText');
+  if(txt) txt.textContent = on ? '활성 · 0코스트 · 99 고정 피해' : '비활성';
+  var onBtn = document.getElementById('btnAdminOn');
+  if(onBtn) onBtn.disabled = on;
+  var offBtn = document.getElementById('btnAdminOff');
+  if(offBtn) offBtn.disabled = !on;
+  var inp = document.getElementById('adminCode');
+  if(inp){
+    inp.disabled = on;
+    if(on) inp.value = ADMIN_CODE;
+    else if(inp.value === ADMIN_CODE) inp.value = '';
+  }
+  var mState = document.getElementById('menuAdminState');
+  if(mState) mState.textContent = on ? 'ADMIN ON' : '꺼짐';
+}
+
+function adminError(msg){
+  var el = document.getElementById('adminErr');
+  if(!el) return;
+  if(!msg){ el.textContent = ''; el.classList.remove('on'); return; }
+  el.textContent = msg;
+  el.classList.add('on');
+}
+
+function openAdminModal(){
+  adminError('');
+  refreshAdminUi();
+  var m = document.getElementById('adminModal');
+  if(m) m.classList.add('open');
+  var inp = document.getElementById('adminCode');
+  if(inp && !adminOn()){ setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 120); }
+}
+
+function closeAdminModal(){
+  var m = document.getElementById('adminModal');
+  if(m) m.classList.remove('open');
+  adminError('');
+  var inp = document.getElementById('adminCode');
+  if(inp && !adminOn()) inp.value = '';
+}
+
+function setAdminMode(on){
+  ADMIN_ON = !!on;
+  LS.set(ADMIN_KEY, ADMIN_ON ? '1' : '0');
+  refreshAdminUi();
+  if(state && state.screen === 'battle' && state.party.length){
+    if(!adminOn()) state.sel = null;
+    render();
+  }
+  if(state && state.screen === 'reward') renderReward();
+  sfx(adminOn() ? 'res' : 'click');
+  toast(adminOn() ? '관리자 모드 활성 — 모든 카드 0코스트 · 99 고정 피해' : '관리자 모드 해제 — 카드가 원래대로 돌아왔다');
+}
+
+function tryAdminCode(){
+  var inp = document.getElementById('adminCode');
+  var raw = inp ? inp.value : '';
+  var code = String(raw || '').trim().toUpperCase();
+  if(code !== ADMIN_CODE){
+    adminError('코드가 맞지 않습니다.');
+    sfx('click');
+    if(inp){ inp.value = ''; try{ inp.focus(); }catch(e){} }
+    return false;
+  }
+  adminError('');
+  setAdminMode(true);
+  return true;
+}
+
+/* 관리자 모드의 공격 — 방어·보호막을 무시하는 99 고정 피해 */
+function adminStrike(owner, target){
+  if(!target || !target.alive) return 0;
+  var dmg = 99;
+  target.hp -= dmg;
+  if(target.hp <= 0){ target.hp = 0; target.alive = false; }
+  sfx('crit');
+  if(owner && owner.id){ pushPulse('pc-' + owner.id, 'atk-lunge', 380); }
+  pushPulse('en-' + target.uid, 'struck', 360, 70);
+  pushVfx('en-' + target.uid, 'slashCrit', { delay:70, ay:0.46 });
+  screenFlash('white', 90);
+  pushFx('en-' + target.uid, '-' + dmg, 'crit');
+  log('<b>관리자</b>의 손길 — <span class="c">' + target.name + '</span>에게 <span class="g">99 고정 피해</span>');
+  if(!target.alive) onEnemyDown(target);
+  return dmg;
+}
 
 function unlocked(kind, id){ return LS.get('fb_cx_' + kind + '_' + id, '') === '1'; }
 function unlock(kind, id){ if(!unlocked(kind,id)) LS.set('fb_cx_' + kind + '_' + id, '1'); }
@@ -2759,8 +2949,8 @@ function canPlay(idx){
   var id = state.hand[idx];
   if(!id) return false;
   var card = CARDS[id];
-  if(card.c > state.mana) return false;
-  if(card.o){
+  if(cardCost(card) > state.mana) return false;
+  if(!adminOn() && card.o){
     var owner = getPiece(card.o);
     if(!owner || !owner.alive) return false;
   }
@@ -2774,21 +2964,22 @@ function playCard(idx, targetObj){
   var card = CARDS[id];
   var owner = card.o ? getPiece(card.o) : null;
 
-  if(card.o && (!owner || !owner.alive)){
+  if(!adminOn() && card.o && (!owner || !owner.alive)){
     toast('쓰러진 기물의 카드는 펼칠 수 없다');
     sfx('click');
     return false;
   }
-  if(card.c > state.mana){
+  if(cardCost(card) > state.mana){
     toast('마력이 부족하다');
     sfx('click');
     state.cardShake = idx;
     render();
     return false;
   }
-  if(card.t !== 'none' && !targetObj) return false;
+  var tKind = cardTarget(card);
+  if(tKind !== 'none' && !targetObj && !(adminOn() && card.aoe)) return false;
 
-  state.mana -= card.c;
+  state.mana -= cardCost(card);
   state.hand.splice(idx, 1);
   state.discard.push(id);
   state.sel = null;
@@ -2802,21 +2993,36 @@ function playCard(idx, targetObj){
   sfx('card');
 
   ACTOR = owner;
-  try{
-    card.fn(owner, targetObj);
-  }catch(err){
-    log('카드 처리 오류: ' + err.message);
+  if(adminOn()){
+    /* 금기의 손 — 원래 효과 대신 99 고정 피해 */
+    var tgts = [];
+    if(card.aoe){
+      tgts = aliveEnemies();
+    } else {
+      var one = targetObj;
+      if(!one || state.enemies.indexOf(one) < 0 || !one.alive) one = aliveEnemies()[0];
+      if(one) tgts = [one];
+    }
+    tgts.forEach(function(e){ adminStrike(owner, e); });
+  } else {
+    try{
+      card.fn(owner, targetObj);
+    }catch(err){
+      log('카드 처리 오류: ' + err.message);
+    }
   }
   ACTOR = null;
 
-  if(owner && card.sp) addSp(owner, card.sp);
+  if(!adminOn()){
+    if(owner && card.sp) addSp(owner, card.sp);
 
-  if(hasRelic('candle_wick') && Math.random() < 0.2){ gainMana(1); }
+    if(hasRelic('candle_wick') && Math.random() < 0.2){ gainMana(1); }
 
-  // resonance — 같은 계율 2장째
-  var d = card.d;
-  state.res[d] = (state.res[d] || 0) + 1;
-  if(state.res[d] === 2) triggerResonance(d, owner);
+    // resonance — 같은 계율 2장째
+    var d = card.d;
+    state.res[d] = (state.res[d] || 0) + 1;
+    if(state.res[d] === 2) triggerResonance(d, owner);
+  }
 
   render();
   if(!checkWin()) checkLose();
@@ -3335,12 +3541,18 @@ function cardHtml(id, cls, attrs, extra){
   var c = CARDS[id];
   var owner = c.o ? PIECE_BY_ID[c.o] : null;
   var disc = DISC_COLOR[c.d] || '#7d7690';
-  return '<div class="card ' + (cls||'') + '" ' + (attrs||'') + ' style="--disc:' + disc + '">'
+  var adm = adminOn();
+  var cost = cardCost(c);
+  var desc = adm
+    ? '<span class="admin-tag"><b>0코스트</b> · <b>99 고정 피해</b></span>'
+      + '<span class="admin-orig">' + c.txt + '</span>'
+    : c.txt;
+  return '<div class="card ' + (cls||'') + (adm ? ' admin-card' : '') + '" ' + (attrs||'') + ' style="--disc:' + disc + '">'
     + (extra||'')
-    + '<div class="card-cost' + (c.c === 0 ? ' free' : '') + '">' + c.c + '</div>'
+    + '<div class="card-cost' + (cost === 0 ? ' free' : '') + (adm ? ' admin' : '') + '">' + cost + '</div>'
     + '<div class="card-head"><div class="card-name">' + c.name + '</div>'
     + '<div class="card-owner"><span class="dg"></span>' + (owner ? owner.name : '이계') + ' · ' + c.d + '</div></div>'
-    + '<div class="card-desc">' + c.txt + '</div>'
+    + '<div class="card-desc">' + desc + '</div>'
     + '<div class="card-foot"><span class="card-disc">' + c.d + '</span>'
     + '<span class="card-sig" style="color:' + disc + '"><svg width="12" height="12"><use href="#' + (DISC_ICON[c.d]||'ic-stone') + '"/></svg></span></div>'
     + '</div>';
@@ -3361,7 +3573,7 @@ function intentChip(it){
 
 function renderEnemies(){
   var selCard = state.sel !== null ? CARDS[state.hand[state.sel]] : null;
-  var canTarget = !!(selCard && selCard.t === 'enemy') && !state.busy && state.phase === 'player';
+  var canTarget = !!(selCard && cardTarget(selCard) === 'enemy') && !state.busy && state.phase === 'player';
   var wrap = document.getElementById('enemyZone');
   if(!wrap) return;
   wrap.innerHTML = state.enemies.map(function(e){
@@ -3388,7 +3600,7 @@ function renderEnemies(){
 
 function renderParty(){
   var selCard = state.sel !== null ? CARDS[state.hand[state.sel]] : null;
-  var canTarget = !!(selCard && selCard.t === 'ally') && !state.busy && state.phase === 'player';
+  var canTarget = !!(selCard && cardTarget(selCard) === 'ally') && !state.busy && state.phase === 'player';
   var wrap = document.getElementById('partyRow');
   if(!wrap) return;
   wrap.innerHTML = state.party.map(function(p){
@@ -3483,7 +3695,9 @@ function renderHint(){
   }
   if(arena){
     if(selCard && state.phase === 'player' && !state.busy){
-      arena.textContent = selCard.t === 'enemy' ? '적을 탭해 시전' : '아군을 탭해 시전';
+      var tk = cardTarget(selCard);
+      arena.textContent = tk === 'enemy' ? '적을 탭해 시전' : '아군을 탭해 시전';
+      if(tk === 'enemy' && adminOn()) arena.textContent = '적을 탭해 99 고정 피해';
       arena.classList.add('on');
     } else {
       arena.classList.remove('on');
@@ -3837,7 +4051,7 @@ function renderCodex(tab){
         html += '<div class="cx-row' + (has ? '' : ' locked') + '">'
           + '<div class="l"><div class="nm">' + (has ? c.name : '???') + ' <span style="color:' + DISC_COLOR[c.d] + ';font-size:9px">' + c.d + '</span></div>'
           + '<div class="ds">' + (has ? c.txt.replace(/<[^>]+>/g, '') : '미발견 — 원정에서 획득하면 기록된다') + '</div></div>'
-          + '<div class="r">' + c.c + (inDeck ? ' <span style="color:#8a7328">×' + inDeck + '</span>' : '') + '</div>'
+          + '<div class="r">' + cardCost(c) + (inDeck ? ' <span style="color:#8a7328">×' + inDeck + '</span>' : '') + '</div>'
           + '</div>';
       });
     });
@@ -3884,7 +4098,7 @@ function openDeck(){
   var html = '<h4>카드 ' + state.run.deck.length + '장</h4><div class="deck-grid">';
   ids.forEach(function(id){
     var c = CARDS[id];
-    html += '<div class="deck-cell"><span class="deck-cost">' + c.c + '</span>'
+    html += '<div class="deck-cell"><span class="deck-cost">' + cardCost(c) + '</span>'
       + '<span class="deck-nm">' + c.name + '</span>'
       + (counts[id] > 1 ? '<span class="deck-cnt">×' + counts[id] + '</span>' : '')
       + '</div>';
@@ -3942,13 +4156,14 @@ function onHandTap(i){
   var card = CARDS[id];
   if(!canPlay(i)){
     var owner = card.o ? getPiece(card.o) : null;
-    toast(card.o && (!owner || !owner.alive) ? '쓰러진 기물의 카드는 펼칠 수 없다' : '마력이 부족하다');
+    toast(!adminOn() && card.o && (!owner || !owner.alive) ? '쓰러진 기물의 카드는 펼칠 수 없다' : '마력이 부족하다');
     sfx('click');
     state.cardShake = i;
     render();
     return;
   }
-  if(card.t === 'none'){
+  var tk = cardTarget(card);
+  if(tk === 'none' || (adminOn() && card.aoe)){
     playCard(i, null);
     return;
   }
@@ -3966,7 +4181,7 @@ function onEnemyTap(uid){
   if(state.busy || state.phase !== 'player') return;
   if(state.sel === null){ toast('먼저 손패에서 카드를 고른다'); return; }
   var card = CARDS[state.hand[state.sel]];
-  if(!card || card.t !== 'enemy') return;
+  if(!card || cardTarget(card) !== 'enemy') return;
   var e = null;
   for(var i=0;i<state.enemies.length;i++) if(state.enemies[i].uid === uid) e = state.enemies[i];
   if(!e || !e.alive) return;
@@ -3977,7 +4192,7 @@ function onPartyTap(pid){
   if(state.busy || state.phase !== 'player') return;
   if(state.sel === null){ return; }
   var card = CARDS[state.hand[state.sel]];
-  if(!card || card.t !== 'ally') return;
+  if(!card || cardTarget(card) !== 'ally') return;
   var p = getPiece(pid);
   if(!p || !p.alive) return;
   playCard(state.sel, p);
@@ -4028,6 +4243,7 @@ function wire(){
   document.getElementById('btnMenu').addEventListener('click', function(){
     sfx('click');
     document.getElementById('confirmRestart').classList.remove('on');
+    refreshAdminUi();
     document.getElementById('menuModal').classList.add('open');
   });
   document.getElementById('btnDeck').addEventListener('click', function(){ sfx('click'); openDeck(); });
@@ -4140,6 +4356,43 @@ function wire(){
     showScreen('home');
     renderHome();
   });
+
+  /* admin mode */
+  var btnAdminHome = document.getElementById('btnAdminHome');
+  if(btnAdminHome) btnAdminHome.addEventListener('click', function(ev){
+    if(ev.stopPropagation) ev.stopPropagation();
+    sfx('click');
+    openAdminModal();
+  });
+  var verLabel = document.getElementById('verLabel');
+  if(verLabel){
+    verLabel.addEventListener('click', function(){ sfx('click'); openAdminModal(); });
+    verLabel.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); openAdminModal(); }
+    });
+  }
+  document.getElementById('menuAdmin').addEventListener('click', function(){
+    sfx('click');
+    closeMenu();
+    openAdminModal();
+  });
+  document.getElementById('adminClose').addEventListener('click', function(){ sfx('click'); closeAdminModal(); });
+  document.getElementById('adminModal').addEventListener('click', function(ev){
+    if(ev.target === this) closeAdminModal();
+  });
+  document.getElementById('btnAdminOn').addEventListener('click', function(){ tryAdminCode(); });
+  document.getElementById('btnAdminOff').addEventListener('click', function(){
+    sfx('click');
+    setAdminMode(false);
+    closeAdminModal();
+  });
+  var adminCodeInput = document.getElementById('adminCode');
+  if(adminCodeInput){
+    adminCodeInput.addEventListener('input', function(){ adminError(''); });
+    adminCodeInput.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter'){ ev.preventDefault(); tryAdminCode(); }
+    });
+  }
 
   /* story cutscene */
   var storyModal = document.getElementById('storyModal');
@@ -4384,6 +4637,7 @@ function storyReplayChapterOne(){
 function boot(){
   wire();
   updateSound();
+  refreshAdminUi();
   renderHome();
   showScreen('home');
 }
