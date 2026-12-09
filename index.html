@@ -55,8 +55,6 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
 h1,h2,h3,h4,p{margin:0}
 ul{margin:0;padding:0;list-style:none}
 svg{display:block}
-.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-.serif{font-family:var(--serif)}
 
 /* ---------- atmosphere ---------- */
 #atmos{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
@@ -126,7 +124,6 @@ svg{display:block}
   box-shadow:inset 0 0 0 1px var(--line-2),var(--ink),inset 0 1px 0 rgba(255,255,255,.06);
   transition:transform .12s,box-shadow .18s,background .18s;
 }
-.btn:active{transform:translateY(1px)}
 .btn.primary{
   background:linear-gradient(180deg,#2a1220,#160a11);
   box-shadow:inset 0 0 0 1px rgba(212,175,55,.55),0 0 22px rgba(163,29,50,.35),var(--ink),inset 0 1px 0 rgba(255,255,255,.07);
@@ -197,14 +194,14 @@ svg{display:block}
   box-shadow:inset 0 0 0 1px rgba(212,175,55,.55),0 0 28px rgba(163,29,50,.32),var(--ink),inset 0 1px 0 rgba(255,255,255,.07);
   transition:transform .12s,box-shadow .2s;
 }
-.btn-deploy:active{transform:translateY(1px)}
+.btn:active, .btn-deploy:active{transform:translateY(1px)}
 .btn-deploy::after{content:"";position:absolute;inset:4px;border:1px solid rgba(212,175,55,.20);border-radius:1px;pointer-events:none}
 .btn-deploy .dsub{
   font-family:var(--sans);font-size:8.5px;letter-spacing:.2em;text-indent:.2em;
   color:rgba(242,223,155,.55);padding-left:9px;margin-left:3px;border-left:1px solid rgba(212,175,55,.32);
 }
-.btn-deploy .sheen{position:absolute;top:0;bottom:0;width:36%;left:-45%;background:linear-gradient(100deg,transparent,rgba(255,244,200,.15),transparent);animation:sheen 5.4s ease-in-out infinite}
-@keyframes sheen{0%,62%{left:-45%}88%,100%{left:112%}}
+.btn-deploy .sheen{position:absolute;top:0;bottom:0;width:36%;left:0;background:linear-gradient(100deg,transparent,rgba(255,244,200,.15),transparent);transform:translateX(-125%);animation:sheen 5.4s ease-in-out infinite;will-change:transform}
+@keyframes sheen{0%,62%{transform:translateX(-125%)}88%,100%{transform:translateX(311%)}}
 .title-actions .btn.ghost{width:100%;padding:12px 20px;letter-spacing:.18em;text-indent:.18em}
 
 /* --- footer --- */
@@ -256,8 +253,7 @@ svg{display:block}
   background:linear-gradient(155deg,rgba(48,26,38,.92),rgba(16,11,18,.94));
   box-shadow:inset 0 0 0 1px rgba(212,175,55,.52),0 0 26px rgba(163,29,50,.22),0 8px 22px rgba(0,0,0,.5);
 }
-.ch-main{display:block}
-.ch-no,.ch-nm,.ch-book,.ch-tags{display:block}
+.ch-main, .ch-no, .ch-nm, .ch-book, .ch-tags{display:block}
 .ch-side{display:flex}
 @media (max-width:392px){ .act-note{display:none} }
 .ch-card.on::before{
@@ -385,8 +381,7 @@ svg{display:block}
 .intent.guard .i-v{color:#bfe6d2}
 .intent.charge::before{background:var(--gold)}
 .intent.charge{box-shadow:inset 0 0 0 1px rgba(212,175,55,.34),0 2px 8px rgba(0,0,0,.55)}
-.intent.charge .i-nm{color:var(--gold-2)}
-.intent.charge .i-v{color:var(--gold-2)}
+.intent.charge .i-nm, .intent.charge .i-v{color:var(--gold-2)}
 .intent.omok::before{background:#e2643f}
 .intent.omok{box-shadow:inset 0 0 0 1px rgba(226,100,63,.38),0 2px 8px rgba(0,0,0,.55)}
 .intent.omok .i-nm{color:#ffcbbd}
@@ -474,8 +469,6 @@ svg{display:block}
 .omok-line.danger .omok-dot{animation:omokPulse 1s ease-in-out infinite}
 .omok-line.danger{border-radius:3px;box-shadow:0 0 18px rgba(163,29,50,.5)}
 @keyframes omokPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
-.omok-tag{font-size:8px;letter-spacing:.12em;color:var(--muted);font-family:var(--mono)}
-.omok-tag.hot{color:var(--crimson-2)}
 
 /* party */
 .party-row{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding-bottom:6px}
@@ -499,10 +492,6 @@ svg{display:block}
   background:rgba(11,10,16,.28);text-shadow:0 1px 6px #000;
 }
 .slot.targetable{box-shadow:inset 0 0 0 1px var(--gold),0 0 16px rgba(212,175,55,.45);transform:translateY(-2px)}
-.slot.acting{animation:actBounce .4s}
-@keyframes actBounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-7px)}}
-.slot.hurt{animation:hurtFlash .4s}
-@keyframes hurtFlash{0%,100%{box-shadow:inset 0 0 0 1px rgba(212,175,55,.16)}40%{box-shadow:inset 0 0 0 1px #cc3a51,0 0 18px rgba(204,58,81,.6)}}
 
 .slot-top{width:100%;display:flex;align-items:center;justify-content:space-between;height:13px;padding:0 1px}
 .stone-badge{
@@ -617,7 +606,6 @@ svg{display:block}
   flex:1;overflow:hidden;word-break:keep-all;
 }
 .card-desc b{color:var(--gold-2);font-weight:600}
-.card-desc .num{font-family:var(--mono);color:#ffd9a0}
 .card-desc .st{color:#d9c3ff}
 .card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:2px;padding-top:3px;border-top:1px solid rgba(212,175,55,.14)}
 .card-disc{font-family:var(--serif);font-size:8px;letter-spacing:.1em;color:var(--disc);opacity:.95}
@@ -657,8 +645,6 @@ svg{display:block}
   color:#f0d3ce;
 }
 .btn.end.busy{opacity:.45;pointer-events:none}
-.btn.end.pulse{animation:endPulse 1.8s ease-in-out infinite}
-@keyframes endPulse{0%,100%{box-shadow:inset 0 0 0 1px rgba(204,58,81,.5),0 0 0 0 rgba(204,58,81,0)}50%{box-shadow:inset 0 0 0 1px rgba(204,58,81,.85),0 0 18px 1px rgba(204,58,81,.35)}}
 
 /* fx layer */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
@@ -672,7 +658,6 @@ svg{display:block}
 .float.shield{color:#bcd8f6;text-shadow:0 2px 6px #000,0 0 12px rgba(111,160,216,.6)}
 .float.crit{color:#ffe08a;font-size:23px;text-shadow:0 2px 8px #000,0 0 18px rgba(240,180,60,.85)}
 .float.sp{color:#c8b6f0;font-size:13px}
-.float.miss{color:#9a94a8;font-size:13px}
 @keyframes floatUp{
   0%{opacity:0;transform:translate(-50%,-50%) scale(.7)}
   18%{opacity:1;transform:translate(-50%,-64%) scale(1.12)}
@@ -702,13 +687,14 @@ svg{display:block}
 
 /* stone pillar */
 .pillar{
-  position:fixed;left:50%;top:-40%;width:64px;height:160%;z-index:57;pointer-events:none;
-  transform:translate(-50%,0);opacity:0;
+  position:fixed;left:50%;top:0;width:64px;height:160%;z-index:57;pointer-events:none;
+  transform:translate(-50%,-37.5%);opacity:0;
   background:linear-gradient(90deg,transparent,rgba(20,18,26,.98) 18%,#3f3a4c 50%,rgba(20,18,26,.98) 82%,transparent);
   box-shadow:0 0 40px 10px rgba(0,0,0,.8);
 }
-.pillar.drop{animation:pillarDrop .78s cubic-bezier(.55,0,.9,.4) forwards}
-@keyframes pillarDrop{0%{top:-60%;opacity:0}10%{opacity:1}70%{top:34%;opacity:1}100%{top:44%;opacity:0}}
+.pillar.drop{animation:pillarDrop .78s cubic-bezier(.55,0,.9,.4) forwards;will-change:transform,opacity}
+/* top:-60%→44% 를 요소 높이(160vh) 기준 translateY(-37.5%→27.5%)로 — 합성 단계에서만 움직인다 */
+@keyframes pillarDrop{0%{top:0;transform:translate(-50%,-37.5%);opacity:0}10%{opacity:1}70%{transform:translate(-50%,21.25%);opacity:1}100%{transform:translate(-50%,27.5%);opacity:0}}
 
 /* ============================================================
    MOTION & IMPACT VFX  (attack lunge / hit recoil / aura / stone)
@@ -966,7 +952,6 @@ svg{display:block}
   background:linear-gradient(180deg,rgba(44,19,33,.96),rgba(22,10,17,.98));
   box-shadow:inset 0 0 0 1px rgba(212,175,55,.55),0 0 20px rgba(163,29,50,.28),inset 0 1px 0 rgba(255,255,255,.07);
 }
-.pick-confirm.ready:active{transform:translateY(1px)}
 .pick-confirm.done{color:rgba(242,223,155,.55);background:rgba(16,14,23,.5);box-shadow:inset 0 0 0 1px rgba(212,175,55,.16)}
 .relic-row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 .relic{
@@ -977,7 +962,7 @@ svg{display:block}
   box-shadow:inset 0 0 0 1px rgba(212,175,55,.24);
   transition:box-shadow .18s,transform .12s;
 }
-.relic:active{transform:translateY(1px)}
+.pick-confirm.ready:active, .relic:active{transform:translateY(1px)}
 .relic.taken{box-shadow:inset 0 0 0 1px var(--gold),0 0 22px rgba(212,175,55,.35)}
 .relic.dimmed{opacity:.3;pointer-events:none}
 .relic.pend{
@@ -988,8 +973,6 @@ svg{display:block}
 .relic-ico{flex:0 0 26px;height:26px;color:var(--gold)}
 .relic-nm{font-family:var(--serif);font-size:11.5px;color:var(--ivory);line-height:1.3}
 .relic-ds{font-size:9px;color:#a8a2b8;line-height:1.4;margin-top:3px}
-.rest-btn{display:block;width:100%;text-align:center;padding:11px;border-radius:3px;background:rgba(163,29,50,.14);box-shadow:inset 0 0 0 1px rgba(204,58,81,.4);font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;color:#f0d3ce}
-.rest-btn.done{opacity:.5;pointer-events:none;text-decoration:line-through}
 /* victory auto-heal report */
 .heal-list{display:flex;flex-direction:column;gap:3px}
 .heal-row{display:flex;align-items:center;gap:8px;padding:6px 9px;border-radius:3px;
@@ -1008,6 +991,8 @@ svg{display:block}
 
 .result-stat{display:flex;justify-content:space-between;padding:7px 2px;border-bottom:1px solid rgba(212,175,55,.10);font-size:12px}
 .result-stat span:last-child{font-family:var(--mono);color:var(--gold-2)}
+#result .sec{margin-bottom:14px}
+#result .result-stat:last-of-type{border:0}
 .result-emblem{width:76px;height:76px;margin:0 auto 10px}
 .result-emblem svg{width:100%;height:100%}
 
@@ -1084,6 +1069,9 @@ svg{display:block}
 .confirm-box.on{display:block}
 .confirm-box p{font-size:11.5px;color:#d8ccd2;line-height:1.6;margin-bottom:10px}
 .confirm-actions{display:flex;gap:8px}
+.confirm-actions .btn{flex:1}
+.btn.danger{color:#f0d3ce}
+.menu-row.danger > span:first-child{color:#e08a96}
 
 /* ============================================================
    UNIT INSPECT (아군 · 적 상태창)
@@ -1292,6 +1280,8 @@ svg{display:block}
 #storyStage.anim .story-text{animation:storyRise .42s ease both}
 
 /* ============================================================
+   v2.3 — 성능·코드 최적화 : DOM 쓰기 캐시 · VFX 배치 읽기 · GPU 합성 애니메이션
+   죽은 CSS 제거 · 오버레이 z-index 정리 (배너가 모달 위로 뜨던 문제)
    v2.2 — 1장 《오목의 숲》 스토리 확장 · 전투 후 컷신 · 중간 보스 대사
    v2.1 — 0장 《무너진 반상》 튜토리얼 · 고정 손패 · 강제 침식 · 보상 안내
    기보사 이름 입력 · 이솔데 안내 · 0장 마무리
@@ -1318,7 +1308,6 @@ svg{display:block}
   color:var(--gold-2);background:linear-gradient(180deg,#2a1220,#160a11);
   box-shadow:inset 0 0 0 1px rgba(212,175,55,.5),0 0 16px rgba(163,29,50,.3);
 }
-.sn-go:active{transform:translateY(1px)}
 .sn-skip{display:block;margin-top:7px;font-size:9.5px;letter-spacing:.06em;color:#7d7690;text-decoration:underline;text-underline-offset:3px}
 .sn-err{min-height:13px;margin-top:5px;font-size:9.5px;color:#e58a99}
 .sn-hint{margin-top:2px;font-size:9.5px;line-height:1.6;color:#8b8599;word-break:keep-all}
@@ -1360,7 +1349,6 @@ svg{display:block}
   color:var(--gold-2);background:rgba(212,175,55,.12);box-shadow:inset 0 0 0 1px rgba(212,175,55,.36);
 }
 .tt-x{color:#8b8599;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);padding:2px 6px}
-.tt-next:active,.tt-x:active{transform:translateY(1px)}
 /* 안내 중에는 적 그림을 조금 줄여 HP·예고가 가려지지 않게 */
 .arena.tut-on .enemy .e-art{height:calc(var(--art-h) - 18px)}
 .arena.tut-on .enemy.boss .e-art{height:calc(var(--boss-h) - 26px)}
@@ -1402,7 +1390,7 @@ svg{display:block}
   pointer-events:auto;flex:0 0 auto;font-size:9px;padding:2px 6px;border-radius:2px;
   color:#8b8599;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);
 }
-.rtip .rt-x:active{transform:translateY(1px)}
+.sn-go:active, .tt-next:active, .tt-x:active, .rtip .rt-x:active{transform:translateY(1px)}
 .rtip .rtx{display:block;margin-top:1px;font-size:10.5px;line-height:1.5;color:#cfc8dc;word-break:keep-all}
 .rtip .rtx b{color:var(--gold-2);font-weight:600}
 .rtip .rt-badge{display:inline-block;margin:0 1px;padding:0 4px;border-radius:2px;font-size:9px;line-height:1.35;letter-spacing:.02em;color:#ffd9a0;background:rgba(163,29,50,.26);box-shadow:inset 0 0 0 1px rgba(212,175,55,.44)}
@@ -1485,8 +1473,7 @@ svg{display:block}
   .title-epi{display:none}
   .title-main{font-size:clamp(32px,10vw,42px)}
   .stat-badge{margin-top:14px}
-  .title-actions{margin-top:13px}
-  .title-foot{margin-top:13px}
+  .title-actions, .title-foot{margin-top:13px}
 }
 @media (min-width:560px){
   .sheet{align-items:center}
@@ -1648,7 +1635,6 @@ body.admin-on .menu-row.inbox-entry{display:flex !important}
   box-shadow:inset 0 0 0 1px rgba(212,175,55,.28);text-align:left;
 }
 body.admin-on .admin-inbox{display:flex}
-.admin-inbox:active{transform:translateY(1px)}
 .admin-inbox .ai-ico{flex:0 0 auto;font-size:14px;line-height:1}
 .admin-inbox .ai-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .admin-inbox .ai-tx b{font-family:var(--serif);font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--gold-2)}
@@ -1665,7 +1651,6 @@ body.admin-on .admin-inbox{display:flex}
   flex:0 0 auto;padding:6px 9px;border-radius:2px;font-family:var(--serif);font-size:10px;letter-spacing:.06em;
   color:var(--gold-dim);background:rgba(21,19,30,.74);box-shadow:inset 0 0 0 1px rgba(212,175,55,.22);
 }
-.inbox-refresh:active{transform:translateY(1px)}
 .inbox-refresh.busy{opacity:.5;pointer-events:none}
 .inbox-body{padding-top:9px}
 .inbox-state{display:none;padding:24px 14px;text-align:center;font-size:10.5px;line-height:1.8;color:#8f8899;word-break:keep-all}
@@ -1703,7 +1688,7 @@ body.admin-on .admin-inbox{display:flex}
 .iq-act{flex:0 0 auto;margin-left:auto;display:flex;gap:5px}
 .iq-btn{padding:5px 10px;border-radius:2px;font-family:var(--serif);font-size:9.5px;letter-spacing:.06em;color:#ffeab4;background:linear-gradient(180deg,#3a1220,#1a0a12);box-shadow:inset 0 0 0 1px rgba(204,58,81,.55)}
 .iq.done .iq-btn{color:var(--ivory-dim);background:rgba(21,19,30,.8);box-shadow:inset 0 0 0 1px rgba(212,175,55,.24)}
-.iq-btn:active{transform:translateY(1px)}
+.admin-inbox:active, .inbox-refresh:active, .iq-btn:active{transform:translateY(1px)}
 .iq-btn[disabled]{opacity:.45;pointer-events:none}
 
 /* ============================================================
@@ -1814,11 +1799,9 @@ body.admin-on .admin-inbox{display:flex}
   background:linear-gradient(180deg,rgba(44,19,33,.92),rgba(22,10,17,.96));
   box-shadow:inset 0 0 0 1px rgba(212,175,55,.42),0 0 16px rgba(163,29,50,.18);word-break:keep-all}
 .rule-link span{font-size:9.5px;color:#a49db3;letter-spacing:.04em}
-.rule-link:active{transform:translateY(1px)}
 .ch-rules-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:13px 0 3px;padding:11px;border-radius:3px;
   font-family:var(--serif);font-size:11.5px;letter-spacing:.08em;color:var(--gold-2);
   background:linear-gradient(180deg,rgba(38,32,24,.86),rgba(16,14,22,.92));box-shadow:inset 0 0 0 1px rgba(212,175,55,.3)}
-.ch-rules-btn:active{transform:translateY(1px)}
 
 @media (max-width:430px){
   .title-foot{gap:7px;font-size:9.5px}
@@ -1933,7 +1916,6 @@ body.admin-on .admin-inbox{display:flex}
   transition:box-shadow .18s,color .18s,transform .12s;
   max-width:100%;
 }
-.cloud-pill:active{transform:translateY(1px)}
 .cloud-pill .cp-ico{font-size:12px;line-height:1;flex:0 0 auto}
 .cloud-pill .cp-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cloud-pill.on{
@@ -1988,7 +1970,7 @@ body.admin-on .admin-inbox{display:flex}
 .acc-unlink{display:none;width:100%;margin-top:11px;padding:9px;border-radius:2px;font-size:10.5px;letter-spacing:.06em;
   color:#8d94a6;background:rgba(20,20,28,.7);box-shadow:inset 0 0 0 1px rgba(235,228,214,.14)}
 .acc-unlink.on{display:block}
-.acc-unlink:active{transform:translateY(1px)}
+.rule-link:active, .ch-rules-btn:active, .cloud-pill:active, .acc-unlink:active{transform:translateY(1px)}
 
 /* --- 도감 등록 여부 배지 (보상 화면) --- */
 .cx-tag-new{
@@ -2570,7 +2552,7 @@ body.admin-on .admin-inbox{display:flex}
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.2</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.3</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -2678,14 +2660,14 @@ body.admin-on .admin-inbox{display:flex}
     <h2 class="ov-title gold-text" id="resultTitle">다섯 기물이 쓰러졌다</h2>
     <p class="ov-sub" id="resultSub">오목의 숲이 다시 조용해진다</p>
   </div>
-  <div class="sec" style="margin-bottom:14px">
+  <div class="sec">
     <div class="result-stat"><span>도달한 판</span><span id="resStage">1 / 3</span></div>
     <div class="result-stat"><span>넘어선 턴</span><span id="resTurns">0</span></div>
     <div class="result-stat"><span>완주 횟수</span><span id="resClears">0</span></div>
     <div class="result-stat"><span>최고 기록</span><span id="resBest">—</span></div>
-    <div class="result-stat" style="border:0"><span>도감 수집</span><span id="resCodex">0%</span></div>
+    <div class="result-stat"><span>도감 수집</span><span id="resCodex">0%</span></div>
   </div>
-  <div class="sec" id="resHealWrap" style="display:none;margin-bottom:14px">
+  <div class="sec" id="resHealWrap" style="display:none">
     <div id="resHealList"></div>
   </div>
   <div class="reward-foot">
@@ -2752,13 +2734,13 @@ body.admin-on .admin-inbox{display:flex}
       <div class="menu-row" id="menuAdmin"><span>관리자 모드</span><span class="r" id="menuAdminState">꺼짐</span></div>
       <div class="menu-row inbox-entry" id="menuInbox"><span>📬 문의함</span><span class="r" id="menuInboxState">접수 · 완료</span></div>
       <div class="menu-row" id="menuReport"><span>🐛 버그 · 문의 제보</span><span class="r">제보 · 건의</span></div>
-      <div class="menu-row" id="menuRestart"><span style="color:#e08a96">원정 포기하고 처음부터</span><span class="r">런 초기화</span></div>
+      <div class="menu-row danger" id="menuRestart"><span>원정 포기하고 처음부터</span><span class="r">런 초기화</span></div>
       <div class="menu-row" id="menuHome"><span>타이틀로 돌아가기</span><span class="r">홈</span></div>
       <div class="confirm-box" id="confirmRestart">
         <p>진행 중인 원정이 사라집니다. 다섯 기물이 다시 숲의 입구로 돌아갑니다.</p>
         <div class="confirm-actions">
-          <button class="btn ghost" id="btnRestartNo" style="flex:1">취소</button>
-          <button class="btn" id="btnRestartYes" style="flex:1;color:#f0d3ce">포기</button>
+          <button class="btn ghost" id="btnRestartNo">취소</button>
+          <button class="btn danger" id="btnRestartYes">포기</button>
         </div>
       </div>
     </div>
@@ -2865,7 +2847,7 @@ body.admin-on .admin-inbox{display:flex}
         <p>지금 기기의 기록을 저장본으로 <b>덮어씁니다</b>. 지금까지 모은 도감·완주 기록이 저장본의 내용으로 바뀝니다.</p>
         <div class="ac-btns">
           <button type="button" class="btn ghost" id="accLoadNo">취소</button>
-          <button type="button" class="btn" id="accLoadYes" style="color:#f0d3ce">불러오기</button>
+          <button type="button" class="btn danger" id="accLoadYes">불러오기</button>
         </div>
       </div>
 
@@ -3048,11 +3030,12 @@ body.admin-on .admin-inbox{display:flex}
   </div>
 </div>
 
-</div><!-- /app -->
-
+<!-- ============ RUNTIME LAYERS — #app 안(모달·시트와 같은 z-index 문맥) ============ -->
 <div id="fx"></div>
 <div id="flash"></div>
 <div id="toast"></div>
+
+</div><!-- /app -->
 
 <script>
 /* ============================================================
@@ -3331,8 +3314,6 @@ var TUTORIAL_STAGES = [
 function stageList(chNo){ return (chNo === 0) ? TUTORIAL_STAGES : STAGES; }
 function stageAt(chNo, n){ var l = stageList(chNo); return l[n-1] || null; }
 function stageCount(chNo){ return stageList(chNo).length; }
-
-var STAGE_LABEL = ['—', '격자 숲의 입구', '흑백의 문', '연속의 정원'];
 
 /* ---------- chapters (3 acts + side stage) ---------- */
 var ACTS = [
@@ -3725,6 +3706,30 @@ function pushFx(elId, text, cls){
 }
 function log(html){ state.logLine = html; }
 
+/* DOM 쓰기 캐시 — 내용이 그대로인 컨테이너는 다시 그리지 않는다(innerHTML 재파싱·레이아웃 0). */
+var DOM_HTML = new WeakMap(), DOM_TEXT = new WeakMap();
+function setHTML(el, html){
+  if(!el) return false;
+  if(DOM_HTML.get(el) === html) return false;
+  DOM_HTML.set(el, html);
+  el.innerHTML = html;
+  return true;
+}
+function setText(el, txt){
+  if(!el) return false;
+  txt = String(txt);
+  if(DOM_TEXT.get(el) === txt) return false;
+  DOM_TEXT.set(el, txt);
+  el.textContent = txt;
+  return true;
+}
+function setClass(el, cls){
+  if(!el || el.className === cls) return false;
+  el.className = cls;
+  return true;
+}
+function fxRoot(){ return document.getElementById('app') || document.body; }
+
 /* ============================================================
    5b. MOTION & IMPACT VFX
    Pulses and impact sprites are queued and applied at the end of
@@ -3767,24 +3772,29 @@ var VFX_HTML = {
   promotion:'<i class="pil"></i><i class="ring"></i><i class="crown"><svg viewBox="0 0 24 24"><use href="#ic-crown"/></svg></i><i class="mote m1"></i><i class="mote m2"></i><i class="mote m3"></i>'
 };
 
-function spawnVfx(id, kind, opts){
+/* 임팩트 스프라이트 — 위치 측정(readyVfx)과 DOM 쓰기(mountVfx)를 분리해 한 번만 레이아웃한다. */
+function readyVfx(id, kind, opts){
   opts = opts || {};
-  var layer = document.getElementById('fx');
   var el = document.getElementById(id);
-  if(!layer || !el) return;
+  if(!el) return null;
   var r = el.getBoundingClientRect();
-  if(r.width < 1 && r.height < 1) return;
+  if(r.width < 1 && r.height < 1) return null;
   var size = opts.size || Math.max(56, Math.round(Math.min(r.width, r.height) * 1.12));
-  var w = Math.round(size * (opts.sx || 1));
-  var h = Math.round(size);
+  return { kind:kind, opts:opts, r:r, w:Math.round(size * (opts.sx || 1)), h:Math.round(size) };
+}
+
+function mountVfx(s){
+  var layer = document.getElementById('fx');
+  if(!layer || !s) return;
+  var opts = s.opts, r = s.r;
   var d = document.createElement('div');
-  d.className = 'vfx ' + kind + (opts.cls ? ' ' + opts.cls : '');
+  d.className = 'vfx ' + s.kind + (opts.cls ? ' ' + opts.cls : '');
   d.style.left = Math.round(r.left + r.width * (opts.ax === undefined ? 0.5 : opts.ax)) + 'px';
   d.style.top = Math.round(r.top + r.height * (opts.ay === undefined ? 0.5 : opts.ay)) + 'px';
-  d.style.width = w + 'px';
-  d.style.height = h + 'px';
+  d.style.width = s.w + 'px';
+  d.style.height = s.h + 'px';
   if(opts.delay) d.style.setProperty('--d', opts.delay + 'ms');
-  d.innerHTML = VFX_HTML[kind] || '';
+  d.innerHTML = VFX_HTML[s.kind] || '';
   layer.appendChild(d);
   setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, (opts.delay || 0) + 900);
 }
@@ -4933,7 +4943,6 @@ var DISC_ICON = {
   '돌격':'ic-sword', '수비':'ic-shield', '봉인':'ic-seal',
   '변칙':'ic-odd', '지배':'ic-crown', '공용':'ic-stone'
 };
-var KIND_SIGIL = { rook:'♜', pawn:'♟', bishop:'♝', knight:'♞', queen:'♛' };
 
 /* 카드의 효과 칩 — 숫자와 아이콘만으로 한눈에 읽히게 */
 var EFF_META = {
@@ -5043,7 +5052,7 @@ function renderEnemies(){
   var canTarget = !!(selCard && cardTarget(selCard) === 'enemy') && !state.busy && state.phase === 'player';
   var wrap = document.getElementById('enemyZone');
   if(!wrap) return;
-  wrap.innerHTML = state.enemies.map(function(e){
+  var html = state.enemies.map(function(e){
     var pct = Math.max(0, Math.round(e.hp / e.maxHp * 100));
     var tgt = canTarget && e.alive ? ' targetable' : '';
     var intents = e.alive && e.intents.length ? e.intents.map(function(it){ return intentChip(it, e); }).join('') : '';
@@ -5063,6 +5072,7 @@ function renderEnemies(){
       + (meta.length ? '<div class="e-meta">' + meta.join(' · ') + '</div>' : '')
       + '</div>';
   }).join('');
+  setHTML(wrap, html);
 }
 
 function renderParty(){
@@ -5070,7 +5080,7 @@ function renderParty(){
   var canTarget = !!(selCard && cardTarget(selCard) === 'ally') && !state.busy && state.phase === 'player';
   var wrap = document.getElementById('partyRow');
   if(!wrap) return;
-  wrap.innerHTML = state.party.map(function(p){
+  var html = state.party.map(function(p){
     var pct = Math.max(0, Math.round(p.hp / p.maxHp * 100));
     var tgt = canTarget && p.alive ? ' targetable' : '';
     var badges = '';
@@ -5098,6 +5108,7 @@ function renderParty(){
       + '<div class="slot-badges">' + badges + stance + '</div>'
       + '</div>';
   }).join('');
+  setHTML(wrap, html);
 }
 
 function renderOmok(){
@@ -5105,54 +5116,65 @@ function renderOmok(){
   if(!wrap) return;
   /* 0장(튜토리얼)은 아직 오목의 저주가 없다 — 돌 칸을 그리지 않는다 */
   if(state.chapter === 0){
-    wrap.innerHTML = '';
-    wrap.className = 'omok-line';
+    setHTML(wrap, '');
+    setClass(wrap, 'omok-line');
     wrap.style.display = 'none';
     return;
   }
   wrap.style.display = '';
   var dom = dominantStone();
-  wrap.innerHTML = state.party.map(function(p){
+  setHTML(wrap, state.party.map(function(p){
     return '<div class="omok-cell"><span class="omok-dot ' + (p.alive && p.stone ? p.stone : '') + '" id="od-' + p.id + '"></span></div>';
-  }).join('');
-  if(dom.count >= 4){ wrap.className = 'omok-line danger'; }
-  else { wrap.className = 'omok-line'; }
+  }).join(''));
+  setClass(wrap, dom.count >= 4 ? 'omok-line danger' : 'omok-line');
 }
 
+var HAND_KEY = '';
 function renderHand(){
   var wrap = document.getElementById('hand');
   if(!wrap) return;
-  var scroll = wrap.scrollLeft;
   var shakeIdx = state.cardShake;
   state.cardShake = -1;
-  wrap.innerHTML = state.hand.map(function(id, i){
+  var adm = adminOn() ? ' admin-card' : '';
+  var key = state.hand.join(',') + (adm ? '|a' : '');
+  /* 같은 손패가 그대로면 카드 DOM을 다시 만들지 않고 선택/비용 상태 클래스만 맞춘다 */
+  if(shakeIdx < 0 && key === HAND_KEY && wrap.children.length === state.hand.length){
+    for(var i=0;i<state.hand.length;i++){
+      var el = wrap.children[i];
+      var cls = 'card' + (state.sel === i ? ' sel' : '') + (!canPlay(i) ? ' unafford' : '') + adm;
+      if(el.className !== cls) el.className = cls;
+    }
+    return;
+  }
+  var html = state.hand.map(function(id, i){
     var cls = [];
     if(state.sel === i) cls.push('sel');
     if(!canPlay(i)) cls.push('unafford');
     if(shakeIdx === i) cls.push('shake');
     return cardHtml(id, cls.join(' '), 'data-h="' + i + '"');
   }).join('');
-  if(scroll) wrap.scrollLeft = scroll;
+  var scroll = wrap.scrollLeft;
+  if(setHTML(wrap, html)){
+    if(scroll) wrap.scrollLeft = scroll;
+  }
+  HAND_KEY = key;
 }
 
 function renderMana(){
   var now = document.getElementById('manaNow');
   var max = document.getElementById('manaMax');
   var orb = document.getElementById('manaOrb');
-  if(now) now.textContent = state.mana;
-  if(max) max.textContent = state.manaMax;
+  setText(now, state.mana);
+  setText(max, state.manaMax);
   if(orb) orb.classList.toggle('spent', state.mana === 0);
 
   var pile = document.getElementById('pileInfo');
-  if(pile) pile.textContent = '덱 ' + state.draw.length + ' · 버림 ' + state.discard.length;
+  setText(pile, '덱 ' + state.draw.length + ' · 버림 ' + state.discard.length);
 
-  var st = document.getElementById('stageChip');
-  if(st) st.textContent = state.stage + ' / ' + stageCount(state.chapter);
-  var tc = document.getElementById('turnChip');
-  if(tc) tc.textContent = '턴 ' + state.turn;
+  setText(document.getElementById('stageChip'), state.stage + ' / ' + stageCount(state.chapter));
+  setText(document.getElementById('turnChip'), '턴 ' + state.turn);
 
-  var lt = document.getElementById('logText');
-  if(lt) lt.innerHTML = state.logLine;
+  setHTML(document.getElementById('logText'), state.logLine);
 }
 
 function renderHint(){
@@ -5235,8 +5257,7 @@ function refreshInspect(){
   var html = buildUnitInspect(inspectCur.kind, inspectCur.id);
   if(!html){ closeUnitInspect(); return; }
   var top = body.scrollTop;
-  body.innerHTML = html;
-  body.scrollTop = top;
+  if(setHTML(body, html)) body.scrollTop = top;
 }
 
 function openInspectFromAttr(attr){
@@ -5453,13 +5474,30 @@ function flushFx(){
   if(!layer) return;
   var list = state.pendingFx || [];
   state.pendingFx = [];
-  list.forEach(function(f){
-    var el = document.getElementById(f.id);
-    if(!el) return;
-    var r = el.getBoundingClientRect();
+  /* 1) read every target's box first, 2) write every node after — interleaving the
+     two would force a layout per sprite (the classic read/write thrash). */
+  var marks = [];
+  for(var i=0;i<list.length;i++){
+    var el = document.getElementById(list[i].id);
+    if(!el) continue;
+    marks.push({ f:list[i], r:el.getBoundingClientRect() });
+  }
+  var vlist = state.pendingVfx || [];
+  state.pendingVfx = [];
+  var sprites = [];
+  for(var j=0;j<vlist.length;j++){
+    var box = readyVfx(vlist[j].id, vlist[j].kind, vlist[j].opts);
+    if(box) sprites.push(box);
+  }
+  var plist = state.pendingPulse || [];
+  state.pendingPulse = [];
+
+  /* --- write phase --- */
+  marks.forEach(function(m){
+    var r = m.r;
     var d = document.createElement('div');
-    d.className = 'float ' + (f.cls || '');
-    d.textContent = f.text;
+    d.className = 'float ' + (m.f.cls || '');
+    d.textContent = m.f.text;
     d.style.left = (r.left + r.width / 2 + (Math.random() * 20 - 10)) + 'px';
     d.style.top = (r.top + r.height * 0.42) + 'px';
     layer.appendChild(d);
@@ -5467,13 +5505,9 @@ function flushFx(){
   });
 
   // impact sprites — placed on the freshly rendered target
-  var vlist = state.pendingVfx || [];
-  state.pendingVfx = [];
-  vlist.forEach(function(v){ spawnVfx(v.id, v.kind, v.opts); });
+  sprites.forEach(function(s){ mountVfx(s); });
 
   // motion classes — applied after the rebuild so the animation runs
-  var plist = state.pendingPulse || [];
-  state.pendingPulse = [];
   plist.forEach(function(p){ applyPulse(p.id, p.cls, p.ms, p.delay); });
 }
 
@@ -5481,7 +5515,8 @@ function banner(a, b, danger, ms){
   var d = document.createElement('div');
   d.className = 'banner' + (danger ? ' danger' : '');
   d.innerHTML = '<div class="b1">' + a + '</div>' + (b ? '<div class="b2">' + b + '</div>' : '');
-  document.body.appendChild(d);
+  /* #app 안에 넣어 오버레이 z-index 문맥을 공유한다 — 모달이 열려 있으면 배너는 그 아래에 깔린다 */
+  fxRoot().appendChild(d);
   if(d.offsetWidth !== undefined){ void d.offsetWidth; }
   if(d.classList) d.classList.add('show');
   setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, ms || 1900);
@@ -5490,7 +5525,7 @@ function banner(a, b, danger, ms){
 function pillarDrop(){
   var p = document.createElement('div');
   p.className = 'pillar drop';
-  document.body.appendChild(p);
+  fxRoot().appendChild(p);
   setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, 900);
 }
 
@@ -6009,7 +6044,7 @@ function renderReward(){
     + (tut ? '이계의 카드와 성유물을 손에 넣어라'
       : (state.stage === 1 ? '이계의 카드와 성유물을 손에 넣어라' : '더 깊은 판으로 들어가기 전에'));
 
-  document.getElementById('cardPickRow').innerHTML = r.cards.map(function(id){
+  setHTML(document.getElementById('cardPickRow'), r.cards.map(function(id){
     var cls = '', badge = '';
     if(r.takenCard){
       cls = r.takenCard === id ? 'taken' : 'dimmed';
@@ -6019,9 +6054,9 @@ function renderReward(){
       badge = '<span class="pend-badge">✓</span>';
     }
     return cardHtml(id, cls, 'data-rc="' + id + '"', codexBadgeHtml('card', id) + badge);
-  }).join('');
+  }).join(''));
 
-  document.getElementById('relicPickRow').innerHTML = r.relics.map(function(id){
+  setHTML(document.getElementById('relicPickRow'), r.relics.map(function(id){
     var rl = RELICS[id];
     var cls = '', badge = '';
     if(r.takenRelic){
@@ -6036,7 +6071,7 @@ function renderReward(){
       + '<span class="relic-ico"><svg viewBox="0 0 24 24" width="26" height="26"><use href="#' + rl.ico + '"/></svg></span>'
       + '<div>' + codexBadgeHtml('relic', id) + '<div class="relic-nm">' + rl.name + '</div><div class="relic-ds">' + rl.desc + '</div></div>'
       + '</div>';
-  }).join('');
+  }).join(''));
 
   document.getElementById('cardPickNote').textContent = r.takenCard
     ? '획득 완료'
@@ -6056,8 +6091,8 @@ function renderReward(){
   rb.textContent = r.takenRelic ? '획득 완료' : (r.relics.length ? '선택 확인' : '남은 성유물 없음');
 
   var rest = document.getElementById('healList');
-  if(rest) rest.innerHTML = healReportHtml(state.reward.heal,
-    '판을 넘기면 <b>살아 있는 기물은 최대 HP의 30%</b>, <b>쓰러진 기물은 35%</b>로 다시 일어난다.');
+  if(rest) setHTML(rest, healReportHtml(state.reward.heal,
+    '판을 넘기면 <b>살아 있는 기물은 최대 HP의 30%</b>, <b>쓰러진 기물은 35%</b>로 다시 일어난다.'));
 
   var nb = document.getElementById('btnNextStage');
   if(tut) nb.textContent = last ? '무너진 성을 떠난다' : '무너진 옥좌로';
@@ -6258,7 +6293,7 @@ function renderCodex(tab){
       + '<div class="cx-txt" style="padding:2px 4px">한 턴에 같은 계율의 카드를 2장 이상 쓰면 <b>공명</b>이 일어난다. 돌격은 아군 공격을, 수비는 보호막을, 봉인은 적의 취약을, 변칙은 드로우를, 지배는 마력을 불린다.</div>';
   }
 
-  body.innerHTML = html;
+  setHTML(body, html);
 }
 
 /* ============================================================
@@ -6292,7 +6327,7 @@ function openDeck(){
   } else {
     html += '<h4>성유물</h4><div class="cx-txt" style="padding:0 4px;color:#8b8599">아직 없다. 판을 넘을 때마다 하나를 얻는다.</div>';
   }
-  document.getElementById('deckBody').innerHTML = html;
+  setHTML(document.getElementById('deckBody'), html);
   document.getElementById('deckModal').classList.add('open');
 }
 
@@ -7383,7 +7418,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.2';
+var APP_VER = 'v2.3';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
