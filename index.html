@@ -1747,6 +1747,102 @@ body.admin-on .admin-inbox{display:flex}
   .card-eff .eff{font-size:8px}
   .card-eff .eff b{font-size:8.5px}
 }
+
+/* ============================================================
+   v1.9 — CLOUD ACCOUNT (닉네임 + 4자리 PIN 이어하기)
+   ============================================================ */
+.cloud-pill{
+  display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:7px 14px;border-radius:999px;
+  font-family:var(--serif);font-size:11px;letter-spacing:.06em;color:var(--ivory-dim);
+  background:linear-gradient(180deg,rgba(30,36,52,.74),rgba(12,14,22,.88));
+  box-shadow:inset 0 0 0 1px rgba(140,180,230,.26),0 4px 14px rgba(0,0,0,.4);
+  transition:box-shadow .18s,color .18s,transform .12s;
+  max-width:100%;
+}
+.cloud-pill:active{transform:translateY(1px)}
+.cloud-pill .cp-ico{font-size:12px;line-height:1;flex:0 0 auto}
+.cloud-pill .cp-tx{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cloud-pill.on{
+  color:#dfe9f8;
+  box-shadow:inset 0 0 0 1px rgba(140,180,230,.52),0 0 16px rgba(91,122,168,.22),0 4px 14px rgba(0,0,0,.4);
+}
+.cloud-pill.on .cp-tx{font-family:var(--mono);font-size:10.5px;color:#cfe0f5;letter-spacing:.02em}
+
+.acc-sheet{max-width:460px}
+.acc-body{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.acc-lede{
+  position:relative;padding:11px 13px;border-radius:3px;
+  background:linear-gradient(160deg,rgba(30,38,56,.74),rgba(12,14,22,.9));
+  box-shadow:inset 0 0 0 1px rgba(140,180,230,.18);border-left:2px solid rgba(140,180,230,.55);
+}
+.acc-kick{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:#8fb0d4}
+.acc-lede p{margin-top:6px;font-size:10.5px;line-height:1.7;color:#a9a2b5;word-break:keep-all}
+.acc-lede b{color:#dfe9f8;font-weight:500}
+
+.acc-linked{display:none;align-items:center;gap:9px;margin-top:12px;padding:9px 11px;border-radius:3px;
+  background:linear-gradient(160deg,rgba(24,34,44,.86),rgba(10,16,20,.94));
+  box-shadow:inset 0 0 0 1px rgba(140,180,230,.34)}
+.acc-linked.on{display:flex}
+.acc-linked .al-ico{flex:0 0 auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;
+  background:rgba(91,122,168,.22);box-shadow:inset 0 0 0 1px rgba(140,180,230,.45)}
+.acc-linked .al-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.acc-linked .al-nm{font-family:var(--mono);font-size:11.5px;color:#dfe9f8;letter-spacing:.02em;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acc-linked .al-sub{font-size:9px;color:#7d8a9c;letter-spacing:.03em}
+
+.acc-pin{font-family:var(--mono);font-size:16px;letter-spacing:.42em;text-indent:.42em;text-align:center}
+.acc-actions{display:flex;flex-direction:column;gap:7px;margin-top:14px}
+.acc-save{color:#ffeab4;background:linear-gradient(180deg,#3a1220,#1a0a12);
+  box-shadow:inset 0 0 0 1px rgba(204,58,81,.6),0 0 18px rgba(163,29,50,.24)}
+.acc-load{color:#dfe9f8;background:rgba(24,32,46,.86);box-shadow:inset 0 0 0 1px rgba(140,180,230,.36)}
+.acc-save.busy,.acc-load.busy{opacity:.7;pointer-events:none}
+.acc-state{margin-top:9px;font-size:11px;line-height:1.6;color:#9fd8bb;opacity:0;transition:opacity .18s;word-break:keep-all}
+.acc-state.on{opacity:1}
+.acc-state.err{color:#e0a3ad}
+.acc-state.info{color:#a9bdd6}
+.acc-note{margin-top:10px;padding:8px 10px;border-radius:2px;font-size:10px;line-height:1.7;color:#8e9fb4;
+  background:rgba(22,28,40,.6);box-shadow:inset 0 0 0 1px rgba(140,180,230,.14);word-break:keep-all}
+.acc-note.warn{color:#e6c1a0;background:rgba(46,30,18,.55);box-shadow:inset 0 0 0 1px rgba(214,150,86,.34)}
+.acc-note b{color:#dfe9f8;font-weight:500}
+.acc-confirm{display:none;margin-top:11px;padding:10px 11px;border-radius:3px;
+  background:linear-gradient(160deg,rgba(46,20,26,.9),rgba(18,9,12,.95));
+  box-shadow:inset 0 0 0 1px rgba(204,58,81,.42)}
+.acc-confirm.on{display:block}
+.acc-confirm p{font-size:10.5px;line-height:1.65;color:#e7c4c9;word-break:keep-all}
+.acc-confirm .ac-btns{display:flex;gap:7px;margin-top:9px}
+.acc-confirm .ac-btns .btn{flex:1;padding:9px 8px;font-size:11px;letter-spacing:.1em;text-indent:.1em}
+.acc-unlink{display:none;width:100%;margin-top:11px;padding:9px;border-radius:2px;font-size:10.5px;letter-spacing:.06em;
+  color:#8d94a6;background:rgba(20,20,28,.7);box-shadow:inset 0 0 0 1px rgba(235,228,214,.14)}
+.acc-unlink.on{display:block}
+.acc-unlink:active{transform:translateY(1px)}
+
+/* --- 도감 등록 여부 배지 (보상 화면) --- */
+.cx-tag-new{
+  position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:6;
+  display:inline-block;padding:2px 6px;border-radius:2px;white-space:nowrap;
+  font-family:var(--sans);font-size:8px;font-weight:700;letter-spacing:.04em;line-height:1.25;
+  color:#2a0b10;
+  background:linear-gradient(176deg,#fbeec2 0%,#ecc355 42%,#c2412c 100%);
+  box-shadow:0 0 0 1px rgba(255,242,200,.75),0 2px 7px rgba(0,0,0,.62),0 0 13px rgba(212,175,55,.45);
+  text-shadow:0 1px 0 rgba(255,246,214,.5);
+  animation:cxNewGlow 2.6s ease-in-out infinite;
+}
+@keyframes cxNewGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(255,242,200,.75),0 2px 7px rgba(0,0,0,.62),0 0 11px rgba(212,175,55,.38)}
+  50%{box-shadow:0 0 0 1px rgba(255,250,226,.95),0 2px 8px rgba(0,0,0,.66),0 0 20px rgba(212,175,55,.62)}
+}
+.cx-tag-own{
+  position:absolute;top:-7px;left:50%;transform:translateX(-50%);z-index:5;
+  display:inline-block;padding:1px 5px;border-radius:2px;white-space:nowrap;
+  font-family:var(--sans);font-size:7.5px;letter-spacing:.03em;line-height:1.35;
+  color:#94a8bf;background:rgba(15,18,26,.94);
+  box-shadow:inset 0 0 0 1px rgba(140,180,230,.22);
+}
+.relic .cx-tag-new,.relic .cx-tag-own{position:static;transform:none;display:inline-block;margin-bottom:3px;top:auto}
+.relic .cx-tag-new{animation:none}
+@media (prefers-reduced-motion:reduce){
+  .cx-tag-new{animation:none}
+}
 </style>
 </head>
 <body>
@@ -2223,6 +2319,10 @@ body.admin-on .admin-inbox{display:flex}
       <div class="sb-cell"><span class="sb-k">최고 도달</span><span class="sb-v" id="recBest">—</span></div>
       <div class="sb-cell"><span class="sb-k">도감</span><span class="sb-v" id="recCodex">0%</span></div>
     </div>
+    <button class="cloud-pill" id="btnAccountHome" type="button" aria-label="클라우드 계정 · 이어하기">
+      <span class="cp-ico" aria-hidden="true">☁️</span>
+      <span class="cp-tx" id="accPillText">계정 · 이어하기</span>
+    </button>
     <div class="title-actions">
       <button class="btn-deploy" id="btnStart"><span class="sheen"></span>출정하기<span class="dsub">장 선택</span></button>
       <button class="btn ghost" id="btnCodexHome">
@@ -2233,7 +2333,7 @@ body.admin-on .admin-inbox{display:flex}
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.8</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.9</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -2406,6 +2506,7 @@ body.admin-on .admin-inbox{display:flex}
     <div class="modal-body" id="menuBody">
       <div class="menu-row" id="menuCodex"><span>도감</span><span class="r">기물 · 적 · 카드</span></div>
       <div class="menu-row" id="menuDeck"><span>원정 덱 보기</span><span class="r">현재 덱</span></div>
+      <div class="menu-row" id="menuAccount"><span>☁️ 계정 · 이어하기</span><span class="r" id="menuAccountState">미연결</span></div>
       <div class="menu-row" id="menuChapterRules"><span>장별 규칙</span><span class="r" id="menuChapterRulesState">1장 · 오목의 저주</span></div>
       <div class="menu-row" id="menuStory"><span>1장 스토리 다시 보기</span><span class="r">프롤로그 → 에필로그</span></div>
       <div class="menu-row" id="menuSound"><span>효과음</span><span class="r" id="menuSoundState">켜짐</span></div>
@@ -2474,6 +2575,54 @@ body.admin-on .admin-inbox{display:flex}
     <div class="modal-body inbox-body" id="inboxBody">
       <div class="inbox-state" id="inboxState" role="status" aria-live="polite"></div>
       <div class="inbox-list" id="inboxList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CLOUD ACCOUNT — 닉네임 + 4자리 PIN 이어하기 ============ -->
+<div class="modal" id="accountModal" role="dialog" aria-label="계정 · 클라우드 이어하기">
+  <div class="modal-sheet acc-sheet">
+    <div class="modal-head">
+      <span class="modal-title">☁️ 계정 · 이어하기</span>
+      <button class="modal-close" id="accClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body acc-body">
+      <div class="acc-lede">
+        <span class="acc-kick">CLOUD RECORD · 닉네임 + PIN</span>
+        <p>닉네임과 <b>4자리 PIN</b>만 정하면, 이 기기의 기록을 구름 위에 올려 두고 다른 기기에서도 이어서 판을 세울 수 있어요. 등록된 기록이 없는 닉네임은 <b>저장</b>하며 새로 만들어집니다.</p>
+      </div>
+
+      <div class="acc-linked" id="accLinked">
+        <span class="al-ico" aria-hidden="true">☁️</span>
+        <span class="al-tx">
+          <span class="al-nm" id="accLinkedName">—</span>
+          <span class="al-sub" id="accLinkedSub">이 기기에 연결되어 있습니다</span>
+        </span>
+      </div>
+
+      <label class="rp-label" for="accNick">닉네임<span class="rp-req">2~20자</span></label>
+      <input class="rp-input" id="accNick" type="text" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: 지후">
+
+      <label class="rp-label" for="accPin">PIN<span class="rp-req">숫자 4자리</span></label>
+      <input class="rp-input acc-pin" id="accPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="4자리 숫자 PIN">
+      <div class="rp-err" id="accErr" role="status" aria-live="polite"></div>
+
+      <div class="acc-actions">
+        <button type="button" class="rp-go acc-save" id="accSave">☁️ 클라우드에 저장</button>
+        <button type="button" class="rp-copy acc-load" id="accLoad">📥 저장 기록 불러오기</button>
+      </div>
+
+      <div class="acc-confirm" id="accConfirm">
+        <p>지금 기기의 기록을 저장본으로 <b>덮어씁니다</b>. 지금까지 모은 도감·완주 기록이 저장본의 내용으로 바뀝니다.</p>
+        <div class="ac-btns">
+          <button type="button" class="btn ghost" id="accLoadNo">취소</button>
+          <button type="button" class="btn" id="accLoadYes" style="color:#f0d3ce">불러오기</button>
+        </div>
+      </div>
+
+      <div class="acc-state" id="accState" role="status" aria-live="polite"></div>
+      <div class="acc-note" id="accNote"></div>
+      <button type="button" class="acc-unlink" id="accUnlink">연결 해제(로그아웃)</button>
     </div>
   </div>
 </div>
@@ -5301,6 +5450,12 @@ function closeChapterPreview(){
   if(el) el.classList.remove('open');
 }
 
+/* 보상 후보가 도감에 이미 등록되어 있는지 — 미등록은 금·주홍 배지, 등록됨은 수즉한 푸른 배지 */
+function codexBadgeHtml(kind, id){
+  if(unlocked(kind, id)) return '<span class="cx-tag-own">도감 등록됨</span>';
+  return '<span class="cx-tag-new">NEW · 미등록</span>';
+}
+
 function renderReward(){
   var r = state.reward;
   var st = STAGES[state.stage - 1];
@@ -5317,7 +5472,7 @@ function renderReward(){
       cls = 'pend';
       badge = '<span class="pend-badge">✓</span>';
     }
-    return cardHtml(id, cls, 'data-rc="' + id + '"', badge);
+    return cardHtml(id, cls, 'data-rc="' + id + '"', codexBadgeHtml('card', id) + badge);
   }).join('');
 
   document.getElementById('relicPickRow').innerHTML = r.relics.map(function(id){
@@ -5333,7 +5488,7 @@ function renderReward(){
     return '<div class="relic ' + cls + '" data-rr="' + id + '">'
       + badge
       + '<span class="relic-ico"><svg viewBox="0 0 24 24" width="26" height="26"><use href="#' + rl.ico + '"/></svg></span>'
-      + '<div><div class="relic-nm">' + rl.name + '</div><div class="relic-ds">' + rl.desc + '</div></div>'
+      + '<div>' + codexBadgeHtml('relic', id) + '<div class="relic-nm">' + rl.name + '</div><div class="relic-ds">' + rl.desc + '</div></div>'
       + '</div>';
   }).join('');
 
@@ -5628,6 +5783,9 @@ function wire(){
     sfx('click');
     openReport();
   });
+  document.getElementById('btnAccountHome').addEventListener('click', function(){
+    openAccount();
+  });
   document.getElementById('rulesClose').addEventListener('click', function(){
     document.getElementById('rulesModal').classList.remove('open');
   });
@@ -5797,6 +5955,10 @@ function wire(){
   });
   document.getElementById('menuCodex').addEventListener('click', function(){ closeMenu(); openCodex('pieces'); });
   document.getElementById('menuDeck').addEventListener('click', function(){ closeMenu(); openDeck(); });
+  document.getElementById('menuAccount').addEventListener('click', function(){
+    closeMenu();
+    openAccount();
+  });
   document.getElementById('menuChapterRules').addEventListener('click', function(){
     sfx('click');
     closeMenu();
@@ -5932,6 +6094,41 @@ function wire(){
     inboxResolve(t.getAttribute('data-id'), t);
   });
 
+  /* cloud account — 닉네임 + 4자리 PIN 이어하기 */
+  document.getElementById('accClose').addEventListener('click', function(){ sfx('click'); closeAccount(); });
+  document.getElementById('accountModal').addEventListener('click', function(ev){
+    if(ev.target === this) closeAccount();
+  });
+  document.getElementById('accSave').addEventListener('click', function(){ sfx('click'); cloudSave(); });
+  document.getElementById('accLoad').addEventListener('click', function(){ sfx('click'); cloudLoadStart(false); });
+  document.getElementById('accLoadYes').addEventListener('click', function(){ cloudLoadStart(true); });
+  document.getElementById('accLoadNo').addEventListener('click', function(){
+    var conf = document.getElementById('accConfirm');
+    if(conf) conf.classList.remove('on');
+    accState('');
+    sfx('click');
+  });
+  document.getElementById('accUnlink').addEventListener('click', function(){ cloudUnlink(); });
+  var accNickEl = document.getElementById('accNick');
+  if(accNickEl){
+    accNickEl.addEventListener('input', function(){ accErr(''); accState(''); });
+    accNickEl.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter'){ ev.preventDefault(); var p = document.getElementById('accPin'); if(p){ try{ p.focus(); }catch(e){} } }
+    });
+  }
+  var accPinEl = document.getElementById('accPin');
+  if(accPinEl){
+    accPinEl.addEventListener('input', function(){
+      var v = String(accPinEl.value || '').replace(/[^0-9]/g, '').slice(0, 4);
+      if(accPinEl.value !== v) accPinEl.value = v;
+      accErr('');
+      accState('');
+    });
+    accPinEl.addEventListener('keydown', function(ev){
+      if(ev.key === 'Enter'){ ev.preventDefault(); cloudSave(); }
+    });
+  }
+
   /* story cutscene */
   var storyModal = document.getElementById('storyModal');
   if(storyModal){
@@ -5949,6 +6146,7 @@ function wire(){
   }
   document.addEventListener('keydown', function(ev){
     if(ev.key === 'Escape' && inboxOpen()){ closeInbox(); return; }
+    if(ev.key === 'Escape' && accOpen()){ closeAccount(); return; }
     if(ev.key === 'Escape' && cardInspectOpen()){ closeCardInspect(); return; }
     if(!storyState) return;
     if(ev.key === 'Escape'){ storySkip(); }
@@ -6176,7 +6374,7 @@ function storyReplayChapterOne(){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v1.8';
+var APP_VER = 'v1.9';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
@@ -6516,6 +6714,436 @@ function copyReport(){
 }
 
 /* ============================================================
+   21b. CLOUD ACCOUNT — 닉네임 + 4자리 PIN 클라우드 저장 / 이어하기
+   기록관(Apps Script) 규약 — 문의와 같은 엔드포인트를 쓴다.
+     POST {action:'save', nickname, pin, saveJson}
+          → {ok:true, updatedAt} | {ok:false, error:'wrong_pin'|'missing_fields'}
+     POST {action:'load', nickname, pin}
+          → {ok:true, nickname, saveJson, updatedAt} | {ok:false, error:'wrong_pin'|'not_found'}
+   Content-Type 은 text/plain (CORS 프리플라이트 없이 보내려고), 응답은 JSON.
+   ============================================================ */
+var CLOUD_NICK_KEY = 'fb_cloud_nick';
+var CLOUD_AT_KEY   = 'fb_cloud_at';
+
+/* 구름에 올리지 않는 키 — 임시 세션·관리자 플래그·기기 설정·연결 정보 */
+var CLOUD_SKIP = {
+  fb_admin: 1, fb_mute: 1,
+  fb_cloud_nick: 1, fb_cloud_at: 1
+};
+
+function cloudLinked(){ return String(LS.get(CLOUD_NICK_KEY, '') || ''); }
+function cloudLinkedAt(){ return String(LS.get(CLOUD_AT_KEY, '') || ''); }
+
+/* 앱 안의 미니앱 화면에서는 바깥 전송이 막혀 있다 */
+function cloudBlocked(){ return reportApiBlockedView(); }
+
+function cloudStamp(iso){
+  if(!iso) return '';
+  var d = null;
+  try{ d = new Date(iso); }catch(e){ d = null; }
+  if(!d) return '';
+  var t = 0;
+  try{ t = d.getTime(); }catch(e){ t = 0; }
+  if(!t || isNaN(t)) return '';
+  var p = function(n){ return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()) +
+    ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+
+/* 지금 기기의 진행 기록 — fb_* 키 중 임시·설정·연결 정보를 뺀 전부 */
+function cloudCollect(){
+  var out = {};
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(!k) continue;
+      if(String(k).indexOf('fb_') !== 0) continue;
+      if(CLOUD_SKIP[k]) continue;
+      var v = localStorage.getItem(k);
+      if(v === null) continue;
+      out[k] = String(v);
+    }
+  }catch(e){}
+  return out;
+}
+
+function cloudProgressKeys(){
+  var keys = [];
+  try{
+    for(var i = 0; i < localStorage.length; i++){
+      var k = localStorage.key(i);
+      if(!k) continue;
+      if(String(k).indexOf('fb_') !== 0) continue;
+      if(CLOUD_SKIP[k]) continue;
+      keys.push(k);
+    }
+  }catch(e){}
+  return keys;
+}
+
+function cloudHasProgress(){
+  if(codexCount() > 0) return true;
+  if((parseInt(LS.get('fb_clears','0'), 10) || 0) > 0) return true;
+  if((parseInt(LS.get('fb_best','0'), 10) || 0) > 0) return true;
+  if(eeMinesweeper()) return true;
+  return false;
+}
+
+/* 저장본 문자열 → 적용할 키 목록. 형식이 아니면 null */
+function cloudParseSave(raw){
+  var obj = null;
+  if(raw && typeof raw === 'object'){ obj = raw; }
+  else { try{ obj = JSON.parse(String(raw || '')); }catch(e){ obj = null; } }
+  if(!obj || typeof obj !== 'object') return null;
+  var data = (obj.data && typeof obj.data === 'object') ? obj.data : obj;
+  var plan = [];
+  for(var k in data){
+    if(!Object.prototype.hasOwnProperty.call(data, k)) continue;
+    if(String(k).indexOf('fb_') !== 0) continue;
+    if(CLOUD_SKIP[k]) continue;             /* 관리자 플래그는 구름에서 절대 켜지지 않는다 */
+    if(data[k] === null || data[k] === undefined) continue;
+    var v = String(data[k]);
+    if(!v || v.length > 4000) continue;
+    plan.push([k, v]);
+  }
+  return plan;
+}
+
+/* 저장본으로 이 기기의 진행 기록을 덮어쓴다 — 관리자·설정·연결 정보는 건드리지 않는다 */
+function cloudApply(raw){
+  var plan = cloudParseSave(raw);
+  if(!plan || !plan.length) return -1;
+  var old = cloudProgressKeys();
+  for(var i = 0; i < old.length; i++){ try{ localStorage.removeItem(old[i]); }catch(e){} }
+  for(var j = 0; j < plan.length; j++){ LS.set(plan[j][0], plan[j][1]); }
+  return plan.length;
+}
+
+function refreshAfterCloud(){
+  refreshAccountUi();
+  renderHome();
+  if(state.screen === 'reward') renderReward();
+  if(state.screen === 'result') renderResult();
+  if(state.screen === 'battle' && state.party && state.party.length) render();
+}
+
+/* ---------- 화면 ---------- */
+function accErr(msg){
+  var el = document.getElementById('accErr');
+  if(!el) return;
+  el.textContent = msg || '';
+  if(msg) el.classList.add('on'); else el.classList.remove('on');
+}
+
+function accState(msg, kind){
+  var el = document.getElementById('accState');
+  if(!el) return;
+  el.textContent = msg || '';
+  el.className = 'acc-state' + (msg ? ' on' : '') + (kind ? ' ' + kind : '');
+}
+
+function accNote(){
+  var el = document.getElementById('accNote');
+  if(!el) return;
+  if(cloudBlocked()){
+    el.className = 'acc-note warn';
+    el.innerHTML = '지금 보고 있는 화면은 <b>앱 안의 미니앱</b>이라 바깥 전송이 막혀 있어요 — ' +
+      '클라우드 저장·불러오기는 <b>웹 버전</b> ' +
+      '<a class="rp-link" href="https://nerser12.github.io/forbidden-board/">nerser12.github.io/forbidden-board</a>' +
+      ' 에서 됩니다. 여기서 놀던 기록은 이 기기에 그대로 남습니다.';
+  } else {
+    el.className = 'acc-note';
+    el.innerHTML = 'PIN을 잊으면 저장본을 불러올 수 없어요. 닉네임과 PIN은 꼭 기억해 두세요. ' +
+      '두 기기에서 번갈아 이어 하려면 <b>마친 쪽에서 저장</b>하고 <b>이어 할 쪽에서 불러오기</b>를 하면 됩니다.';
+  }
+}
+
+function refreshAccountUi(){
+  var nick = cloudLinked();
+  var pill = document.getElementById('btnAccountHome');
+  var pillTx = document.getElementById('accPillText');
+  if(pillTx) pillTx.textContent = nick ? (nick + ' · 클라우드') : '계정 · 이어하기';
+  if(pill){
+    if(nick) pill.classList.add('on'); else pill.classList.remove('on');
+    pill.setAttribute('aria-label', nick ? ('클라우드 계정 · ' + nick) : '클라우드 계정 · 이어하기');
+  }
+  var mState = document.getElementById('menuAccountState');
+  if(mState) mState.textContent = nick || '미연결';
+  var box = document.getElementById('accLinked');
+  if(box){ if(nick) box.classList.add('on'); else box.classList.remove('on'); }
+  var nm = document.getElementById('accLinkedName');
+  if(nm) nm.textContent = nick || '—';
+  var sub = document.getElementById('accLinkedSub');
+  if(sub) sub.textContent = nick ? ('마지막 저장 ' + (cloudStamp(cloudLinkedAt()) || '기록 없음')) : '이 기기에 연결되어 있습니다';
+  var un = document.getElementById('accUnlink');
+  if(un){ if(nick) un.classList.add('on'); else un.classList.remove('on'); }
+  var ni = document.getElementById('accNick');
+  if(ni && nick && !String(ni.value || '').trim()) ni.value = nick;
+}
+
+function accOpen(){
+  var m = document.getElementById('accountModal');
+  return !!(m && m.classList.contains('open'));
+}
+
+function accReveal(){
+  var body = document.querySelector('#accountModal .acc-body');
+  if(!body) return;
+  try{ body.scrollTop = body.scrollHeight; }catch(e){}
+}
+
+function openAccount(){
+  accErr('');
+  accState('');
+  var conf = document.getElementById('accConfirm');
+  if(conf) conf.classList.remove('on');
+  accNote();
+  refreshAccountUi();
+  var pi = document.getElementById('accPin');
+  if(pi) pi.value = '';
+  var m = document.getElementById('accountModal');
+  if(m) m.classList.add('open');
+  sfx('click');
+  setTimeout(function(){
+    try{
+      var ni = document.getElementById('accNick');
+      if(ni && !String(ni.value || '').trim()) ni.focus();
+      else if(pi) pi.focus();
+    }catch(e){}
+  }, 140);
+}
+
+function closeAccount(){
+  var m = document.getElementById('accountModal');
+  if(m) m.classList.remove('open');
+  var conf = document.getElementById('accConfirm');
+  if(conf) conf.classList.remove('on');
+  accErr('');
+}
+
+function accForm(){
+  var ni = document.getElementById('accNick');
+  var pi = document.getElementById('accPin');
+  var nick = ni ? String(ni.value || '').trim() : '';
+  var pin = pi ? String(pi.value || '').replace(/[^0-9]/g, '') : '';
+  if(pi && pi.value !== pin) pi.value = pin;
+  if(nick.length < 2){
+    accErr('닉네임을 2자 이상 입력해 주세요.');
+    if(ni){ try{ ni.focus(); }catch(e){} }
+    return null;
+  }
+  if(nick.length > 20){
+    accErr('닉네임은 20자까지입니다.');
+    if(ni){ try{ ni.focus(); }catch(e){} }
+    return null;
+  }
+  if(pin.length !== 4){
+    accErr('PIN은 숫자 4자리입니다.');
+    if(pi){ try{ pi.focus(); }catch(e){} }
+    return null;
+  }
+  accErr('');
+  return { nick: nick, pin: pin };
+}
+
+/* ---------- 전송 ---------- */
+var cloudBusy = false;
+
+function cloudBusySet(on, which){
+  var btn = document.getElementById('accSave');
+  var lb = document.getElementById('accLoad');
+  var yes = document.getElementById('accLoadYes');
+  var no = document.getElementById('accLoadNo');
+  if(btn){
+    btn.disabled = on;
+    if(on) btn.classList.add('busy'); else btn.classList.remove('busy');
+    btn.textContent = (on && which === 'save') ? '저장 중...' : '☁️ 클라우드에 저장';
+  }
+  if(lb){
+    lb.disabled = on;
+    if(on) lb.classList.add('busy'); else lb.classList.remove('busy');
+    lb.textContent = (on && which === 'load') ? '불러오는 중...' : '📥 저장 기록 불러오기';
+  }
+  if(yes) yes.disabled = on;
+  if(no) no.disabled = on;
+}
+
+function cloudRequest(payload, done){
+  var settled = false;
+  var watchdog = null;
+  var fin = function(ok, data, why){
+    if(settled) return;
+    settled = true;
+    if(watchdog) clearTimeout(watchdog);
+    done(ok, data, why);
+  };
+  watchdog = setTimeout(function(){ fin(false, null, '응답 없음'); }, 20000);
+  var req;
+  try{
+    req = fetch(INQUIRY_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+      cache: 'no-store',
+      redirect: 'follow'
+    });
+  }catch(e){
+    fin(false, null, '요청 실패');
+    return;
+  }
+  if(!req || typeof req.then !== 'function'){
+    fin(false, null, '전송 미지원');
+    return;
+  }
+  req.then(function(res){
+    if(!res || !res.ok) throw new Error('HTTP ' + (res ? res.status : '?'));
+    return res.text();
+  }).then(function(txt){
+    var d = null;
+    try{ d = JSON.parse(txt); }catch(e){ d = null; }
+    if(!d || typeof d !== 'object') throw new Error('응답 형식');
+    fin(true, d);
+  }).catch(function(err){
+    fin(false, null, err && err.message ? err.message : '전송 실패');
+  });
+}
+
+function cloudVerdict(ok, data, why){
+  if(!ok) return { kind:'fail', msg: why || '네트워크 오류' };
+  if(!data || typeof data !== 'object') return { kind:'fail', msg:'응답 형식' };
+  if(data.ok === true){
+    /* 저장 기능이 없던 예전 기록관은 문의 응답 {ok:true,id:'INQ-…'} 를 준다 — 저장으로 보지 않는다 */
+    if(data.id && data.saveJson === undefined && data.updatedAt === undefined) return { kind:'old' };
+    return { kind:'ok' };
+  }
+  var e = String(data.error || '');
+  if(e === 'wrong_pin') return { kind:'wrong_pin' };
+  if(e === 'not_found') return { kind:'not_found' };
+  if(e === 'missing_fields') return { kind:'missing' };
+  return { kind:'fail', msg: e || '알 수 없는 응답' };
+}
+
+function cloudFailText(what, v){
+  if(v.kind === 'missing') return what + '지 못했어요 — 닉네임과 PIN을 다시 확인해 주세요.';
+  var base = what + '지 못했어요' + (v.msg ? ' (' + v.msg + ')' : '') + '.';
+  if(cloudBlocked()){
+    return base + ' 이 화면(앱 안 미니앱)은 바깥 전송이 막혀 있어요 — 웹 버전(nerser12.github.io/forbidden-board)에서 해 주세요.';
+  }
+  return base + ' 잠시 후 다시 시도해 주세요.';
+}
+
+function cloudSave(){
+  if(cloudBusy) return;
+  var f = accForm();
+  if(!f){ sfx('click'); return; }
+  if(cloudBlocked()){
+    sfx('click');
+    accState('이 화면에서는 바깥 전송이 막혀 있어 저장할 수 없어요 — 웹 버전(nerser12.github.io/forbidden-board)에서 저장해 주세요. 이 기기의 기록은 그대로 남습니다.', 'err');
+    return;
+  }
+  var now = new Date().toISOString();
+  cloudBusy = true;
+  cloudBusySet(true, 'save');
+  accState('구름 위에 올리는 중…', 'info');
+  var payload = {
+    action: 'save', nickname: f.nick, pin: f.pin,
+    saveJson: JSON.stringify({ app:'forbidden-board', ver:APP_VER, savedAt:now, data:cloudCollect() })
+  };
+  cloudRequest(payload, function(ok, data, why){ cloudSaveDone(ok, data, why, f.nick, now); });
+}
+
+function cloudSaveDone(ok, data, why, nick, at){
+  cloudBusy = false;
+  cloudBusySet(false);
+  var v = cloudVerdict(ok, data, why);
+  if(v.kind === 'ok'){
+    LS.set(CLOUD_NICK_KEY, nick);
+    LS.set(CLOUD_AT_KEY, (data && data.updatedAt) ? String(data.updatedAt) : at);
+    refreshAccountUi();
+    accState('✅ 저장 완료!', '');
+    toast('☁️ 클라우드에 저장했습니다');
+    sfx('res');
+    return;
+  }
+  sfx('click');
+  if(v.kind === 'wrong_pin'){ accState('PIN이 일치하지 않습니다.', 'err'); return; }
+  if(v.kind === 'old'){
+    accState('기록관이 아직 저장 기능을 모릅니다 — Apps Script를 새 버전으로 배포했는지 확인해 주세요.', 'err');
+    return;
+  }
+  accState(cloudFailText('저장하', v), 'err');
+}
+
+function cloudLoadStart(confirmed){
+  if(cloudBusy) return;
+  var f = accForm();
+  if(!f){ sfx('click'); return; }
+  if(cloudBlocked()){
+    sfx('click');
+    accState('이 화면에서는 바깥 전송이 막혀 있어 불러올 수 없어요 — 웹 버전(nerser12.github.io/forbidden-board)에서 불러와 주세요.', 'err');
+    return;
+  }
+  var conf = document.getElementById('accConfirm');
+  if(!confirmed && cloudHasProgress()){
+    if(conf) conf.classList.add('on');
+    accState('지금 기기에 기록이 있습니다 — 아래에서 한 번 더 확인해 주세요.', 'info');
+    accReveal();
+    sfx('select');
+    return;
+  }
+  if(conf) conf.classList.remove('on');
+  cloudBusy = true;
+  cloudBusySet(true, 'load');
+  accState('저장본을 가져오는 중…', 'info');
+  cloudRequest({ action:'load', nickname:f.nick, pin:f.pin }, function(ok, data, why){
+    cloudLoadDone(ok, data, why, f.nick);
+  });
+}
+
+function cloudLoadDone(ok, data, why, nick){
+  cloudBusy = false;
+  cloudBusySet(false);
+  var v = cloudVerdict(ok, data, why);
+  var conf = document.getElementById('accConfirm');
+  if(conf) conf.classList.remove('on');
+  if(v.kind === 'not_found'){ sfx('click'); accState('등록된 닉네임이 없습니다.', 'err'); return; }
+  if(v.kind === 'wrong_pin'){ sfx('click'); accState('PIN이 일치하지 않습니다.', 'err'); return; }
+  if(v.kind === 'old'){
+    sfx('click');
+    accState('기록관이 아직 저장 기능을 모릅니다 — Apps Script를 새 버전으로 배포했는지 확인해 주세요.', 'err');
+    return;
+  }
+  if(v.kind !== 'ok'){ sfx('click'); accState(cloudFailText('불러오', v), 'err'); return; }
+  if(data && (data.saveJson === undefined || data.saveJson === null)){
+    sfx('click'); accState('저장본이 비어 있습니다 — 이 닉네임으로 한 번 저장한 뒤 불러와 주세요.', 'err');
+    return;
+  }
+  var n = cloudApply(data.saveJson);
+  if(n < 0){ sfx('click'); accState('저장본을 읽지 못했습니다 — 기록관의 저장 형식을 확인해 주세요.', 'err'); return; }
+  LS.set(CLOUD_NICK_KEY, nick);
+  LS.set(CLOUD_AT_KEY, (data && data.updatedAt) ? String(data.updatedAt) : new Date().toISOString());
+  refreshAfterCloud();
+  accState('✅ 불러오기 완료!', '');
+  toast('✅ 저장 기록을 불러왔습니다');
+  sfx('res');
+  setTimeout(function(){ if(accOpen()) closeAccount(); }, 1200);
+}
+
+function cloudUnlink(){
+  try{
+    localStorage.removeItem(CLOUD_NICK_KEY);
+    localStorage.removeItem(CLOUD_AT_KEY);
+  }catch(e){}
+  var ni = document.getElementById('accNick');
+  if(ni) ni.value = '';
+  var pi = document.getElementById('accPin');
+  if(pi) pi.value = '';
+  refreshAccountUi();
+  accState('연결을 해제했습니다. 이 기기의 진행 기록은 그대로 남아 있어요.', 'info');
+  sfx('click');
+}
+
+/* ============================================================
    21c. ADMIN INBOX — 문의함 (Google Apps Script 기록관)
    기록관 규약: GET → {ok:true, items:[{id, createdAt, category, title, body, contact, meta, status}]}
                 GET ?action=resolve&id=…&status=접수|완료 → {ok:true}
@@ -6761,6 +7389,8 @@ function boot(){
   updateSound();
   refreshAdminUi();
   renderHome();
+  refreshAccountUi();
+  accNote();
   showScreen('home');
   var lg = document.getElementById('rulesLegend');
   if(lg) lg.innerHTML = rulesLegendHtml();
