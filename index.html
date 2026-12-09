@@ -1280,6 +1280,7 @@ svg{display:block}
 #storyStage.anim .story-text{animation:storyRise .42s ease both}
 
 /* ============================================================
+   v2.3.1 — 기보사 이름 입력칸 폭 수정(저장 버튼이 줄을 다 먹던 문제) · 예시 문구에서 개인 이름 제거
    v2.3 — 성능·코드 최적화 : DOM 쓰기 캐시 · VFX 배치 읽기 · GPU 합성 애니메이션
    죽은 CSS 제거 · 오버레이 z-index 정리 (배너가 모달 위로 뜨던 문제)
    v2.2 — 1장 《오목의 숲》 스토리 확장 · 전투 후 컷신 · 중간 보스 대사
@@ -1427,8 +1428,13 @@ svg{display:block}
 /* ---------- 계정 모달 · 기보사 이름 ---------- */
 .acc-name{margin-bottom:14px;padding:11px 12px 9px;border-radius:3px;background:rgba(212,175,55,.045);box-shadow:inset 0 0 0 1px rgba(212,175,55,.16)}
 .acc-name-row{display:flex;gap:7px;align-items:stretch;margin-top:5px}
-.acc-name-row .rp-input{flex:1 1 auto;min-width:0}
-.acc-name-go{flex:0 0 auto;padding:0 13px;font-size:10.5px;letter-spacing:.06em}
+/* 입력칸이 줄 폭을 거의 다 쓰고, 저장 버튼은 글자 폭만큼만 오른쪽에 붙는다
+   — .rp-copy{width:100%} 가 뒤에서 덮어써 버튼이 줄을 다 먹던 문제 수정 (v2.3.1) */
+.acc-name-row .rp-input{flex:1 1 auto;min-width:0;width:100%}
+.acc-name-row .acc-name-go{
+  flex:0 0 auto;width:auto;min-width:0;white-space:nowrap;
+  padding:0 14px;font-size:10.5px;letter-spacing:.06em;text-indent:0;align-self:stretch;
+}
 .acc-name-hint{margin-top:5px;font-size:9.5px;line-height:1.6;color:#7d7690;word-break:keep-all}
 
 /* wide screens */
@@ -2552,7 +2558,7 @@ body.admin-on .admin-inbox{display:flex}
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.3</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.3.1</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -2832,7 +2838,7 @@ body.admin-on .admin-inbox{display:flex}
       </div>
 
       <label class="rp-label" for="accNick">닉네임<span class="rp-req">2~20자</span></label>
-      <input class="rp-input" id="accNick" type="text" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: 지후">
+      <input class="rp-input" id="accNick" type="text" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="예: 아르카">
 
       <label class="rp-label" for="accPin">PIN<span class="rp-req">숫자 4자리</span></label>
       <input class="rp-input acc-pin" id="accPin" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="4자리 숫자 PIN">
@@ -7418,7 +7424,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.3';
+var APP_VER = 'v2.3.1';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
