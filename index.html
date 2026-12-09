@@ -1340,6 +1340,77 @@ body.admin-on .admin-state{color:#ffd9a0}
 .admin-tag b{display:block;white-space:nowrap;font-weight:700}
 .admin-tag b.c{color:#ff9fae}
 .admin-orig{display:block;font-size:8.5px;line-height:1.4;color:#8f8899;opacity:.75}
+
+/* ============================================================
+   REPORT — 버그 · 문의 제보 (기록 보관소 접수)
+   ============================================================ */
+.report-sheet{max-width:480px}
+.report-body{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+.rp-lede{
+  position:relative;padding:11px 34px 11px 13px;border-radius:3px;
+  background:linear-gradient(160deg,rgba(34,28,46,.72),rgba(13,11,19,.88));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.14);border-left:2px solid var(--gold-dim);
+}
+.rp-kick{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:var(--gold-dim)}
+.rp-lede p{margin-top:6px;font-size:10.5px;line-height:1.7;color:#a9a2b5;word-break:keep-all}
+.rp-seal{
+  position:absolute;right:11px;top:10px;width:21px;height:21px;border-radius:2px;display:grid;place-items:center;
+  font-family:var(--serif);font-size:11.5px;line-height:1;color:#ffe0d2;background:rgba(163,29,50,.9);
+  box-shadow:inset 0 0 0 1px rgba(255,186,166,.55),0 0 10px rgba(163,29,50,.4);transform:rotate(-6deg);
+}
+.rp-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.rp-pill{
+  flex:1 1 auto;min-width:0;padding:9px 9px;border-radius:2px;white-space:nowrap;
+  font-family:var(--serif);font-size:11px;letter-spacing:.02em;color:#a9a2b5;
+  background:rgba(21,19,30,.82);box-shadow:inset 0 0 0 1px rgba(212,175,55,.14);
+  transition:color .15s,background .15s,box-shadow .15s;
+}
+.rp-pill.on{
+  color:#20160a;font-weight:600;
+  background:linear-gradient(180deg,var(--gold-2),#c9a534);
+  box-shadow:inset 0 0 0 1px rgba(255,241,196,.7),0 0 12px rgba(212,175,55,.22);
+}
+.rp-label{display:flex;align-items:baseline;gap:6px;margin:14px 0 5px;font-family:var(--serif);font-size:10.5px;letter-spacing:.12em;color:var(--gold-dim)}
+.rp-opt{font-family:var(--sans);font-size:9px;letter-spacing:.04em;color:#6c6679}
+.rp-req{font-family:var(--sans);font-size:9px;letter-spacing:.04em;color:#cf6b7c}
+.rp-input,.rp-area{
+  display:block;width:100%;padding:10px 11px;border-radius:2px;border:0;
+  background:rgba(10,9,15,.9);box-shadow:inset 0 0 0 1px rgba(212,175,55,.22);
+  color:var(--ivory);font-family:var(--sans);font-size:12.5px;line-height:1.6;
+}
+.rp-input::placeholder,.rp-area::placeholder{color:#5f5a6d}
+.rp-input:focus,.rp-area:focus{outline:none;box-shadow:inset 0 0 0 1px rgba(212,175,55,.62),0 0 12px rgba(212,175,55,.12)}
+.rp-area{min-height:92px;resize:vertical}
+.rp-err{min-height:15px;margin-top:4px;font-size:10px;line-height:1.5;color:var(--crimson-2);opacity:0;transition:opacity .15s}
+.rp-err.on{opacity:1}
+.rp-ctx{margin-top:16px;border-radius:3px;background:rgba(18,16,26,.74);box-shadow:inset 0 0 0 1px rgba(212,175,55,.12);overflow:hidden}
+.rp-ctx-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid rgba(212,175,55,.12);font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--gold-dim)}
+.rp-ctx-tag{font-size:8px;letter-spacing:.1em;color:#6c6679;border:1px solid rgba(212,175,55,.2);padding:1px 4px;border-radius:2px}
+.rp-ctx-list{margin:0;padding:6px 10px 8px;font-family:var(--sans)}
+.rp-ctx-list > div{display:flex;gap:8px;padding:3px 0;line-height:1.5}
+.rp-ctx-list dt{flex:0 0 60px;font-size:10px;color:#7d7788;letter-spacing:.02em}
+.rp-ctx-list dd{margin:0;flex:1;min-width:0;font-family:var(--mono);font-size:10px;color:var(--ivory-dim);word-break:break-all}
+.rp-actions{display:flex;flex-direction:column;gap:7px;margin-top:16px}
+.rp-go,.rp-copy{width:100%;padding:12px 10px;border-radius:2px;font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;text-indent:.1em;transition:transform .1s,filter .15s}
+.rp-go{color:var(--gold-2);background:linear-gradient(180deg,#3a1220,#1a0a12);box-shadow:inset 0 0 0 1px rgba(204,58,81,.6),0 0 18px rgba(163,29,50,.24)}
+.rp-copy{color:var(--ivory-dim);background:rgba(21,19,30,.72);box-shadow:inset 0 0 0 1px rgba(212,175,55,.22)}
+.rp-go:active,.rp-copy:active{transform:translateY(1px)}
+.rp-copy.done{color:var(--gold-2);box-shadow:inset 0 0 0 1px rgba(212,175,55,.55),0 0 12px rgba(212,175,55,.14)}
+.rp-note{margin-top:8px;font-size:10.5px;line-height:1.6;color:#9fd8bb;opacity:0;transition:opacity .18s;word-break:keep-all}
+.rp-note.on{opacity:1}
+.rp-note.warn{color:#e0a3ad}
+.rp-foot{margin-top:10px;font-size:9.5px;line-height:1.75;color:#7d7788;word-break:keep-all}
+.rp-foot b{color:var(--ivory-dim);font-weight:500}
+.rp-link{color:var(--gold-dim);text-decoration:underline;text-underline-offset:2px}
+.rp-fallback{display:none;width:100%;margin-top:8px;min-height:112px;padding:9px;border-radius:2px;border:0;
+  background:rgba(10,9,15,.92);box-shadow:inset 0 0 0 1px rgba(212,175,55,.28);
+  color:var(--ivory-dim);font-family:var(--mono);font-size:10px;line-height:1.6;resize:vertical}
+.rp-fallback.on{display:block}
+@media (min-width:430px){
+  .rp-actions{flex-direction:row}
+  .rp-go{flex:1.4}
+  .rp-copy{flex:1}
+}
 </style>
 </head>
 <body>
@@ -1824,10 +1895,12 @@ body.admin-on .admin-state{color:#ffd9a0}
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
+      <button class="foot-txt" id="btnReportHome" aria-label="버그 · 문의 제보">버그·문의</button>
+      <span class="sep">·</span>
       <button class="foot-txt foot-admin" id="btnAdminHome" aria-label="관리자 모드">관리자</button>
       <span class="admin-flag" id="adminFlagHome">ADMIN ON</span>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.4</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v1.5</span>
     </div>
   </div>
 </section>
@@ -1989,6 +2062,7 @@ body.admin-on .admin-state{color:#ffd9a0}
       <div class="menu-row" id="menuStory"><span>1장 스토리 다시 보기</span><span class="r">프롤로그 → 에필로그</span></div>
       <div class="menu-row" id="menuSound"><span>효과음</span><span class="r" id="menuSoundState">켜짐</span></div>
       <div class="menu-row" id="menuAdmin"><span>관리자 모드</span><span class="r" id="menuAdminState">꺼짐</span></div>
+      <div class="menu-row" id="menuReport"><span>🐛 버그 · 문의 제보</span><span class="r">제보 · 건의</span></div>
       <div class="menu-row" id="menuRestart"><span style="color:#e08a96">원정 포기하고 처음부터</span><span class="r">런 초기화</span></div>
       <div class="menu-row" id="menuHome"><span>타이틀로 돌아가기</span><span class="r">홈</span></div>
       <div class="confirm-box" id="confirmRestart">
@@ -2091,6 +2165,52 @@ body.admin-on .admin-state{color:#ffd9a0}
       <div class="rule-li"><b>SP</b><span>-45에서 +45까지 오간다. 높을수록 위력과 치명타 확률이 오르고, -45에 닿으면 심연 잠식이 발동한다.</span></div>
       <div class="rule-li"><b>쓰러짐</b><span>HP가 0이 되면 그 기물은 쓰러지고, 쓰러진 기물의 카드는 펼칠 수 없다. 판을 넘을 때 HP 35%로 다시 일어난다.</span></div>
       <div class="rule-li"><b>보호막</b><span>피해를 먼저 흡수하며, 그 턴이 끝나면 소멸한다.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ REPORT — 버그 · 문의 제보 ============ -->
+<div class="modal" id="reportModal" role="dialog" aria-label="버그 · 문의 제보">
+  <div class="modal-sheet report-sheet">
+    <div class="modal-head">
+      <span class="modal-title">버그 · 문의</span>
+      <button class="modal-close" id="reportClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body report-body">
+      <div class="rp-lede">
+        <span class="rp-kick">RECORD OFFICE · 접수</span>
+        <span class="rp-seal" aria-hidden="true">記</span>
+        <p>판에서 겪은 일을 그대로 적어 주세요. 지금 화면의 상태가 함께 첨부되어 기록관에게 전해집니다.</p>
+      </div>
+
+      <div class="rp-pills" id="reportCats" role="radiogroup" aria-label="제보 유형">
+        <button type="button" class="rp-pill on" data-cat="bug" role="radio" aria-checked="true">🐛 버그 제보</button>
+        <button type="button" class="rp-pill" data-cat="suggest" role="radio" aria-checked="false">💡 건의·밸런스</button>
+        <button type="button" class="rp-pill" data-cat="etc" role="radio" aria-checked="false">❓ 기타 문의</button>
+      </div>
+
+      <label class="rp-label" for="reportTitle">한 줄 요약<span class="rp-opt">선택</span></label>
+      <input class="rp-input" id="reportTitle" type="text" maxlength="72" autocomplete="off" spellcheck="false" placeholder="예: 2장 보스에서 턴이 넘어가지 않아요">
+
+      <label class="rp-label" for="reportBody">무슨 일이 있었나요<span class="rp-req">필수</span></label>
+      <textarea class="rp-area" id="reportBody" rows="4" maxlength="1500" placeholder="어떤 상황이었는지, 다시 겪으려면 어떻게 하면 되는지 적어 주세요."></textarea>
+      <div class="rp-err" id="reportErr" role="status" aria-live="polite"></div>
+
+      <label class="rp-label" for="reportName">닉네임 또는 연락처<span class="rp-opt">선택</span></label>
+      <input class="rp-input" id="reportName" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="답장을 받고 싶다면 적어 주세요">
+
+      <div class="rp-ctx">
+        <div class="rp-ctx-head"><span>자동 첨부</span><span class="rp-ctx-tag">READ ONLY</span></div>
+        <dl class="rp-ctx-list" id="reportCtx"></dl>
+      </div>
+
+      <div class="rp-actions">
+        <button type="button" class="rp-go" id="reportGitHub">GitHub 이슈로 보내기 <span aria-hidden="true">↗</span></button>
+        <button type="button" class="rp-copy" id="reportCopy">제보 내용 복사</button>
+      </div>
+      <div class="rp-note" id="reportNote" role="status" aria-live="polite"></div>
+      <p class="rp-foot">GitHub 계정이 없어도 됩니다 — <b>제보 내용 복사</b>로 내용을 통째로 복사해 원하는 곳에 붙여 넣으세요. 기록은 <a class="rp-link" href="https://github.com/Nerser12/forbidden-board/issues" target="_blank" rel="noopener">forbidden-board 저장소</a>에 남습니다.</p>
+      <textarea class="rp-fallback" id="reportFallback" readonly aria-label="복사할 제보 내용"></textarea>
     </div>
   </div>
 </div>
@@ -4591,6 +4711,10 @@ function wire(){
     sfx('click');
     document.getElementById('rulesModal').classList.add('open');
   });
+  document.getElementById('btnReportHome').addEventListener('click', function(){
+    sfx('click');
+    openReport();
+  });
   document.getElementById('rulesClose').addEventListener('click', function(){
     document.getElementById('rulesModal').classList.remove('open');
   });
@@ -4731,6 +4855,11 @@ function wire(){
     closeMenu();
     storyReplayChapterOne();
   });
+  document.getElementById('menuReport').addEventListener('click', function(){
+    sfx('click');
+    closeMenu();
+    openReport();
+  });
   document.getElementById('menuSound').addEventListener('click', toggleSound);
   document.getElementById('menuRestart').addEventListener('click', function(){
     document.getElementById('confirmRestart').classList.add('on');
@@ -4785,6 +4914,31 @@ function wire(){
       if(ev.key === 'Enter'){ ev.preventDefault(); tryAdminCode(); }
     });
   }
+
+  /* report — 버그 · 문의 제보 */
+  document.getElementById('reportClose').addEventListener('click', function(){ sfx('click'); closeReport(); });
+  document.getElementById('reportModal').addEventListener('click', function(ev){
+    if(ev.target === this) closeReport();
+  });
+  document.getElementById('reportCats').addEventListener('click', function(ev){
+    var t = ev.target;
+    while(t && t !== this && !(t.getAttribute && t.getAttribute('data-cat'))) t = t.parentNode;
+    if(!t || t === this) return;
+    var cat = t.getAttribute('data-cat');
+    if(!REPORT_CATS[cat]) return;
+    REPORT_CAT = cat;
+    sfx('select');
+    var pills = this.querySelectorAll('.rp-pill');
+    for(var i=0;i<pills.length;i++){
+      var on = pills[i].getAttribute('data-cat') === cat;
+      if(on) pills[i].classList.add('on'); else pills[i].classList.remove('on');
+      pills[i].setAttribute('aria-checked', on ? 'true' : 'false');
+    }
+    reportNote('');
+  });
+  document.getElementById('reportBody').addEventListener('input', function(){ reportError(''); });
+  document.getElementById('reportGitHub').addEventListener('click', function(){ sfx('click'); sendReportToGitHub(); });
+  document.getElementById('reportCopy').addEventListener('click', function(){ sfx('click'); copyReport(); });
 
   /* story cutscene */
   var storyModal = document.getElementById('storyModal');
@@ -5024,7 +5178,225 @@ function storyReplayChapterOne(){
 }
 
 /* ============================================================
-   21. BOOT
+   21. REPORT — 버그 · 문의 제보
+   ============================================================ */
+var APP_VER = 'v1.5';
+var REPORT_URL = 'https://github.com/Nerser12/forbidden-board';
+var REPORT_CAT = 'bug';
+var REPORT_CATS = {
+  bug:     { label:'버그 제보',   emoji:'🐛', kind:'버그' },
+  suggest: { label:'건의·밸런스', emoji:'💡', kind:'건의' },
+  etc:     { label:'기타 문의',   emoji:'❓', kind:'문의' }
+};
+
+function rpEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){
+    return ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' })[c];
+  });
+}
+
+function reportScreenLabel(){
+  var m = { home:'타이틀', chapters:'장 선택', battle:'전투', reward:'보상', result:'결과' };
+  return m[state.screen] || (state.screen ? String(state.screen) : '—');
+}
+
+function reportEnvLabel(){
+  var ua = '';
+  try{ ua = navigator.userAgent || ''; }catch(e){ ua = ''; }
+  var os = '기타';
+  if(/Android/i.test(ua)) os = 'Android';
+  else if(/iPhone|iPad|iPod/i.test(ua)) os = 'iOS';
+  else if(/Windows/i.test(ua)) os = 'Windows';
+  else if(/Mac OS X|Macintosh/i.test(ua)) os = 'macOS';
+  else if(/Linux/i.test(ua)) os = 'Linux';
+  var br = '브라우저';
+  var m = ua.match(/Chrome\/(\d+)/);
+  if(m) br = 'Chrome ' + m[1];
+  else if((m = ua.match(/Firefox\/(\d+)/))) br = 'Firefox ' + m[1];
+  else if((m = ua.match(/Version\/(\d+)[\d.]* Safari/))) br = 'Safari ' + m[1];
+  else if(/Safari/.test(ua)) br = 'Safari';
+  var shell = /Pickle/i.test(ua) ? 'Pickle 앱' : '웹';
+  return os + ' · ' + br + ' · ' + shell;
+}
+
+/* 자동 첨부되는 진단 정보 — 화면을 열 때마다 다시 읽는다 */
+function reportContextRows(){
+  var rows = [];
+  rows.push(['버전', APP_VER]);
+  rows.push(['현재 화면', reportScreenLabel()]);
+  var prog = '—';
+  if(state.screen === 'battle' || state.screen === 'reward' || state.screen === 'result'){
+    var ch = chapterByNo(state.chapter);
+    prog = (ch ? chapterLabel(ch) : state.chapter + '장') + ' · 스테이지 ' + state.stage + ' · 턴 ' + state.turn;
+  }
+  rows.push(['진행', prog]);
+  rows.push(['관리자 모드', adminOn() ? '켜짐 (GM)' : '꺼짐']);
+  rows.push(['화면 해상도', (window.innerWidth || 0) + '×' + (window.innerHeight || 0) +
+    ' · DPR ' + (Math.round((window.devicePixelRatio || 1) * 100) / 100)]);
+  rows.push(['실행 환경', reportEnvLabel()]);
+  return rows;
+}
+
+function renderReportContext(){
+  var box = document.getElementById('reportCtx');
+  if(!box) return;
+  var rows = reportContextRows();
+  var html = '';
+  for(var i=0;i<rows.length;i++){
+    html += '<div><dt>' + rpEsc(rows[i][0]) + '</dt><dd>' + rpEsc(rows[i][1]) + '</dd></div>';
+  }
+  box.innerHTML = html;
+}
+
+function reportField(id){
+  var el = document.getElementById(id);
+  return el ? String(el.value || '').trim() : '';
+}
+
+function reportError(msg){
+  var el = document.getElementById('reportErr');
+  if(!el) return;
+  el.textContent = msg || '';
+  if(msg) el.classList.add('on'); else el.classList.remove('on');
+}
+
+function reportNote(msg, warn){
+  var el = document.getElementById('reportNote');
+  if(!el) return;
+  el.textContent = msg || '';
+  if(msg) el.classList.add('on'); else el.classList.remove('on');
+  if(warn) el.classList.add('warn'); else el.classList.remove('warn');
+}
+
+function buildReport(){
+  var cat = REPORT_CATS[REPORT_CAT] || REPORT_CATS.bug;
+  var title = reportField('reportTitle');
+  var body = reportField('reportBody');
+  var who = reportField('reportName');
+  var rows = reportContextRows();
+  var firstLine = (body.split(/\n/)[0] || '').trim();
+  var headline = title || (firstLine.length > 48 ? firstLine.slice(0, 48) + '…' : firstLine) || (cat.kind + ' 제보');
+  var ctx = '';
+  for(var i=0;i<rows.length;i++) ctx += '- ' + rows[i][0] + ': ' + rows[i][1] + '\n';
+  var text =
+    '### ' + cat.emoji + ' ' + cat.label + '\n\n' +
+    '**요약**\n' + (title || '(작성하지 않음)') + '\n\n' +
+    '**상황 설명**\n' + body + '\n\n' +
+    '**자동 수집 정보**\n' + ctx +
+    '\n**제보자**\n' + (who || '익명 (닉네임 미기재)') + '\n';
+  return {
+    cat: cat, title: title, body: body, who: who, headline: headline, text: text,
+    issueTitle: '[' + cat.emoji + ' ' + cat.kind + '] ' + headline
+  };
+}
+
+function reportIssueUrl(r){
+  return REPORT_URL + '/issues/new?title=' + encodeURIComponent(r.issueTitle) +
+    '&body=' + encodeURIComponent(r.text);
+}
+
+function rpLegacyCopy(text){
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  var ok = false;
+  try{
+    ta.select();
+    if(ta.setSelectionRange) ta.setSelectionRange(0, ta.value.length);
+    ok = document.execCommand('copy');
+  }catch(e){ ok = false; }
+  if(ta.parentNode) ta.parentNode.removeChild(ta);
+  return !!ok;
+}
+
+function rpCopy(text, done){
+  var clip = null;
+  try{ clip = navigator.clipboard; }catch(e){ clip = null; }
+  if(clip && clip.writeText){
+    var settled = false;
+    var finish = function(ok){ if(settled) return; settled = true; done(ok); };
+    try{
+      clip.writeText(text).then(function(){ finish(true); }, function(){ finish(rpLegacyCopy(text)); });
+    }catch(e){ finish(rpLegacyCopy(text)); }
+    setTimeout(function(){ if(!settled) finish(rpLegacyCopy(text)); }, 1200);
+    return;
+  }
+  done(rpLegacyCopy(text));
+}
+
+function rpShowFallback(text){
+  var ta = document.getElementById('reportFallback');
+  if(!ta) return;
+  ta.value = text;
+  ta.classList.add('on');
+  try{ ta.focus(); if(ta.select) ta.select(); }catch(e){}
+}
+
+function openReport(){
+  renderReportContext();
+  reportError('');
+  reportNote('');
+  var ta = document.getElementById('reportFallback');
+  if(ta) ta.classList.remove('on');
+  var btn = document.getElementById('reportCopy');
+  if(btn){ btn.classList.remove('done'); btn.textContent = '제보 내용 복사'; }
+  document.getElementById('reportModal').classList.add('open');
+}
+
+function closeReport(){
+  document.getElementById('reportModal').classList.remove('open');
+}
+
+function sendReportToGitHub(){
+  var r = buildReport();
+  if(!r.body){ reportError('내용을 간단히 입력해 주세요.'); return; }
+  reportError('');
+  renderReportContext();
+  var url = reportIssueUrl(r);
+  /* '_blank' + noopener 기능은 Chrome에서 null을 돌려주어 막힘과 구별할 수 없다.
+     새 탭으로 열고 opener만 끊어 같은 격리를 지키면서 결과를 확인한다. */
+  var win = null;
+  try{ win = window.open(url, '_blank'); }catch(e){ win = null; }
+  if(win){
+    try{ win.opener = null; }catch(e){}
+    reportNote('새 탭에서 GitHub 이슈 작성 화면을 열었습니다. 내용을 확인한 뒤 ‘Submit new issue’를 누르면 접수됩니다.');
+    return;
+  }
+  /* 새 창이 막힌 환경 — 주소와 내용을 복사해 두고 직접 열 수 있게 한다 */
+  var payload = url + '\n\n' + r.text;
+  rpShowFallback(payload);
+  rpCopy(payload, function(ok){
+    if(ok) reportNote('이 화면에서는 새 탭이 막혀 있어요. 주소와 제보 내용을 복사해 두었으니 브라우저 주소창에 붙여 넣어 주세요.', true);
+    else reportNote('이 화면에서는 새 탭이 막혀 있어요. 아래 주소를 브라우저에 열고 내용을 붙여 넣어 주세요.', true);
+  });
+}
+
+function copyReport(){
+  var r = buildReport();
+  if(!r.body){ reportError('내용을 간단히 입력해 주세요.'); return; }
+  reportError('');
+  renderReportContext();
+  var btn = document.getElementById('reportCopy');
+  rpCopy(r.text, function(ok){
+    if(ok){
+      if(btn){ btn.textContent = '✓ 복사되었습니다!'; btn.classList.add('done'); }
+      reportNote('복사되었습니다! 붙여 넣을 곳에 그대로 넣으면 됩니다.');
+      setTimeout(function(){
+        if(btn){ btn.textContent = '제보 내용 복사'; btn.classList.remove('done'); }
+      }, 2600);
+    } else {
+      rpShowFallback(r.text);
+      reportNote('이 브라우저에서는 자동 복사가 막혔어요. 아래 내용을 길게 눌러 복사해 주세요.', true);
+    }
+  });
+}
+
+/* ============================================================
+   22. BOOT
    ============================================================ */
 function boot(){
   wire();
