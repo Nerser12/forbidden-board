@@ -1392,6 +1392,7 @@ body.admin-on .admin-state{color:#ffd9a0}
 .rp-ctx-list dd{margin:0;flex:1;min-width:0;font-family:var(--mono);font-size:10px;color:var(--ivory-dim);word-break:break-all}
 .rp-actions{display:flex;flex-direction:column;gap:7px;margin-top:16px}
 .rp-go,.rp-copy{width:100%;padding:12px 10px;border-radius:2px;font-family:var(--serif);font-size:12.5px;letter-spacing:.1em;text-indent:.1em;transition:transform .1s,filter .15s}
+.rp-go{display:flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;text-align:center}
 .rp-go{color:#ffeab4;font-weight:600;background:linear-gradient(180deg,#3a1220,#1a0a12);box-shadow:inset 0 0 0 1px rgba(204,58,81,.6),0 0 18px rgba(163,29,50,.24);text-shadow:0 0 10px rgba(212,175,55,.28)}
 .rp-copy{color:var(--ivory-dim);background:rgba(21,19,30,.72);box-shadow:inset 0 0 0 1px rgba(212,175,55,.22)}
 .rp-go:active,.rp-copy:active{transform:translateY(1px)}
@@ -1404,7 +1405,8 @@ body.admin-on .admin-state{color:#ffd9a0}
 .rp-link{color:var(--gold-dim);text-decoration:underline;text-underline-offset:2px}
 .rp-fallback{display:none;width:100%;margin-top:8px;min-height:112px;padding:9px;border-radius:2px;border:0;
   background:rgba(10,9,15,.92);box-shadow:inset 0 0 0 1px rgba(212,175,55,.28);
-  color:var(--ivory-dim);font-family:var(--mono);font-size:10px;line-height:1.6;resize:vertical}
+  color:var(--ivory-dim);font-family:var(--mono);font-size:10px;line-height:1.6;resize:vertical;
+  -webkit-user-select:text;user-select:text}
 .rp-fallback.on{display:block}
 @media (min-width:430px){
   .rp-actions{flex-direction:row}
@@ -2205,7 +2207,7 @@ body.admin-on .admin-state{color:#ffd9a0}
       </div>
 
       <div class="rp-actions">
-        <button type="button" class="rp-go" id="reportGitHub">GitHub 이슈로 보내기 <span aria-hidden="true">↗</span></button>
+        <a class="rp-go" id="reportGitHub" href="https://github.com/Nerser12/forbidden-board/issues/new" target="_blank" rel="noopener">GitHub 이슈로 보내기 <span aria-hidden="true">↗</span></a>
         <button type="button" class="rp-copy" id="reportCopy">제보 내용 복사</button>
       </div>
       <div class="rp-note" id="reportNote" role="status" aria-live="polite"></div>
@@ -4935,9 +4937,14 @@ function wire(){
       pills[i].setAttribute('aria-checked', on ? 'true' : 'false');
     }
     reportNote('');
+    syncReportLink();
   });
-  document.getElementById('reportBody').addEventListener('input', function(){ reportError(''); });
-  document.getElementById('reportGitHub').addEventListener('click', function(){ sfx('click'); sendReportToGitHub(); });
+  document.getElementById('reportBody').addEventListener('input', function(){ reportError(''); syncReportLink(); });
+  var rTitle = document.getElementById('reportTitle');
+  if(rTitle) rTitle.addEventListener('input', syncReportLink);
+  var rName = document.getElementById('reportName');
+  if(rName) rName.addEventListener('input', syncReportLink);
+  document.getElementById('reportGitHub').addEventListener('click', function(ev){ sfx('click'); sendReportToGitHub(ev); });
   document.getElementById('reportCopy').addEventListener('click', function(){ sfx('click'); copyReport(); });
 
   /* story cutscene */
@@ -5295,6 +5302,14 @@ function reportIssueUrl(r){
     '&body=' + encodeURIComponent(r.text);
 }
 
+/* 주소를 새 탭 링크(a href)로 유지한다 — 미니앱에서는 <a href> 만이 밖으로 나간다 */
+function syncReportLink(){
+  var a = document.getElementById('reportGitHub');
+  if(!a) return;
+  var r = buildReport();
+  a.setAttribute('href', r.body ? reportIssueUrl(r) : (REPORT_URL + '/issues/new'));
+}
+
 function rpLegacyCopy(text){
   var ta = document.createElement('textarea');
   ta.value = text;
@@ -5328,16 +5343,22 @@ function rpCopy(text, done){
   done(rpLegacyCopy(text));
 }
 
-function rpShowFallback(text){
+function rpHasClipboardApi(){
+  try{ return !!(navigator.clipboard && navigator.clipboard.writeText); }catch(e){ return false; }
+}
+
+function rpShowFallback(text, quiet){
   var ta = document.getElementById('reportFallback');
   if(!ta) return;
   ta.value = text;
   ta.classList.add('on');
+  if(quiet) return;
   try{ ta.focus(); if(ta.select) ta.select(); }catch(e){}
 }
 
 function openReport(){
   renderReportContext();
+  syncReportLink();
   reportError('');
   reportNote('');
   var ta = document.getElementById('reportFallback');
@@ -5351,28 +5372,17 @@ function closeReport(){
   document.getElementById('reportModal').classList.remove('open');
 }
 
-function sendReportToGitHub(){
+function sendReportToGitHub(ev){
   var r = buildReport();
-  if(!r.body){ reportError('내용을 간단히 입력해 주세요.'); return; }
-  reportError('');
-  renderReportContext();
-  var url = reportIssueUrl(r);
-  /* '_blank' + noopener 기능은 Chrome에서 null을 돌려주어 막힘과 구별할 수 없다.
-     새 탭으로 열고 opener만 끊어 같은 격리를 지키면서 결과를 확인한다. */
-  var win = null;
-  try{ win = window.open(url, '_blank'); }catch(e){ win = null; }
-  if(win){
-    try{ win.opener = null; }catch(e){}
-    reportNote('새 탭에서 GitHub 이슈 작성 화면을 열었습니다. 내용을 확인한 뒤 ‘Submit new issue’를 누르면 접수됩니다.');
+  if(!r.body){
+    if(ev && ev.preventDefault) ev.preventDefault();
+    reportError('내용을 간단히 입력해 주세요.');
     return;
   }
-  /* 새 창이 막힌 환경 — 주소와 내용을 복사해 두고 직접 열 수 있게 한다 */
-  var payload = url + '\n\n' + r.text;
-  rpShowFallback(payload);
-  rpCopy(payload, function(ok){
-    if(ok) reportNote('이 화면에서는 새 탭이 막혀 있어요. 주소와 제보 내용을 복사해 두었으니 브라우저 주소창에 붙여 넣어 주세요.', true);
-    else reportNote('이 화면에서는 새 탭이 막혀 있어요. 아래 주소를 브라우저에 열고 내용을 붙여 넣어 주세요.', true);
-  });
+  reportError('');
+  renderReportContext();
+  syncReportLink();
+  reportNote('GitHub 이슈 작성 화면이 열렸습니다. 내용이 채워지지 않았다면 ‘제보 내용 복사’로 붙여 넣으세요.');
 }
 
 function copyReport(){
@@ -5384,7 +5394,13 @@ function copyReport(){
   rpCopy(r.text, function(ok){
     if(ok){
       if(btn){ btn.textContent = '✓ 복사되었습니다!'; btn.classList.add('done'); }
-      reportNote('복사되었습니다! 붙여 넣을 곳에 그대로 넣으면 됩니다.');
+      if(rpHasClipboardApi()){
+        reportNote('복사되었습니다! 붙여 넣을 곳에 그대로 넣으면 됩니다.');
+      } else {
+        /* 미니앱 화면처럼 클립보드 API가 없는 곳 — 보이는 글자로도 남겨 둔다 */
+        rpShowFallback(r.text, true);
+        reportNote('복사되었습니다! 붙여 넣기가 안 되면 아래 내용을 길게 눌러 복사해 주세요.');
+      }
       setTimeout(function(){
         if(btn){ btn.textContent = '제보 내용 복사'; btn.classList.remove('done'); }
       }, 2600);
