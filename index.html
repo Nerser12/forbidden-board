@@ -10,6 +10,7 @@
    《금단의 반상: 오목의 숲》 — deckbuilding card battle
    v2.7.1 — 성능·렌더·코드 정리 (칸 단위 렌더 · 비활성 화면 모션 정지 · i18n 관찰 축소)
    v2.8   — 도감·업적 보상(칭호 · 카드 테두리 테마) · 전투 편의성(1x/2x 배속 · 덱 확인 · 전투 기록)
+   v2.8.1 — 카드 테두리 해금 조건 상향 · 2배속은 장을 한 번 클리어한 뒤에만
    obsidian / slate / velvet crimson / tarnished gold / bone ivory
    ============================================================ */
 :root{
@@ -2247,6 +2248,8 @@ body:not(.theme-default) .card::after{background-image:
 .hh-tools{display:flex;align-items:center;gap:5px;flex:0 0 auto}
 .spd-btn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.02em;color:var(--muted); padding:3px 6px;border-radius:2px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
 .spd-btn.on{color:#1a1408;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:inset 0 0 0 1px rgba(242,223,155,.8)}
+/* v2.8.1 — 아직 클리어하지 않은 장에서는 잠긴 채로 보인다 */
+.spd-btn.lock{color:rgba(139,133,153,.8);opacity:.7;cursor:default;background:rgba(255,255,255,.02);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
 .spd-btn:active{transform:translateY(1px)}
 .hud-btn{width:22px;height:20px;display:grid;place-items:center;font-size:11px;line-height:1;border-radius:2px; background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
 .hud-btn:active{background:rgba(212,175,55,.16)}
@@ -2356,7 +2359,7 @@ body:not(.theme-default) .card::after{background-image:
       <span class="sep">·</span>
       <button class="foot-txt" id="btnSettingsHome" aria-label="설정">⚙️ 설정</button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.8</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.8.1</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -2661,7 +2664,7 @@ body:not(.theme-default) .card::after{background-image:
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <button type="button" class="set-row set-row-info" id="setGameInfo" role="button" tabindex="0" aria-haspopup="dialog" aria-label="게임 정보 · 개인정보 처리방침 보기">
-        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.8 · 개인정보 처리방침 보기</span></span>
+        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.8.1 · 개인정보 처리방침 보기</span></span>
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <p class="set-foot">언어 · 배경 음악 · 효과음 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.</p>
@@ -3572,7 +3575,7 @@ var I18N_V26 = {
     'Language, music and sound settings are saved on this device and kept the next time you open it.',
   '언어 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.':
     'Language settings are saved on this device and kept the next time you open it.',
-  '버전 v2.8 · 개인정보 처리방침 보기': 'v2.8 · View Privacy Policy',
+  '버전 v2.8.1 · 개인정보 처리방침 보기': 'v2.8.1 · View Privacy Policy',
   '탭하여 건너뛰기': 'Tap to skip',
   '보스 출현': 'BOSS ENCOUNTER',
   '중간 보스 출현': 'MID BOSS ENCOUNTER',
@@ -6048,7 +6051,7 @@ function startBattleNow(){
 
   showScreen('battle');
   blogClear();
-  if(spdLevel() === 2) applySpeedClass();
+  refreshBattleQoL();   /* v2.8.1 — 장이 바뀌면 유효 배속과 잠금 표시도 함께 바뀐다 */
   blogPush(vL('전투 시작 — ' + state.stage + ' / ' + stageCount(state.chapter) + '판',
     'Battle start — stage ' + state.stage + ' of ' + stageCount(state.chapter)), 'start');
   state.tutorMuted = false;
@@ -6084,6 +6087,7 @@ function showReward(){
 /* ---------- 0장 완주 — 무너진 성을 빠져나와 1장으로 ---------- */
 function showChapter0End(){
   LS.set('fb_ch0_clear', '1');
+  markChapterCleared(0);
   achvUnlock('tut_clear');
   var nm = pName() || '기보사';
   var turns = state.run.turns + state.turn;
@@ -6221,6 +6225,9 @@ function showResult(win){
   var tut = (state.chapter === 0);
   var maxSt = stageCount(state.chapter);
   /* v2.7 — 1장 완주 · 무결점 · 압도적 승리 */
+  if(win && !tut){
+    markChapterCleared(state.chapter);
+  }
   if(win && !tut && state.chapter === 1){
     achvUnlock('ch1_clear');
     var snap = state.run.winSnap || null;
@@ -8003,16 +8010,19 @@ var THEMES = [
   { id:'default', ko:'기본 흑요석', en:'Obsidian Default',
     dk:'기본 카드 테두리 — 처음부터 주어진다.', de:'Default card frame — yours from the start.',
     need:function(){ return true; } },
+  /* v2.8.1 — 너무 쉽게 열리던 세 테두리를 업적·도감의 묵직한 목표로 올렸다 */
   { id:'gold',    ko:'금빛 왕관', en:'Golden Crown',
-    dk:'1장 《오목의 숲》을 클리어한다.', de:'Clear Chapter 1 — Forest of Omok.',
-    need:function(){ return achvHas('ch1_clear'); } },
+    dk:'아무도 쓰러지지 않고 1장을 클리어하거나, 전원 생존 · 평균 HP 80% 이상으로 보스를 꺾는다.',
+    de:'Clear Chapter 1 with no piece fallen, or beat the boss with every piece alive and average HP at 80% or more.',
+    need:function(){ return achvHas('ch1_nodeath') || achvHas('boss_healthy'); } },
   { id:'abyss',   ko:'심연의 자수정', en:'Abyssal Amethyst',
-    dk:'심연 잠식 상태로 승리하거나, 업적을 4개 이상 해금한다.',
-    de:'Win under Abyssal Corrosion, or unlock 4 or more achievements.',
-    need:function(){ return achvHas('win_corrupted') || achvCount() >= 4; } },
+    dk:'심연 잠식 상태로 승리하고, 업적을 8개 이상 해금한다.',
+    de:'Win under Abyssal Corrosion and unlock 8 or more achievements.',
+    need:function(){ return achvHas('win_corrupted') && achvCount() >= 8; } },
   { id:'silver',  ko:'백은 성좌', en:'Silver Constellation',
-    dk:'도감 50% 이상 또는 업적 8개 이상.', de:'Codex 50% or more, or 8 or more achievements.',
-    need:function(){ return codexPct() >= 50 || achvCount() >= 8; } }
+    dk:'도감 85% 이상을 채우고, 업적을 10개 이상 해금한다.',
+    de:'Complete 85% or more of the codex and unlock 10 or more achievements.',
+    need:function(){ return codexPct() >= 85 && achvCount() >= 10; } }
 ];
 
 var TITLE_BY_ID = {}, THEME_BY_ID = {}, THEME_CLASSES = ['theme-default','theme-gold','theme-abyss','theme-silver'];
@@ -8087,6 +8097,8 @@ function equipTheme(id){
 
 /* 보상 · 꾸미기 탭 — 칭호 8종 · 카드 테두리 4종, 잠긴 것은 조건을 그대로 보여 준다 */
 function renderAchvRewards(body){
+  /* v2.8.1 — 조건이 올라간 뒤에도 저장값이 남아 있지 않도록 그릴 때마다 검증한다 */
+  validateDecor(); applyDecor();
   var curT = equippedTitle().id, curH = equippedTheme().id;
   var nT = TITLES.filter(itemUnlocked).length, nH = THEMES.filter(itemUnlocked).length;
   var html = '<div class="rw-lede">' + vL('업적과 도감으로 열리는 보상입니다. 해금한 칭호와 카드 테두리는 한 번 눌러 장착하고, 계정 저장본에도 함께 담깁니다.',
@@ -8124,9 +8136,56 @@ function renderAchvRewards(body){
 
 /* ============================================================
    15e. v2.8 — 전투 편의성 (1x/2x 배속 · 덱 확인 · 전투 기록)
+   v2.8.1 — 2배속은 그 장을 한 번 이상 클리어한 뒤에만 (장별 독립)
    ============================================================ */
+/* 장별 클리어 기록 — fb_cleared_ch 에 "0,1" 처럼 남긴다.
+   v2.8 이전 기록(0장 fb_ch0_clear · 1장 업적 ch1_clear)은 그대로 이어받는다. */
+var CLEARED_CH_KEY = 'fb_cleared_ch';
+function clearedChMap(){
+  var out = {}, s = String(LS.get(CLEARED_CH_KEY, '') || '');
+  s.split(',').forEach(function(t){
+    var n = parseInt(t, 10);
+    if(!isNaN(n)) out[n] = 1;
+  });
+  if(!out[0] && LS.get('fb_ch0_clear', '') === '1') out[0] = 1;
+  if(!out[1] && achvHas('ch1_clear')) out[1] = 1;
+  /* 완주 횟수는 1장만 센다 — 1회 이상이면 1장은 이미 깼던 셈 */
+  if(!out[1] && (parseInt(LS.get('fb_clears', '0'), 10) || 0) > 0) out[1] = 1;
+  return out;
+}
+function clearedChList(){
+  var m = clearedChMap(), arr = [];
+  for(var k in m){ if(m[k]) arr.push(parseInt(k, 10)); }
+  arr.sort(function(a, b){ return a - b; });
+  return arr;
+}
+function isChapterCleared(n){
+  if(n === undefined || n === null || n === '') return false;
+  return !!clearedChMap()[n];
+}
+function markChapterCleared(n){
+  if(n === undefined || n === null || n === '') return;
+  var m = clearedChMap();
+  m[n] = 1;
+  var arr = [];
+  for(var k in m){ if(m[k]) arr.push(parseInt(k, 10)); }
+  arr.sort(function(a, b){ return a - b; });
+  LS.set(CLEARED_CH_KEY, arr.join(','));
+}
+/* 부팅 때 옛 기록을 새 키로 옮겨 둔다 — 구름 저장본에도 함께 담기도록 */
+function migrateClearedChapters(){
+  var arr = clearedChList();
+  if(!arr.length) return;
+  var now = arr.join(',');
+  if(LS.get(CLEARED_CH_KEY, '') !== now) LS.set(CLEARED_CH_KEY, now);
+}
+
 var SPEED_KEY = 'fb_speed';
-function spdLevel(){ return LS.get(SPEED_KEY, '1') === '2' ? 2 : 1; }
+function savedSpeed(){ return LS.get(SPEED_KEY, '1') === '2' ? 2 : 1; }
+/* 그 장을 한 번이라도 클리어했는가 — 2배속 해금 조건 */
+function speedUnlocked(){ return isChapterCleared(state && state.chapter); }
+/* 실제 적용 배속: 장이 열려 있고 저장값이 2x 일 때만 2 (저장값 자체는 건드리지 않는다) */
+function spdLevel(){ return (speedUnlocked() && savedSpeed() === 2) ? 2 : 1; }
 /* 전투 연출·대기의 모든 시간은 이 한 곳을 지난다 — 2x 면 절반 */
 function waitMs(ms){ return spdLevel() === 2 ? Math.max(0, Math.round(ms / 2)) : ms; }
 
@@ -8141,12 +8200,18 @@ function spdAnims(el){
 
 function setSpeed(v){
   LS.set(SPEED_KEY, v === 2 ? '2' : '1');
-  applySpeedClass();
   refreshBattleQoL();
   sfx('click');
   toast(vL('전투 배속 ' + spdLevel() + '배', 'Battle speed ×' + spdLevel()));
 }
-function toggleSpeed(){ setSpeed(spdLevel() === 2 ? 1 : 2); }
+function toggleSpeed(){
+  if(!speedUnlocked()){
+    toast(vL('이 장을 한 번 클리어하면 2배속이 열립니다', 'Clear this chapter once to unlock ×2 speed'));
+    sfx('click');
+    return;
+  }
+  setSpeed(spdLevel() === 2 ? 1 : 2);
+}
 /* #app 안에서 이미 돌고 있는 연출도 배속에 맞춘다 (보스 컷인 · 배너 등) */
 function applySpeedClass(){
   var app = document.getElementById('app');
@@ -8157,13 +8222,23 @@ function applySpeedClass(){
 
 /* HUD 상태(배속 · 더미 숫자 · 버튼 라벨)를 한 번에 맞춘다 */
 function refreshBattleQoL(){
+  /* 버튼 라벨과 연출 클래스가 늘 같은 배속을 가리키도록 여기서 함께 맞춘다 */
+  applySpeedClass();
   var b = document.getElementById('btnSpeed');
   if(b){
-    var s2 = (spdLevel() === 2);
-    b.textContent = s2 ? '2x' : '1x';
+    var un = speedUnlocked(), s2 = un && (spdLevel() === 2);
+    b.textContent = un ? (s2 ? '2x' : '1x') : '🔒 1x';
     b.classList.toggle('on', s2);
+    b.classList.toggle('lock', !un);
     b.setAttribute('aria-pressed', s2 ? 'true' : 'false');
-    b.setAttribute('aria-label', vL('전투 배속 ' + spdLevel() + '배', 'Battle speed ×' + spdLevel()));
+    if(un){
+      b.removeAttribute('aria-disabled');
+      b.setAttribute('aria-label', vL('전투 배속 ' + spdLevel() + '배', 'Battle speed ×' + spdLevel()));
+    } else {
+      b.setAttribute('aria-disabled', 'true');
+      b.setAttribute('aria-label', vL('전투 배속 잠김 — 이 장을 한 번 클리어하면 2배속이 열립니다',
+        'Battle speed locked — clear this chapter once to unlock ×2'));
+    }
   }
   setText(document.getElementById('drawN'), (state.draw || []).length);
   setText(document.getElementById('discN'), (state.discard || []).length);
@@ -9856,7 +9931,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.8';
+var APP_VER = 'v2.8.1';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
@@ -10928,6 +11003,7 @@ function boot(){
   renderHome();
   refreshAccountUi();
   refreshPlayerName();
+  migrateClearedChapters();
   validateDecor();
   applyDecor();
   if(typeof applySpeedClass === 'function') applySpeedClass();
