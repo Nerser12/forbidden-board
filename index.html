@@ -1628,6 +1628,140 @@ svg{display:block}
 .btn.danger{color:#f0d3ce}
 .menu-row.danger > span:first-child{color:#e08a96}
 /* ============================================================
+   BOSS ENTRANCE CUT-IN (v2.6) — 중간 보스 · 보스 등장 연출 (약 1.6초)
+   ============================================================ */
+#bossIntroOverlay{
+  position:fixed;inset:0;z-index:95;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+  opacity:0;pointer-events:none;transition:opacity .2s ease;
+  background-color:#07060b;
+  background-image:
+    radial-gradient(ellipse 66% 40% at 50% 48%,rgba(150,24,44,.52),rgba(70,12,24,.34) 46%,transparent 74%),
+    radial-gradient(ellipse 120% 78% at 50% 50%,rgba(30,8,15,.72),rgba(5,4,9,.96) 72%),
+    linear-gradient(180deg,rgba(7,6,11,.97),rgba(10,6,16,.97) 46%,rgba(4,3,8,.97));
+  overflow:hidden;contain:layout style;
+  -webkit-user-select:none;user-select:none;cursor:pointer;
+}
+#bossIntroOverlay.open{opacity:1;pointer-events:auto}
+#bossIntroOverlay.out{opacity:0}
+#bossIntroOverlay::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.2;
+  background-image:repeating-linear-gradient(180deg,rgba(235,228,214,.16) 0 1px,transparent 1px 3px);
+}
+#bossIntroOverlay::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(ellipse 74% 44% at 50% 50%,rgba(204,58,81,.5),transparent 72%);
+}
+#bossIntroOverlay.open::after{animation:biFlash .78s ease-out both}
+
+.bi-bar{
+  position:relative;z-index:3;flex:0 0 auto;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  padding:10px 12px;
+  background:repeating-linear-gradient(135deg,#8c1a2b 0 12px,#0b0a10 12px 24px);
+  box-shadow:0 0 26px rgba(163,29,50,.45),inset 0 0 0 1px rgba(212,175,55,.34);
+  will-change:transform;
+}
+.bi-bar.top{padding-top:calc(10px + env(safe-area-inset-top))}
+.bi-bar.bot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+#bossIntroOverlay.open .bi-bar.top{animation:biBarTop .34s cubic-bezier(.2,.9,.25,1) both}
+#bossIntroOverlay.open .bi-bar.bot{animation:biBarBot .34s cubic-bezier(.2,.9,.25,1) both}
+.bi-plate{
+  display:inline-flex;align-items:center;gap:7px;max-width:100%;
+  padding:5px 13px;border-radius:2px;
+  font-family:var(--serif);font-size:clamp(10px,2.7vw,13px);letter-spacing:.26em;text-transform:uppercase;
+  color:var(--gold-2);background:linear-gradient(180deg,#1a0d13,#0a070b);
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.5),0 2px 12px rgba(0,0,0,.6);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.bi-plate b{color:var(--crimson-2);font-size:1.05em;letter-spacing:0}
+.bi-plate.alt{color:rgba(235,228,214,.62);letter-spacing:.24em;
+  background:linear-gradient(180deg,rgba(20,12,18,.9),rgba(8,6,10,.9));box-shadow:inset 0 0 0 1px rgba(212,175,55,.28)}
+
+.bi-stage{
+  position:relative;z-index:2;flex:1 1 auto;width:100%;max-width:520px;min-height:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  padding:6px 18px;text-align:center;
+}
+.bi-rays{
+  position:absolute;left:50%;top:50%;width:min(186vw,760px);aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%);opacity:.5;pointer-events:none;
+  background:conic-gradient(from 0deg,rgba(232,196,96,.26) 0 3deg,transparent 3deg 20deg);
+  -webkit-mask-image:radial-gradient(circle,#000 8%,rgba(0,0,0,.55) 46%,transparent 74%);
+  mask-image:radial-gradient(circle,#000 8%,rgba(0,0,0,.55) 46%,transparent 74%);
+}
+#bossIntroOverlay.open .bi-rays{animation:biSpin 18s linear infinite}
+.bi-ring{
+  position:absolute;left:50%;top:50%;width:min(94vw,400px);aspect-ratio:1;border-radius:50%;
+  transform:translate(-50%,-50%);pointer-events:none;
+  border:1px solid rgba(212,175,55,.6);
+  box-shadow:inset 0 0 64px rgba(163,29,50,.62),inset 0 0 12px rgba(212,175,55,.22),0 0 40px rgba(163,29,50,.34);
+}
+#bossIntroOverlay.open .bi-ring{animation:biRing .9s cubic-bezier(.2,.9,.3,1) both}
+.bi-emblem{
+  position:relative;z-index:2;width:min(54vw,210px);aspect-ratio:1;display:grid;place-items:center;
+  filter:drop-shadow(0 10px 26px rgba(0,0,0,.72));
+}
+.bi-emblem svg{width:100%;height:100%;overflow:visible}
+#bossIntroOverlay.open .bi-emblem{animation:biZoom .66s cubic-bezier(.16,.9,.24,1) both}
+.bi-name{
+  position:relative;z-index:2;margin-top:2px;max-width:100%;
+  font-family:var(--serif);font-weight:700;font-size:clamp(19px,5.4vw,26px);line-height:1.24;
+  color:#f7eed4;letter-spacing:.06em;word-break:keep-all;overflow-wrap:break-word;
+  text-shadow:0 2px 20px rgba(163,29,50,.85),0 1px 2px rgba(0,0,0,.9);
+}
+#bossIntroOverlay.open .bi-name{animation:biName .42s cubic-bezier(.2,.9,.3,1) .22s both}
+.bi-epi{
+  position:relative;z-index:2;max-width:100%;
+  font-size:clamp(9.5px,2.6vw,11.5px);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold-dim);word-break:keep-all;
+}
+#bossIntroOverlay.open .bi-epi{animation:biFade .34s ease-out .3s both}
+.bi-alt{
+  position:relative;z-index:2;max-width:100%;margin-top:1px;
+  display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap;
+  font-family:var(--serif);font-size:clamp(9px,2.4vw,11px);letter-spacing:.1em;
+  color:rgba(235,228,214,.52);
+}
+.bi-alt i{font-style:normal;color:rgba(212,175,55,.5)}
+#bossIntroOverlay.open .bi-alt{animation:biFade .34s ease-out .38s both}
+.bi-where{
+  position:relative;z-index:2;margin-top:7px;max-width:100%;
+  font-family:var(--mono);font-size:clamp(8.5px,2.3vw,10.5px);letter-spacing:.14em;
+  color:rgba(212,175,55,.72);word-break:keep-all;
+}
+#bossIntroOverlay.open .bi-where{animation:biFade .34s ease-out .46s both}
+.bi-hint{
+  font-family:var(--sans);font-size:10px;letter-spacing:.18em;text-transform:none;
+  color:rgba(235,228,214,.7);
+}
+@keyframes biFlash{0%{opacity:.85}100%{opacity:0}}
+@keyframes biBarTop{from{transform:translateY(-108%)}to{transform:translateY(0)}}
+@keyframes biBarBot{from{transform:translateY(108%)}to{transform:translateY(0)}}
+@keyframes biSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes biRing{0%{transform:translate(-50%,-50%) scale(.5);opacity:0}55%{opacity:.95}100%{transform:translate(-50%,-50%) scale(1);opacity:.6}}
+@keyframes biZoom{0%{transform:scale(2.4);opacity:0;filter:blur(7px)}50%{opacity:1}100%{transform:scale(1);opacity:1;filter:blur(0)}}
+@keyframes biName{0%{opacity:0;transform:translateY(11px);letter-spacing:.5em}100%{opacity:1;transform:none;letter-spacing:.06em}}
+@keyframes biFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (min-width:700px){
+  .bi-stage{max-width:660px}
+  .bi-emblem{width:220px}
+  .bi-name{font-size:29px}
+  .bi-epi{font-size:12px}
+  .bi-alt{font-size:12px}
+  .bi-where{font-size:11px}
+  .bi-ring{width:440px}
+}
+@media (prefers-reduced-motion:reduce){
+  #bossIntroOverlay.open::after,
+  #bossIntroOverlay.open .bi-bar.top,#bossIntroOverlay.open .bi-bar.bot,
+  #bossIntroOverlay.open .bi-rays,#bossIntroOverlay.open .bi-ring,
+  #bossIntroOverlay.open .bi-emblem,#bossIntroOverlay.open .bi-name,
+  #bossIntroOverlay.open .bi-epi,#bossIntroOverlay.open .bi-alt{animation:none !important}
+  #bossIntroOverlay{transition:opacity .16s linear}
+}
+
+/* ============================================================
    SETTINGS — 언어 · 효과음
    ============================================================ */
 .set-sheet{max-width:460px}
@@ -3907,7 +4041,7 @@ body.admin-on .admin-inbox{display:flex}
       <span class="sep">·</span>
       <button class="foot-txt" id="btnSettingsHome" aria-label="설정">⚙️ 설정</button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.5.2</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.6</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -4086,7 +4220,7 @@ body.admin-on .admin-inbox{display:flex}
       <div class="menu-row" id="menuChapterRules"><span>장별 규칙</span><span class="r" id="menuChapterRulesState">1장 · 오목의 저주</span></div>
       <div class="menu-row" id="menuStory"><span id="menuStoryTx">1장 스토리 다시 보기</span><span class="r">프롤로그 → 에필로그</span></div>
       <div class="menu-row" id="menuSettings"><span>⚙️ 설정</span><span class="r">언어 · 효과음</span></div>
-      <div class="menu-row" id="menuSound"><span>효과음</span><span class="r" id="menuSoundState">켜짐</span></div>
+      <div class="menu-row" id="menuSound"><span>소리 전체</span><span class="r" id="menuSoundState">켜짐</span></div>
       <div class="menu-row" id="menuAdmin"><span>관리자 모드</span><span class="r" id="menuAdminState">꺼짐</span></div>
       <div class="menu-row inbox-entry" id="menuInbox"><span>📬 문의함</span><span class="r" id="menuInboxState">접수 · 완료</span></div>
       <div class="menu-row" id="menuReport"><span>🐛 버그 · 문의 제보</span><span class="r">제보 · 건의</span></div>
@@ -4103,7 +4237,29 @@ body.admin-on .admin-inbox{display:flex}
   </div>
 </div>
 
-<!-- ============ SETTINGS — 언어 · 효과음 ============ -->
+<!-- ============ BOSS ENTRANCE CUT-IN (v2.6) ============ -->
+<div id="bossIntroOverlay" role="dialog" aria-modal="true" aria-label="보스 출현" aria-hidden="true">
+  <div class="bi-bar top">
+    <span class="bi-plate"><b aria-hidden="true">⚠</b><span id="biKicker"></span></span>
+    <span class="bi-plate alt" data-l10n-skip><span id="biKickerAlt"></span></span>
+  </div>
+  <div class="bi-stage">
+    <div class="bi-rays" aria-hidden="true"></div>
+    <div class="bi-ring" aria-hidden="true"></div>
+    <div class="bi-emblem" aria-hidden="true">
+      <svg id="biArt" viewBox="0 0 120 130"><use href="#en-count"/></svg>
+    </div>
+    <div class="bi-name" id="biName"></div>
+    <div class="bi-epi" id="biEpi"></div>
+    <div class="bi-alt" data-l10n-skip><span id="biNameAlt"></span><i aria-hidden="true">·</i><span id="biEpiAlt"></span></div>
+    <div class="bi-where" id="biWhere"></div>
+  </div>
+  <div class="bi-bar bot">
+    <span class="bi-plate bi-hint" id="biHint"></span>
+  </div>
+</div>
+
+<!-- ============ SETTINGS — 언어 · 배경 음악 · 효과음 ============ -->
 <div class="modal" id="settingsModal" role="dialog" aria-label="설정">
   <div class="modal-sheet set-sheet">
     <div class="modal-head">
@@ -4119,8 +4275,12 @@ body.admin-on .admin-inbox{display:flex}
           <button type="button" data-lang="en" role="radio" aria-checked="false">English</button>
         </div>
       </div>
+      <button type="button" class="set-row" id="setBgm">
+        <span class="set-tx"><span class="set-lbl">배경 음악</span><span class="set-sub" id="setBgmSub">켜짐 · 정원의 테마 · 전투 · 보스</span></span>
+        <span class="set-sw on" id="setBgmSw" aria-hidden="true"></span>
+      </button>
       <button type="button" class="set-row" id="setSound">
-        <span class="set-tx"><span class="set-lbl">효과음</span><span class="set-sub" id="setSoundSub">카드 · 타격 · 공명 소리</span></span>
+        <span class="set-tx"><span class="set-lbl">효과음</span><span class="set-sub" id="setSoundSub">켜짐 · 카드 · 타격 · 공명 소리</span></span>
         <span class="set-sw on" id="setSoundSw" aria-hidden="true"></span>
       </button>
       <button type="button" class="set-row" id="setRules">
@@ -4128,10 +4288,10 @@ body.admin-on .admin-inbox{display:flex}
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <button type="button" class="set-row set-row-info" id="setGameInfo" role="button" tabindex="0" aria-haspopup="dialog" aria-label="게임 정보 · 개인정보 처리방침 보기">
-        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.5.2 · 개인정보 처리방침 보기</span></span>
+        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.6 · 개인정보 처리방침 보기</span></span>
         <span class="set-go" aria-hidden="true">›</span>
       </button>
-      <p class="set-foot">언어 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.</p>
+      <p class="set-foot">언어 · 배경 음악 · 효과음 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.</p>
     </div>
   </div>
 </div>
@@ -5026,6 +5186,29 @@ var I18N_V252 = {
   '버전 v2.5.2 · 개인정보 처리방침 보기': 'v2.5.2 · View Privacy Policy'
 };
 for(var _i18nV252 in I18N_V252){ if(I18N[_i18nV252] === undefined) I18N[_i18nV252] = I18N_V252[_i18nV252]; }
+/* v2.6 — 배경 음악 설정 · 보스 등장 컷인 · 버전 표기 */
+var I18N_V26 = {
+  '배경 음악': 'Music',
+  '소리 전체': 'All sound',
+  '켜짐 · 정원의 테마 · 전투 · 보스': 'On · garden, battle, boss themes',
+  '꺼짐 · 배경 음악 없이 진행': 'Off · no background music',
+  '켜짐 · 카드 · 타격 · 공명 소리': 'On · cards, hits, resonance',
+  '꺼짐 · 소리 없이 진행': 'Off · no sound',
+  '전체 소리가 꺼져 있음': 'All sound is muted',
+  '언어 · 배경 음악 · 효과음 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.':
+    'Language, music and sound settings are saved on this device and kept the next time you open it.',
+  '언어 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.':
+    'Language settings are saved on this device and kept the next time you open it.',
+  '버전 v2.6 · 개인정보 처리방침 보기': 'v2.6 · View Privacy Policy',
+  '탭하여 건너뛰기': 'Tap to skip',
+  '보스 출현': 'BOSS ENCOUNTER',
+  '중간 보스 출현': 'MID BOSS ENCOUNTER',
+  '연속의 정원사': 'Gardener of Successions',
+  '오목눈이 백작': 'The Omok-Eyed Count',
+  '흑백의 문지기 석상': 'Gatekeeper Statue of Black & White',
+  '바둑통 방패를 든 정예': 'Elite of the Go-Bowl Shield'
+};
+for(var _i18nV26 in I18N_V26){ if(I18N[_i18nV26] === undefined) I18N[_i18nV26] = I18N_V26[_i18nV26]; }
 
 var I18N_RE = null, I18N_KEYS = null, I18N_HTML_RE = null;
 function i18nHtmlIndex(){
@@ -5224,6 +5407,7 @@ function setLang(l){
   }
   if(typeof renderSettings === 'function') renderSettings();
   if(typeof updateSound === 'function') updateSound();
+  if(typeof bossIntroRelabel === 'function') bossIntroRelabel();
 }
 
 function l10nBoot(){
@@ -5431,11 +5615,20 @@ function codexCount(){
 
 /* ============================================================
    3. AUDIO  (guarded — iPhone has no AudioContext)
+   v2.6 — 효과음과 절차형 BGM 을 한 AudioContext 에서 버스를 나눠 쓴다.
+   외부 음원 파일도, 네트워크 요청도 없다. 오실레이터·노이즈·필터·봉투,
+   그리고 그 자리에서 만든 짧은 잔향(임펄스)만으로 테마를 연주한다.
    ============================================================ */
-var AC = null, muted = LS.get('fb_mute', '0') === '1';
+var AC = null;
+var muted = LS.get('fb_mute', '0') === '1';                        /* 전체 소리 — 상단 음소거 */
+var sfxOn = LS.get('fb_sfx', LS.get('fb_sound', '1')) !== '0';     /* 효과음 (fb_sfx) */
+var bgmOn = LS.get('fb_bgm', '1') !== '0';                         /* 배경 음악 (fb_bgm) */
+
+function audioSupported(){ return !!(window.AudioContext || window.webkitAudioContext); }
+function sfxEnabled(){ return !muted && sfxOn; }
+function bgmEnabled(){ return !muted && bgmOn; }
 
 function audioCtx(){
-  if(muted) return null;
   var C = window.AudioContext || window.webkitAudioContext;
   if(!C) return null;
   try{
@@ -5446,6 +5639,7 @@ function audioCtx(){
 }
 
 function tone(freq, dur, type, gain, sweepTo, delay){
+  if(!sfxEnabled()) return;
   var ctx = audioCtx();
   if(!ctx) return;
   try{
@@ -5464,6 +5658,7 @@ function tone(freq, dur, type, gain, sweepTo, delay){
 }
 
 function noiseHit(dur, gain, freq){
+  if(!sfxEnabled()) return;
   var ctx = audioCtx();
   if(!ctx) return;
   try{
@@ -5480,7 +5675,7 @@ function noiseHit(dur, gain, freq){
 }
 
 function sfx(name){
-  if(muted) return;
+  if(!sfxEnabled()) return;
   switch(name){
     case 'click':  tone(520, .05, 'square', .035, 380); break;
     case 'card':   tone(300, .10, 'triangle', .05, 190); break;
@@ -5498,6 +5693,393 @@ function sfx(name){
     case 'res':    tone(784,.10,'triangle',.05,1046); tone(1046,.14,'sine',.04,1318,.06); break;
   }
 }
+
+/* ============================================================
+   3b. BGM — 절차형 테마 엔진 (title · battle · boss · victory · defeat)
+   · 한 AudioContext 안에서 [보이스 → 테마 버스 → 드라이 + 잔향 → 마스터] 로 흐른다.
+   · 스케줄러는 25ms 마다 0.24s 앞까지 미리 앉힌다 (오디오 클릭 없음).
+   · 테마를 바꾸면 이전 버스가 0.4~0.9s 동안 페이드아웃하고 버려진다.
+   ============================================================ */
+var BGM = {
+  ctx:null, master:null, dry:null, send:null,
+  cur:null,            /* 지금 울리는 테마 { theme, bus, step, next, timer } */
+  want:null,           /* 화면이 원하는 테마 (잠금 해제 전에도 기억한다) */
+  noise:null, hidden:false, lastTheme:null
+};
+var BGM_BPM   = { title:58, battle:126, boss:148 };
+var BGM_LEVEL = { title:0.55, battle:0.64, boss:0.64 };
+/* 조성 — 테마별 4마디 근음 (Dm · Bb · F · A / Dm · Bb · Gm · A) */
+var BGM_PROG  = { title:[50,46,53,48], battle:[50,46,53,45], boss:[50,46,43,45] };
+var BGM_CHORD = { 50:[0,3,7], 46:[0,4,7], 53:[0,4,7], 48:[0,4,7], 45:[0,4,7], 43:[0,3,7] };
+
+function midiF(m){ return 440 * Math.pow(2, (m - 69) / 12); }
+function bgmStepDur(theme){ return 30 / (BGM_BPM[theme] || 120); }   /* 8분음표 */
+
+/* 잔향 — 음원 없이 그 자리에서 만든 2.1초 임펄스 */
+function bgmImpulse(ctx){
+  var sr = ctx.sampleRate, len = Math.floor(sr * 2.1);
+  var ir = ctx.createBuffer(2, len, sr);
+  for(var c = 0; c < 2; c++){
+    var d = ir.getChannelData(c), att = Math.floor(sr * 0.014);
+    for(var i = 0; i < len; i++){
+      var t = i / len;
+      d[i] = (Math.random()*2-1) * Math.pow(1 - t, 2.7) * (i < att ? i/att : 1);
+    }
+  }
+  return ir;
+}
+
+function bgmNoise(ctx){
+  if(BGM.noise) return BGM.noise;
+  var len = Math.floor(ctx.sampleRate * 1.1);
+  var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+  var d = buf.getChannelData(0);
+  for(var i = 0; i < len; i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+  BGM.noise = buf;
+  return buf;
+}
+
+/* 마스터 그래프는 한 번만 만든다 */
+function bgmGraph(){
+  var ctx = audioCtx();
+  if(!ctx) return null;
+  if(BGM.ctx === ctx && BGM.master) return BGM;
+  BGM.ctx = ctx;
+  try{
+    var master = ctx.createGain();
+    master.gain.value = bgmEnabled() ? 0.9 : 0;
+    master.connect(ctx.destination);
+
+    var conv = ctx.createConvolver();
+    conv.buffer = bgmImpulse(ctx);
+    var wet = ctx.createGain(); wet.gain.value = 0.7;
+    conv.connect(wet); wet.connect(master);
+
+    var send = ctx.createGain(); send.gain.value = 0.34; send.connect(conv);
+    var dry = ctx.createGain(); dry.gain.value = 1; dry.connect(master);
+
+    BGM.master = master; BGM.dry = dry; BGM.send = send;
+  }catch(e){ return null; }
+  return BGM;
+}
+
+/* 한 음 — 오실레이터(+필터) → 봉투 → 테마 버스 */
+function bgmVoice(o){
+  var ctx = BGM.ctx;
+  if(!ctx || !o || !isFinite(o.f)) return;
+  var t = Math.max(o.t, ctx.currentTime - 0.02);
+  var dur = Math.max(0.05, o.dur || 0.2);
+  try{
+    var osc = ctx.createOscillator();
+    osc.type = o.type || 'triangle';
+    osc.frequency.setValueAtTime(Math.max(20, o.f), t);
+    if(o.glide && isFinite(o.glide)) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.glide), t + Math.min(dur, o.glideT || dur));
+    if(o.detune) osc.detune.setValueAtTime(o.detune, t);
+
+    var node = osc;
+    if(o.filter){
+      var fl = ctx.createBiquadFilter();
+      fl.type = o.filterType || 'lowpass';
+      fl.frequency.setValueAtTime(Math.max(60, o.filter), t);
+      if(o.filterTo) fl.frequency.exponentialRampToValueAtTime(Math.max(60, o.filterTo), t + dur);
+      fl.Q.value = o.q === undefined ? 0.7 : o.q;
+      osc.connect(fl); node = fl;
+    }
+
+    var g = ctx.createGain();
+    var peak = Math.max(0.0002, o.gain || 0.05);
+    var atk = Math.min(o.atk === undefined ? 0.01 : o.atk, dur * 0.45);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(peak, t + atk);
+    if(dur > atk * 2.6) g.gain.exponentialRampToValueAtTime(peak * 0.62, t + dur * 0.72);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    node.connect(g);
+    if(o.dest){ g.connect(o.dest); }
+    else if(BGM.cur){ g.connect(BGM.cur.bus); g.connect(BGM.send); }
+
+    osc.start(t);
+    osc.stop(t + dur + 0.05);
+  }catch(e){}
+}
+
+/* 타격 — 짧은 노이즈 + (kick 이면) 떨어지는 사인 */
+function bgmPerc(t, kind, gain){
+  var ctx = BGM.ctx;
+  if(!ctx || !BGM.cur) return;
+  var bus = BGM.cur.bus;
+  try{
+    if(kind === 'kick'){
+      var ko = ctx.createOscillator(), kg = ctx.createGain();
+      ko.type = 'sine';
+      ko.frequency.setValueAtTime(112, t);
+      ko.frequency.exponentialRampToValueAtTime(42, t + 0.13);
+      kg.gain.setValueAtTime(0.0001, t);
+      kg.gain.exponentialRampToValueAtTime(gain || 0.10, t + 0.008);
+      kg.gain.exponentialRampToValueAtTime(0.0001, t + 0.19);
+      ko.connect(kg); kg.connect(bus);
+      ko.start(t); ko.stop(t + 0.24);
+      return;
+    }
+    var src = ctx.createBufferSource();
+    src.buffer = bgmNoise(ctx);
+    var f = ctx.createBiquadFilter();
+    if(kind === 'tick'){ f.type = 'highpass'; f.frequency.value = 4200; src.playbackRate.value = 1.7; }
+    else if(kind === 'snare'){ f.type = 'bandpass'; f.frequency.value = 1750; f.Q.value = 0.9; }
+    else { f.type = 'bandpass'; f.frequency.value = 900; f.Q.value = 0.8; }
+    var g = ctx.createGain();
+    var dur = kind === 'tick' ? 0.05 : 0.13;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain || 0.03, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(bus); g.connect(BGM.send);
+    src.start(t, 0.02, dur + 0.02);
+  }catch(e){}
+}
+
+/* ---------- 테마별 한 걸음 ---------- */
+function bgmStep(cur, step, t){
+  var theme = cur.theme;
+  var sd = bgmStepDur(theme);
+  var bar = Math.floor(step / 16) % 4;
+  var s = step % 16;
+  var root = (BGM_PROG[theme] || BGM_PROG.title)[bar];
+  var ch = BGM_CHORD[root] || [0,3,7];
+
+  if(theme === 'title'){
+    /* 조용한 다크 판타지 — 낮은 패드 + 하프 아르페지오 + 낮은 근음 */
+    if(s === 0){
+      bgmVoice({ t:t, f:midiF(root + 12), dur:sd * 15.2, type:'sawtooth', gain:0.024, filter:720, atk:1.0, detune:-5 });
+      bgmVoice({ t:t, f:midiF(root + 12), dur:sd * 15.2, type:'sawtooth', gain:0.024, filter:720, atk:1.0, detune: 6 });
+      bgmVoice({ t:t, f:midiF(root + ch[2] + 12), dur:sd * 15.2, type:'triangle', gain:0.030, filter:1300, atk:1.3 });
+    }
+    if(s === 0 || s === 8)
+      bgmVoice({ t:t, f:midiF(root - 12), dur:sd * 6.6, type:'sine', gain:0.075, atk:0.03, glide:midiF(root-12)*0.997 });
+    var tArp = [0,2,3,1,2,0,1,3];
+    if(s % 2 === 0){
+      var idx = tArp[(s / 2) % 8];
+      var tone = [0, 7, 12, 15][idx];
+      bgmVoice({ t:t, f:midiF(root + 12 + tone), dur:sd * 2.3, type:'triangle', gain:0.048, filter:2600, atk:0.006 });
+    }
+    if(s === 6 || s === 14)
+      bgmVoice({ t:t, f:midiF(root + 19), dur:sd * 1.6, type:'sine', gain:0.020, atk:0.01 });
+    return;
+  }
+
+  if(theme === 'battle'){
+    /* 밀어붙이는 전술 전투 — 현악 패드 + 8분 베이스 + 하프시코드 */
+    if(s === 0){
+      for(var i = 0; i < ch.length; i++)
+        bgmVoice({ t:t, f:midiF(root + 12 + ch[i]), dur:sd * 13.5, type:'sawtooth', gain:0.024, filter:940, atk:0.28, detune:(i-1)*4 });
+    }
+    if(s % 2 === 0){
+      var oct = (s === 6 || s === 14) ? 0 : -12;
+      bgmVoice({ t:t, f:midiF(root + oct), dur:sd * 0.86, type:'sawtooth', gain:0.098, filter:420, filterTo:190, atk:0.006 });
+    }
+    if(s % 4 === 2){
+      bgmVoice({ t:t, f:midiF(root + 24 + [0,7,12,15][(s / 4) % 4]), dur:sd * 0.7, type:'square', gain:0.032, filter:3200, atk:0.004 });
+    }
+    if(s === 0 || s === 8) bgmPerc(t, 'kick', 0.10);
+    if(s === 4 || s === 12) bgmPerc(t, 'tick', 0.028);
+    if(s === 6 || s === 14) bgmPerc(t, 'snare', 0.032);
+    return;
+  }
+
+  if(theme === 'boss'){
+    /* 급하고 무거운 보스 — 저음 현 + 브라스 리드 + 16분 긴장 */
+    if(s === 0){
+      for(var j = 0; j < ch.length; j++)
+        bgmVoice({ t:t, f:midiF(root + 12 + ch[j]), dur:sd * 13.2, type:'sawtooth', gain:0.021, filter:760, atk:0.2, detune:(j-1)*5 });
+      bgmVoice({ t:t, f:midiF(root - 24), dur:sd * 6.2, type:'sine', gain:0.10, atk:0.01, glide:midiF(root-24)*0.94, glideT:sd*5 });
+    }
+    if(s % 2 === 0){
+      bgmVoice({ t:t, f:midiF(root - 12 + ((s / 2) % 4 === 3 ? 12 : 0)), dur:sd * 0.8, type:'sawtooth', gain:0.082, filter:300, filterTo:150, atk:0.005 });
+    }
+    var lead = [12,-1,-1,15,-1,-1,17,-1,15,-1,-1,12,-1,10,-1,7];
+    if(lead[s] >= 0){
+      bgmVoice({ t:t, f:midiF(root + 24 + lead[s]), dur:sd * 1.9, type:'sawtooth', gain:0.038, filter:2100, filterTo:1500, atk:0.014, rel:0.16, detune:4 });
+      bgmVoice({ t:t, f:midiF(root + 24 + lead[s]), dur:sd * 1.9, type:'square', gain:0.018, filter:1500, atk:0.02 });
+    }
+    if(s === 0 || s === 8) bgmPerc(t, 'kick', 0.12);
+    if(s === 3 || s === 11) bgmPerc(t, 'kick', 0.07);
+    bgmPerc(t, 'tick', s % 2 === 0 ? 0.016 : 0.011);
+    if(s === 4 || s === 12) bgmPerc(t, 'snare', 0.04);
+    return;
+  }
+}
+
+/* ---------- 루프 시작 / 정지 / 페이드 ---------- */
+function bgmStopBus(bus, fade){
+  if(!bus || !BGM.ctx) return;
+  try{
+    var t = BGM.ctx.currentTime;
+    bus.gain.cancelScheduledValues(t);
+    bus.gain.setValueAtTime(Math.max(0.0001, bus.gain.value), t);
+    bus.gain.exponentialRampToValueAtTime(0.0001, t + (fade === undefined ? 0.45 : fade));
+    setTimeout(function(){ try{ bus.disconnect(); }catch(e){} }, ((fade === undefined ? 0.45 : fade) + 0.2) * 1000);
+  }catch(e){}
+}
+
+function bgmPlay(theme, fade){
+  if(!bgmEnabled() || !theme) return;
+  var g = bgmGraph();
+  if(!g || !BGM.ctx) return;
+  if(BGM.ctx.state !== 'running') return;              /* 잠금 전 — 첫 제스처에서 다시 부른다 */
+  if(BGM.cur && BGM.cur.theme === theme) return;
+
+  if(BGM.cur){
+    clearInterval(BGM.cur.timer);
+    bgmStopBus(BGM.cur.bus, fade === undefined ? 0.5 : fade);
+    BGM.cur = null;
+  }
+  try{
+    var ctx = BGM.ctx;
+    var bus = ctx.createGain();
+    bus.gain.value = 0.0001;
+    bus.connect(BGM.dry); bus.connect(BGM.send);
+    var lvl = BGM_LEVEL[theme] || 0.5;
+    var t0 = ctx.currentTime;
+    bus.gain.exponentialRampToValueAtTime(lvl, t0 + (fade === undefined ? 0.8 : Math.max(0.12, fade)));
+
+    var cur = { theme:theme, bus:bus, step:0, next:t0 + 0.08, timer:null };
+    cur.timer = setInterval(function(){ bgmTick(cur); }, 25);
+    BGM.cur = cur;
+    BGM.lastTheme = theme;
+    bgmTick(cur);
+  }catch(e){ BGM.cur = null; }
+}
+
+function bgmTick(cur){
+  if(!BGM.ctx || BGM.ctx.state !== 'running') return;
+  if(!cur || cur !== BGM.cur) return;
+  var now = BGM.ctx.currentTime;
+  if(cur.next < now - 0.35) cur.next = now + 0.06;      /* 잠깐 멈췄다 돌아온 경우 폭주 방지 */
+  var guard = 0;
+  while(cur.next < now + 0.24 && guard++ < 64){
+    try{ bgmStep(cur, cur.step, cur.next); }catch(e){}
+    cur.step = (cur.step + 1) % 64;
+    cur.next += bgmStepDur(cur.theme);
+  }
+}
+
+function bgmStopAll(fade){
+  if(BGM.cur){
+    clearInterval(BGM.cur.timer);
+    bgmStopBus(BGM.cur.bus, fade === undefined ? 0.4 : fade);
+    BGM.cur = null;
+  }
+}
+
+/* 화면이 부르는 창구 — 원하는 테마를 기억해 두고, 지금 틀 수 있으면 튼다 */
+function bgmSet(theme){
+  if(!theme) return;
+  BGM.want = theme;
+  if(!bgmEnabled()) return;
+  if(!audioSupported()) return;
+  if(!AC) return;                                        /* 아직 잠금 전 — 첫 제스처가 AudioContext 를 만든다 */
+  if(AC.state !== 'running') return;                     /* 첫 제스처·복귀 때 audioUnlock 이 잇는다 */
+  bgmPlay(theme, 0.8);
+}
+
+function bgmRefresh(fade){
+  if(!bgmEnabled() || !BGM.want) return;
+  var ctx = audioCtx();
+  if(!ctx || ctx.state !== 'running') return;
+  if(BGM.cur && BGM.cur.theme === BGM.want) return;
+  bgmPlay(BGM.want, fade === undefined ? 1.0 : fade);
+}
+
+/* 브라우저 자동재생 규칙 — 첫 포인터·키 입력에서 AudioContext 를 깨우고 BGM 을 시작한다 */
+function audioUnlock(){
+  if(!audioSupported()) return;
+  var ctx = audioCtx();
+  if(!ctx) return;
+  var go = function(){ bgmRefresh(1.2); };
+  if(ctx.state === 'suspended' && ctx.resume){
+    try{ ctx.resume().then(go, go); }catch(e){ go(); }
+  } else { go(); }
+}
+
+function bgmApplyMaster(){
+  if(!BGM.master || !BGM.ctx) return;
+  try{
+    var t = BGM.ctx.currentTime, v = bgmEnabled() ? 0.9 : 0.0001;
+    BGM.master.gain.cancelScheduledValues(t);
+    BGM.master.gain.setValueAtTime(Math.max(0.0001, BGM.master.gain.value), t);
+    BGM.master.gain.exponentialRampToValueAtTime(v, t + 0.22);
+  }catch(e){}
+}
+
+/* 승리 · 패배 스팅어 — 1.6초짜리 짧은 팡파르 */
+function bgmStinger(kind){
+  if(!bgmEnabled() || !audioSupported()) return false;
+  var g = bgmGraph();
+  if(!g || !BGM.ctx || BGM.ctx.state !== 'running') return false;
+  bgmStopAll(0.4);                       /* 팡파르 앞에서 테마 루프를 먼저 걷어 낸다 */
+  var ctx = BGM.ctx, t = ctx.currentTime + 0.03;
+  try{
+    var out = ctx.createGain();
+    out.gain.value = 0.72;
+    out.connect(BGM.dry); out.connect(BGM.send);
+    if(kind === 'victory'){
+      var seq = [62,65,69,74];
+      seq.forEach(function(m, i){
+        bgmVoice({ t:t + i * 0.10, f:midiF(m), dur:0.42, type:'triangle', gain:0.10, filter:4200, atk:0.006, dest:out });
+        bgmVoice({ t:t + i * 0.10, f:midiF(m + 12), dur:0.34, type:'sine', gain:0.045, atk:0.006, dest:out });
+      });
+      [62,69,74].forEach(function(m){
+        bgmVoice({ t:t + 0.46, f:midiF(m), dur:1.05, type:'triangle', gain:0.070, filter:3600, atk:0.02, dest:out });
+      });
+      bgmVoice({ t:t + 0.46, f:midiF(38), dur:1.05, type:'sine', gain:0.085, atk:0.015, dest:out });
+      bgmPercAt(t + 0.46, 'snare', 0.05, out);
+    } else {
+      [57,53,50,45].forEach(function(m, i){
+        bgmVoice({ t:t + i * 0.17, f:midiF(m), dur:0.62, type:'triangle', gain:0.085, filter:1500, filterTo:600, atk:0.01, dest:out });
+      });
+      bgmVoice({ t:t + 0.68, f:midiF(33), dur:1.2, type:'sine', gain:0.10, atk:0.02, glide:midiF(31), dest:out });
+    }
+    setTimeout(function(){ try{ out.disconnect(); }catch(e){} }, 2600);
+    return true;
+  }catch(e){ return false; }
+}
+function bgmPercAt(t, kind, gain, dest){
+  var ctx = BGM.ctx;
+  if(!ctx) return;
+  try{
+    var src = ctx.createBufferSource();
+    src.buffer = bgmNoise(ctx);
+    var f = ctx.createBiquadFilter();
+    f.type = 'bandpass'; f.frequency.value = kind === 'tick' ? 4200 : 1700; f.Q.value = 0.9;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain || 0.04, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
+    src.connect(f); f.connect(g); g.connect(dest || BGM.dry);
+    src.start(t, 0.02, 0.18);
+  }catch(e){}
+}
+
+/* 어느 테마를 틀 것인가 — 화면과 판에서 정한다 */
+function bgmThemeForScreen(name){
+  if(name === 'battle'){
+    /* 1장 2판(중간 보스) · 3판(보스)은 보스 테마, 그 밖의 전투는 전투 테마 */
+    if(state.chapter === 1 && (state.stage === 2 || state.stage === 3)) return 'boss';
+    return 'battle';
+  }
+  return 'title';
+}
+
+/* 탭이 가려지면 멈추고, 돌아오면 이어서 (사용자가 켜 두었을 때만) */
+function bgmOnHidden(){
+  BGM.hidden = true;
+  bgmStopAll(0.18);
+}
+function bgmOnVisible(){
+  if(!BGM.hidden) return;
+  BGM.hidden = false;
+  if(bgmEnabled() && BGM.want) bgmSet(BGM.want);
+}
+
 /* ============================================================
    4. STATE
    ============================================================ */
@@ -6818,7 +7400,7 @@ function checkWin(){
   if(!state.enemies.length) return false;
   if(aliveEnemies().length) return false;
   state.busy = true;
-  sfx('win');
+  if(!bgmStinger('victory')) sfx('win');
   state.run.turns += state.turn;
   render();
   var win = state.stage >= stageCount(state.chapter);
@@ -6841,7 +7423,7 @@ function checkWin(){
 function checkLose(){
   if(alivePieces().length) return false;
   state.busy = true;
-  sfx('lose');
+  if(!bgmStinger('defeat')) sfx('lose');
   setTimeout(function(){ showResult(false); }, 760);
   return true;
 }
@@ -6908,6 +7490,8 @@ function startBattleNow(){
   showScreen('battle');
   state.tutorMuted = false;
   tutorBegin();
+  /* v2.6 — 판에 들어선 순간, 보스라면 경고 컷인을 먼저 보여 준다 (스토리는 이미 닫힌 뒤) */
+  if(typeof bossIntroForStage === 'function') bossIntroForStage();
   beginPlayerTurn(true);
 }
 
@@ -8120,6 +8704,7 @@ function rulesLegendHtml(){
 function showScreen(name){
   state.screen = name;
   if(name !== 'battle') tutorHide();
+  if(typeof bgmSet === 'function') bgmSet(bgmThemeForScreen(name));
   ['home','chapters','battle','reward','result'].forEach(function(s){
     var el = document.getElementById(s);
     if(!el) return;
@@ -8580,12 +9165,44 @@ function updateSound(){
   if(typeof renderSettings === 'function') renderSettings();
 }
 
+/* 상단·타이틀·메뉴의 음소거 = 전체 소리(마스터). 설정 안의 두 스위치는 버스별로 따로 선다. */
 function toggleSound(){
   muted = !muted;
   LS.set('fb_mute', muted ? '1' : '0');
+  if(muted){ bgmStopAll(0.2); }
+  else if(bgmOn){ bgmApplyMaster(); bgmSet(bgmThemeForScreen(state.screen)); }
+  bgmApplyMaster();
   updateSound();
   if(!muted) sfx('click');
 }
+
+/* ---------- v2.6 — 설정의 두 스위치 : 배경 음악(fb_bgm) · 효과음(fb_sfx) ---------- */
+function setSfxOn(on){
+  sfxOn = !!on;
+  LS.set('fb_sfx', sfxOn ? '1' : '0');
+  if(sfxOn && muted){                      /* 꺼진 전체 소리를 켜지 않으면 아무 소리도 나지 않는다 */
+    muted = false; LS.set('fb_mute', '0');
+    bgmApplyMaster();
+    if(bgmOn) bgmSet(bgmThemeForScreen(state.screen));
+  }
+  if(sfxOn) sfx('click');
+  updateSound();
+}
+function toggleSfx(){ setSfxOn(!sfxOn); }
+
+function setBgmOn(on){
+  bgmOn = !!on;
+  LS.set('fb_bgm', bgmOn ? '1' : '0');
+  if(bgmOn){
+    if(muted){ muted = false; LS.set('fb_mute', '0'); }
+    bgmApplyMaster();
+    bgmSet(bgmThemeForScreen(state.screen));
+  } else {
+    bgmStopAll(0.35);
+  }
+  updateSound();
+}
+function toggleBgm(){ setBgmOn(!bgmOn); }
 
 /* ============================================================
    18b. SETTINGS — 언어 · 효과음
@@ -8611,9 +9228,18 @@ function renderSettings(){
     }
   }
   var sw = document.getElementById('setSoundSw');
-  if(sw){ if(muted) sw.classList.remove('on'); else sw.classList.add('on'); }
+  var sfxLive = !muted && sfxOn;
+  if(sw){ if(sfxLive) sw.classList.add('on'); else sw.classList.remove('on'); }
   var sub = document.getElementById('setSoundSub');
-  if(sub) sub.textContent = muted ? '꺼짐 · 소리 없이 진행' : '켜짐 · 카드 · 타격 · 공명 소리';
+  if(sub) sub.textContent = tr(!muted && !sfxOn ? '꺼짐 · 소리 없이 진행' : (muted ? '전체 소리가 꺼져 있음' : '켜짐 · 카드 · 타격 · 공명 소리'));
+  var bsw = document.getElementById('setBgmSw');
+  if(bsw){ if(!muted && bgmOn) bsw.classList.add('on'); else bsw.classList.remove('on'); }
+  var bsub = document.getElementById('setBgmSub');
+  if(bsub) bsub.textContent = tr(!muted && !bgmOn ? '꺼짐 · 배경 음악 없이 진행' : (muted ? '전체 소리가 꺼져 있음' : '켜짐 · 정원의 테마 · 전투 · 보스'));
+  var bgmRow = document.getElementById('setBgm');
+  if(bgmRow) bgmRow.setAttribute('aria-pressed', (!muted && bgmOn) ? 'true' : 'false');
+  var sfxRow = document.getElementById('setSound');
+  if(sfxRow) sfxRow.setAttribute('aria-pressed', sfxLive ? 'true' : 'false');
   var ver = document.getElementById('setVer');
   if(ver) ver.textContent = tr('버전 ' + APP_VER + ' · 개인정보 처리방침 보기');
   var infoBtn = document.getElementById('setGameInfo');
@@ -8715,7 +9341,9 @@ function wire(){
   var settingsModalEl = document.getElementById('settingsModal');
   if(settingsModalEl) settingsModalEl.addEventListener('click', function(ev){ if(ev.target === this) closeSettings(); });
   var setSoundBtn = document.getElementById('setSound');
-  if(setSoundBtn) setSoundBtn.addEventListener('click', function(){ toggleSound(); renderSettings(); });
+  if(setSoundBtn) setSoundBtn.addEventListener('click', function(){ toggleSfx(); });
+  var setBgmBtn = document.getElementById('setBgm');
+  if(setBgmBtn) setBgmBtn.addEventListener('click', function(){ toggleBgm(); });
   var setRulesBtn = document.getElementById('setRules');
   if(setRulesBtn) setRulesBtn.addEventListener('click', function(){
     sfx('click'); closeSettings();
@@ -9577,6 +10205,132 @@ function storyReplayChapterOne(){
 }
 
 /* ============================================================
+   20c. BOSS ENTRANCE CUT-IN (v2.6)
+   · 1장 2판(중간 보스 · 흑백의 문지기 석상)과 3판(보스 · 오목눈이 백작)에
+     들어설 때, 사전 스토리가 닫힌 뒤 약 1.6초 경고 연출을 띄운다.
+   · 이름·별칭은 한국어와 영어를 함께 보여 주고, 화면 언어가 앞에 선다.
+   · 탭·클릭·Esc 로 일찍 닫을 수 있고, reduced-motion 에서는 정지된 채로 짧게.
+   ============================================================ */
+var BOSS_INTRO = {
+  active:false, timer:null, outTimer:null, key:null,
+  data:{
+    sentinel:{
+      kicker:'중간 보스 출현', kickerAlt:'MID BOSS ENCOUNTER',
+      name:'흑백의 문지기 석상', nameAlt:'Gatekeeper Statue of Black & White',
+      epi:'바둑통 방패를 든 정예', epiAlt:'Elite of the Go-Bowl Shield',
+      where:'제1장 오목의 숲 · 2판 흑백의 문', whereAlt:'Chapter 1 · Forest of Omok — Board 2: Gate of Black & White',
+      art:'en-sentinel', vb:'0 0 120 120'
+    },
+    count:{
+      kicker:'보스 출현', kickerAlt:'BOSS ENCOUNTER',
+      name:'오목눈이 백작', nameAlt:'The Omok-Eyed Count',
+      epi:'연속의 정원사', epiAlt:'Gardener of Successions',
+      where:'제1장 오목의 숲 · 3판 연속의 정원', whereAlt:'Chapter 1 · Forest of Omok — Board 3: Garden of Successions',
+      art:'en-count', vb:'0 0 120 130'
+    }
+  }
+};
+
+function bossIntroKind(chNo, stageNo){
+  if(chNo !== 1) return null;
+  if(stageNo === 2) return 'sentinel';
+  if(stageNo === 3) return 'count';
+  return null;
+}
+function bossIntroForStage(){
+  var k = bossIntroKind(state.chapter, state.stage);
+  if(k) bossIntroShow(k);
+  return k;
+}
+function biText(id, txt){
+  var el = document.getElementById(id);
+  if(el) el.textContent = txt;
+}
+/* 언어에 맞춰 컷인의 문구만 다시 쓴다 (연출·타이머는 건드리지 않는다) */
+function bossIntroFill(key){
+  var d = BOSS_INTRO.data[key || BOSS_INTRO.key];
+  if(!d) return;
+  var en = (LANG === 'en');
+  biText('biKicker',    en ? d.kickerAlt : d.kicker);
+  biText('biKickerAlt', en ? d.kicker : d.kickerAlt);
+  biText('biName',      en ? d.nameAlt : d.name);
+  biText('biEpi',       en ? d.epiAlt : d.epi);
+  biText('biNameAlt',   en ? d.name : d.nameAlt);
+  biText('biEpiAlt',    en ? d.epi : d.epiAlt);
+  biText('biHint',      en ? 'Tap to skip' : '탭하여 건너뛰기');
+  biText('biWhere',     en ? d.whereAlt : d.where);
+}
+function bossIntroRelabel(){
+  if(BOSS_INTRO.active) bossIntroFill(BOSS_INTRO.key);
+}
+function bossIntroShow(key){
+  var d = BOSS_INTRO.data[key];
+  var el = document.getElementById('bossIntroOverlay');
+  if(!d || !el) return;
+  if(BOSS_INTRO.active) bossIntroHide(true);
+  if(BOSS_INTRO.outTimer){ clearTimeout(BOSS_INTRO.outTimer); BOSS_INTRO.outTimer = null; }
+  BOSS_INTRO.key = key;
+  BOSS_INTRO.active = true;
+
+  bossIntroFill(key);
+  var en = (LANG === 'en');
+  el.setAttribute('aria-label', (en ? 'Boss encounter' : '보스 출현') + ' — ' + (en ? d.nameAlt : d.name));
+
+  var art = document.getElementById('biArt');
+  if(art){
+    art.setAttribute('viewBox', d.vb);
+    art.innerHTML = '<use href="#' + d.art + '"/>';
+  }
+  /* 매번 처음부터 다시 재생 — 애니메이션을 되감는다 */
+  el.classList.remove('open', 'out');
+  void el.offsetWidth;
+  el.classList.add('open');
+  el.setAttribute('aria-hidden', 'false');
+  sfx('res');
+  if(BOSS_INTRO.timer){ clearTimeout(BOSS_INTRO.timer); BOSS_INTRO.timer = null; }
+  BOSS_INTRO.timer = setTimeout(function(){ bossIntroHide(false); }, bossIntroHoldMs());
+}
+function bossIntroHoldMs(){
+  try{
+    if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 1100;
+  }catch(e){}
+  return 1600;
+}
+function bossIntroHide(instant){
+  var el = document.getElementById('bossIntroOverlay');
+  if(!el || !BOSS_INTRO.active) return;
+  BOSS_INTRO.active = false;
+  if(BOSS_INTRO.timer){ clearTimeout(BOSS_INTRO.timer); BOSS_INTRO.timer = null; }
+  el.classList.remove('open');
+  el.classList.add('out');
+  el.setAttribute('aria-hidden', 'true');
+  if(BOSS_INTRO.outTimer) clearTimeout(BOSS_INTRO.outTimer);
+  BOSS_INTRO.outTimer = setTimeout(function(){
+    el.classList.remove('out');
+    BOSS_INTRO.outTimer = null;
+  }, instant ? 0 : 240);
+}
+function bossIntroOpen(){ return !!BOSS_INTRO.active; }
+
+/* 오디오 잠금 해제 · 탭 가림 처리는 여기서 한 번만 건다 */
+function audioWire(){
+  var unlock = function(){ try{ audioUnlock(); }catch(e){} };
+  document.addEventListener('pointerdown', unlock, true);
+  document.addEventListener('keydown', unlock, true);
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden) bgmOnHidden(); else bgmOnVisible();
+  });
+  var ov = document.getElementById('bossIntroOverlay');
+  if(ov){
+    ov.addEventListener('click', function(ev){ if(ev) ev.stopPropagation(); bossIntroHide(false); });
+    ov.addEventListener('pointerdown', function(ev){ if(ev) ev.stopPropagation(); });
+  }
+  document.addEventListener('keydown', function(ev){
+    if(BOSS_INTRO.active && (ev.key === 'Escape' || ev.key === 'Esc')){ bossIntroHide(false); }
+  });
+}
+
+/* ============================================================
    20b. 이솔데의 인게임 안내 — 0장 튜토리얼
    · 안내 판은 .arena 아래쪽에 떠 있고 포인터는 통과된다 → 손패·적·아군 탭을 막지 않는다
    · 각 단계는 플레이어가 그 행동을 하면 자동으로 넘어간다
@@ -9731,7 +10485,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.5.2';
+var APP_VER = 'v2.6';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
@@ -10780,7 +11534,9 @@ function closeInbox(){
    ============================================================ */
 function boot(){
   wire();
+  audioWire();
   updateSound();
+  bgmSet(bgmThemeForScreen(state.screen));
   refreshAdminUi();
   renderHome();
   refreshAccountUi();
