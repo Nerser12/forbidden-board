@@ -34,9 +34,10 @@
   --ink:0 8px 22px rgba(0,0,0,.66);
   --card-h:clamp(132px,17.6vh,158px);
   --card-w:clamp(102px,26.5vw,110px);
-  --art-h:clamp(48px,10.2vh,88px);
-  --boss-h:clamp(58px,13vh,120px);
-  --slot-art:clamp(26px,4.4vh,40px);
+  /* v2.4.1 — 전장 확대: 기물·적을 크게 (390×844 실측 아군 37→60px, 적 80→140px) */
+  --art-h:clamp(92px,16.6vh,144px);
+  --boss-h:clamp(112px,21vh,182px);
+  --slot-art:clamp(46px,7.1vh,62px);
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
   --serif:"Hahmlet",Georgia,"Times New Roman",serif;
@@ -345,9 +346,11 @@ svg{display:block}
   padding:6px 10px 2px;
   overflow:hidden;
 }
-.enemy-zone{display:flex;align-items:flex-end;justify-content:center;gap:14px;width:100%;min-width:0}
+/* v2.4.1 — 적 칼럼은 전장 높이를 그대로 쓰고, 그림만 남는 만큼 늘었다 줄었다 한다.
+   그래서 화면(태블릿 가로 등)이 낮아도 예고·이름·HP 줄은 절대 눌리거나 잘리지 않는다. */
+.enemy-zone{display:flex;align-items:stretch;justify-content:center;gap:14px;width:100%;height:100%;min-width:0}
 .enemy{
-  position:relative;flex:0 1 150px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;
+  position:relative;flex:0 1 150px;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   transition:transform .18s,filter .18s;
 }
 .enemy.dead{filter:grayscale(1) brightness(.42);opacity:.55}
@@ -356,7 +359,7 @@ svg{display:block}
 .enemy.targetable .e-art{box-shadow:0 0 0 1px var(--gold),0 0 20px rgba(212,175,55,.45)}
 @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-5px)}45%{transform:translateX(4px)}70%{transform:translateX(-2px)}}
 
-.e-intents{display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;min-height:19px}
+.e-intents{flex:0 0 auto;display:flex;flex-direction:column;align-items:stretch;gap:3px;width:100%;min-height:19px}
 .intent{
   position:relative;display:flex;align-items:center;gap:5px;overflow:hidden;
   line-height:1;padding:3px 6px 3px 8px;border-radius:2px;
@@ -403,17 +406,17 @@ svg{display:block}
 .slot .u-info{position:static;width:12px;height:12px;font-size:7.5px;background:rgba(11,10,16,.55);box-shadow:inset 0 0 0 1px rgba(212,175,55,.24)}
 
 .e-art{
-  position:relative;height:var(--art-h);width:100%;display:grid;place-items:center;
+  position:relative;flex:1 1 auto;min-height:0;height:auto;max-height:var(--art-h);width:100%;display:grid;place-items:center;
   border-radius:3px;background:radial-gradient(ellipse at 50% 78%,rgba(163,29,50,.20),transparent 66%);
   transition:box-shadow .2s;
 }
 .e-art .fig{filter:drop-shadow(0 8px 14px rgba(0,0,0,.75))}
-.enemy.boss .e-art{height:var(--boss-h)}
+.enemy.boss .e-art{max-height:var(--boss-h)}
 .enemy.boss .e-art .fig{height:100%}
-.enemy.minion .e-art{height:calc(var(--art-h) - 6px)}
+.enemy.minion .e-art{max-height:calc(var(--art-h) - 6px)}
 
-.e-name{font-family:var(--serif);font-size:10px;letter-spacing:.06em;color:var(--ivory-dim);text-align:center;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.e-bars{width:100%;display:flex;flex-direction:column;gap:2px}
+.e-name{flex:0 0 auto;font-family:var(--serif);font-size:10px;letter-spacing:.06em;color:var(--ivory-dim);text-align:center;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-bars{flex:0 0 auto;width:100%;display:flex;flex-direction:column;gap:2px}
 .bar{position:relative;height:6px;background:#221d2c;border-radius:1px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
 .bar > i{position:absolute;left:0;top:0;bottom:0;display:block;transition:width .42s cubic-bezier(.2,.8,.2,1)}
 .bar.hp > i{background:linear-gradient(90deg,#7c1526,#c93a4f)}
@@ -422,7 +425,7 @@ svg{display:block}
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-family:var(--mono);font-size:8px;color:#fff;text-shadow:0 1px 2px #000;letter-spacing:.02em;
 }
-.e-meta{display:flex;gap:6px;align-items:center;font-size:9px;color:var(--muted);font-family:var(--mono)}
+.e-meta{flex:0 0 auto;display:flex;gap:6px;align-items:center;font-size:9px;color:var(--muted);font-family:var(--mono)}
 .e-meta .g{color:#9fc0e8}
 
 .enemy.boss{flex:0 1 210px}
@@ -507,7 +510,8 @@ svg{display:block}
   background:rgba(47,77,114,.45);border:1px solid rgba(111,160,216,.45);
   border-radius:2px;padding:0 3px;line-height:12px;height:13px;
 }
-.slot-art{height:var(--slot-art);display:grid;place-items:center;width:100%}
+.slot-art{height:var(--slot-art);display:flex;align-items:center;justify-content:center;gap:2px;width:100%;margin-bottom:1px}
+.slot-art .p-fig{flex:0 1 auto;min-width:0;max-width:100%;max-height:var(--slot-art)}
 .slot-art .fig{filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
 .slot.promoted .slot-art{filter:drop-shadow(0 0 10px rgba(212,175,55,.65))}
 .slot-name{font-size:8.5px;letter-spacing:.02em;color:var(--ivory-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;line-height:1.2}
@@ -518,12 +522,13 @@ svg{display:block}
 .slot-num .sp{color:#8fa9c9}
 .slot-num .sp.pos{color:#8ed3b0}
 .slot-num .sp.neg{color:#e08a96}
-.slot-badges{position:absolute;top:14px;right:2px;display:flex;flex-direction:column;gap:2px;align-items:flex-end;pointer-events:none}
+.slot-badges{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;align-items:flex-end;align-self:center;min-width:0;max-height:var(--slot-art);overflow:hidden;pointer-events:none}
 .mini-badge{
-  font-size:7.5px;font-family:var(--mono);line-height:1;
-  padding:1px 3px;border-radius:2px;letter-spacing:.03em;
+  font-size:7px;font-family:var(--mono);line-height:10.5px;height:10.5px;
+  padding:0 2px;border-radius:2px;letter-spacing:.02em;white-space:nowrap;
   background:rgba(11,10,16,.88);
 }
+.mini-badge.more{color:#9a93a8;border:1px solid rgba(235,228,214,.24)}
 .mini-badge.fwd{color:#ffb3a0;border:1px solid rgba(194,69,60,.6)}
 .mini-badge.prm{color:#1a1408;background:linear-gradient(180deg,var(--gold-2),var(--gold));border:1px solid var(--gold);font-weight:700}
 .mini-badge.stance{color:#cfc9d8;border:1px solid rgba(235,228,214,.3)}
@@ -910,8 +915,10 @@ svg{display:block}
    transform / opacity 만 움직인다(합성 전용). 쓰러진 기물은 멈춘다.
    ============================================================ */
 /* --- 무대 래퍼: 그림과 시그니처 액센트가 한 몸으로 움직인다 --- */
-.p-fig,.e-fig{position:relative;display:block;height:100%;transform-origin:50% 100%;
+.p-fig,.e-fig{position:relative;display:block;height:100%;max-width:100%;transform-origin:50% 100%;
   will-change:transform;backface-visibility:hidden}
+/* v2.4.1 — 적 그림은 높이 기준(제 열보다 조금 넓어질 수 있다). 이웃과 겹치지 않게 gap 으로 확보 */
+.e-fig{max-width:none}
 .p-fig{aspect-ratio:100 / 130}
 .p-fig>.fig,.p-fig>.acc,.e-fig>.fig,.e-fig>.acc{
   position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -986,80 +993,80 @@ svg{display:block}
 .slot[data-p="edwin"].atk-lunge{animation:fbAtkEdwin .46s cubic-bezier(.3,.9,.35,1);z-index:3}
 @keyframes fbAtkEdwin{
   0%,6%{transform:translate(0,0) rotate(0)}
-  14%{transform:translate(-4px,1px) rotate(-2deg)}
-  26%{transform:translate(3px,-7px) rotate(1.8deg) scale(1.06)}
-  42%{transform:translate(2px,-4px) rotate(1.1deg) scale(1.03)}
-  66%{transform:translate(0,-1px) rotate(.3deg)}
+  14%{transform:translate(-5.6px,1.4px) rotate(-2.3deg)}
+  26%{transform:translate(4.2px,-9.8px) rotate(2.07deg) scale(1.06)}
+  42%{transform:translate(2.8px,-5.6px) rotate(1.26deg) scale(1.03)}
+  66%{transform:translate(0,-1.4px) rotate(0.34deg)}
   100%{transform:translate(0,0) rotate(0)}}
 .slot[data-p="morgan"].atk-lunge{animation:fbAtkMorgan .46s cubic-bezier(.2,.9,.3,1);z-index:3}
 @keyframes fbAtkMorgan{
   0%,6%{transform:translate(0,0) rotate(0)}
-  13%{transform:translate(-6px,2px) rotate(-4deg) scale(.98)}
-  25%{transform:translate(8px,-6px) rotate(4deg) scale(1.05)}
-  40%{transform:translate(5px,-3px) rotate(2.4deg)}
-  64%{transform:translate(-1px,0) rotate(-.4deg)}
+  13%{transform:translate(-8.4px,2.8px) rotate(-4.6deg) scale(.98)}
+  25%{transform:translate(11.2px,-8.4px) rotate(4.6deg) scale(1.05)}
+  40%{transform:translate(7px,-4.2px) rotate(2.76deg)}
+  64%{transform:translate(-1.4px,0) rotate(-0.46deg)}
   100%{transform:translate(0,0) rotate(0)}}
 .slot[data-p="agnes"].atk-lunge{animation:fbAtkAgnes .5s cubic-bezier(.2,.85,.3,1);z-index:3}
 @keyframes fbAtkAgnes{
   0%,6%{transform:translate(0,0) rotate(0) scale(1)}
-  14%{transform:translate(0,2px) rotate(-1.4deg) scale(1.01,.98)}
-  30%{transform:translate(0,-8px) rotate(1.2deg) scale(.99,1.05)}
-  46%{transform:translate(0,-5px) rotate(.6deg)}
-  72%{transform:translate(0,-1px)}
+  14%{transform:translate(0,2.8px) rotate(-1.61deg) scale(1.01,.98)}
+  30%{transform:translate(0,-11.2px) rotate(1.38deg) scale(.99,1.05)}
+  46%{transform:translate(0,-7px) rotate(0.69deg)}
+  72%{transform:translate(0,-1.4px)}
   100%{transform:translate(0,0) rotate(0) scale(1)}}
 .slot[data-p="balthazar"].atk-lunge{animation:fbAtkRook .5s cubic-bezier(.25,.9,.3,1);z-index:3}
 @keyframes fbAtkRook{
   0%,6%{transform:translate(0,0) rotate(0) scale(1)}
-  15%{transform:translate(-3px,3px) rotate(-1.2deg) scale(1.04,.96)}
-  30%{transform:translate(5px,-4px) rotate(1deg) scale(.98,1.04)}
-  48%{transform:translate(3px,-2px) rotate(.5deg)}
+  15%{transform:translate(-4.2px,4.2px) rotate(-1.38deg) scale(1.04,.96)}
+  30%{transform:translate(7px,-5.6px) rotate(1.15deg) scale(.98,1.04)}
+  48%{transform:translate(4.2px,-2.8px) rotate(0.57deg)}
   74%{transform:translate(0,0)}
   100%{transform:translate(0,0) rotate(0) scale(1)}}
 .slot[data-p="isolde"].atk-lunge{animation:fbAtkQueen .5s cubic-bezier(.2,.85,.3,1);z-index:3}
 @keyframes fbAtkQueen{
   0%,6%{transform:translate(0,0) rotate(0)}
-  13%{transform:translate(-3px,2px) rotate(-2deg)}
-  28%{transform:translate(4px,-9px) rotate(2.2deg) scale(1.04)}
-  44%{transform:translate(3px,-6px) rotate(1.4deg) scale(1.02)}
-  70%{transform:translate(0,-2px) rotate(.4deg)}
+  13%{transform:translate(-4.2px,2.8px) rotate(-2.3deg)}
+  28%{transform:translate(5.6px,-12.6px) rotate(2.53deg) scale(1.04)}
+  44%{transform:translate(4.2px,-8.4px) rotate(1.61deg) scale(1.02)}
+  70%{transform:translate(0,-2.8px) rotate(0.46deg)}
   100%{transform:translate(0,0) rotate(0)}}
 
 /* =========================== 아군 · 피격 =========================== */
 .slot[data-p="edwin"].struck{animation:fbHitEdwin .42s cubic-bezier(.2,.8,.3,1);z-index:3}
 @keyframes fbHitEdwin{
   0%{transform:translate(0,0) rotate(0)}
-  8%{transform:translate(-6px,2px) rotate(-6deg) scale(1.02,.97)}
-  20%{transform:translate(-4px,0) rotate(-4deg)}
-  40%{transform:translate(2px,0) rotate(-1deg)}
-  66%{transform:translate(-1px,0) rotate(-.6deg)}
+  8%{transform:translate(-8.4px,2.8px) rotate(-6.9deg) scale(1.02,.97)}
+  20%{transform:translate(-5.6px,0) rotate(-4.6deg)}
+  40%{transform:translate(2.8px,0) rotate(-1.15deg)}
+  66%{transform:translate(-1.4px,0) rotate(-0.69deg)}
   100%{transform:translate(0,0) rotate(0)}}
 .slot[data-p="morgan"].struck{animation:fbHitMorgan .42s cubic-bezier(.2,.8,.3,1);z-index:3}
 @keyframes fbHitMorgan{
   0%{transform:translate(0,0) rotate(0) scale(1)}
-  9%{transform:translate(5px,-1px) rotate(5deg) scale(.98,1.02)}
-  24%{transform:translate(3px,0) rotate(2deg)}
-  48%{transform:translate(-2px,0) rotate(-1deg)}
+  9%{transform:translate(7px,-1.4px) rotate(5.75deg) scale(.98,1.02)}
+  24%{transform:translate(4.2px,0) rotate(2.3deg)}
+  48%{transform:translate(-2.8px,0) rotate(-1.15deg)}
   100%{transform:translate(0,0) rotate(0) scale(1)}}
 .slot[data-p="agnes"].struck{animation:fbHitAgnes .46s cubic-bezier(.2,.8,.3,1);z-index:3}
 @keyframes fbHitAgnes{
   0%{transform:translate(0,0) rotate(0)}
-  10%{transform:translate(-3px,-4px) rotate(-5deg) scale(1.03)}
-  26%{transform:translate(-2px,-2px) rotate(-2deg)}
-  52%{transform:translate(1px,-1px) rotate(1deg)}
+  10%{transform:translate(-4.2px,-5.6px) rotate(-5.75deg) scale(1.03)}
+  26%{transform:translate(-2.8px,-2.8px) rotate(-2.3deg)}
+  52%{transform:translate(1.4px,-1.4px) rotate(1.15deg)}
   100%{transform:translate(0,0) rotate(0)}}
 .slot[data-p="balthazar"].struck{animation:fbHitRook .44s cubic-bezier(.25,.8,.3,1);z-index:3}
 @keyframes fbHitRook{
   0%{transform:translate(0,0) rotate(0) scale(1)}
-  10%{transform:translate(-3px,1px) rotate(-1.6deg) scale(1.02,.99)}
-  30%{transform:translate(1px,0) rotate(0)}
-  58%{transform:translate(-1px,0) rotate(-.4deg)}
+  10%{transform:translate(-4.2px,1.4px) rotate(-1.84deg) scale(1.02,.99)}
+  30%{transform:translate(1.4px,0) rotate(0)}
+  58%{transform:translate(-1.4px,0) rotate(-0.46deg)}
   100%{transform:translate(0,0) rotate(0) scale(1)}}
 .slot[data-p="isolde"].struck{animation:fbHitQueen .44s cubic-bezier(.2,.8,.3,1);z-index:3}
 @keyframes fbHitQueen{
   0%{transform:translate(0,0) rotate(0)}
-  9%{transform:translate(-5px,-2px) rotate(-4.5deg)}
-  24%{transform:translate(-3px,-1px) rotate(-3deg)}
-  50%{transform:translate(1px,0) rotate(.6deg)}
+  9%{transform:translate(-7px,-2.8px) rotate(-5.17deg)}
+  24%{transform:translate(-4.2px,-1.4px) rotate(-3.45deg)}
+  50%{transform:translate(1.4px,0) rotate(0.69deg)}
   100%{transform:translate(0,0) rotate(0)}}
 
 /* =========================== 적 · 대기 =========================== */
@@ -1111,75 +1118,75 @@ svg{display:block}
 .enemy[data-k="hound"].lunge-down{animation:fbAtkHound .46s cubic-bezier(.25,.9,.3,1);z-index:3}
 @keyframes fbAtkHound{
   0%,6%{transform:translate(0,0) scale(1)}
-  16%{transform:translate(-2px,-8px) rotate(-3deg) scale(.97,1.03)}
-  32%{transform:translate(0,16px) rotate(2deg) scale(1.06,.96)}
-  50%{transform:translate(0,12px) scale(1.04,.98)}
-  76%{transform:translate(0,2px)}
+  16%{transform:translate(-3px,-12px) rotate(-3.3deg) scale(.97,1.03)}
+  32%{transform:translate(0,24px) rotate(2.2deg) scale(1.06,.96)}
+  50%{transform:translate(0,18px) scale(1.04,.98)}
+  76%{transform:translate(0,3px)}
   100%{transform:translate(0,0) scale(1)}}
 .enemy[data-k="sentinel"].lunge-down{animation:fbAtkSentinel .56s cubic-bezier(.3,.9,.3,1);z-index:3}
 @keyframes fbAtkSentinel{
   0%,8%{transform:translate(0,0) scale(1,1)}
-  22%{transform:translate(0,-7px) scale(1.03,.97)}
-  40%{transform:translate(0,12px) scale(.97,1.05)}
-  58%{transform:translate(0,9px) scale(.99,1.02)}
+  22%{transform:translate(0,-10.5px) scale(1.03,.97)}
+  40%{transform:translate(0,18px) scale(.97,1.05)}
+  58%{transform:translate(0,13.5px) scale(.99,1.02)}
   100%{transform:translate(0,0) scale(1,1)}}
 .enemy[data-k="count"].lunge-down{animation:fbAtkCount .54s cubic-bezier(.2,.85,.3,1);z-index:3}
 @keyframes fbAtkCount{
   0%,6%{transform:translate(0,0) rotate(0) scale(1)}
-  18%{transform:translate(0,-6px) rotate(-1.6deg) scale(1.02)}
-  36%{transform:translate(0,11px) rotate(1.2deg) scale(1.03,.98)}
-  56%{transform:translate(0,7px) rotate(.4deg)}
+  18%{transform:translate(0,-9px) rotate(-1.76deg) scale(1.02)}
+  36%{transform:translate(0,16.5px) rotate(1.32deg) scale(1.03,.98)}
+  56%{transform:translate(0,10.5px) rotate(0.44deg)}
   100%{transform:translate(0,0) rotate(0) scale(1)}}
 .enemy[data-k="debris"].lunge-down{animation:fbAtkDebris .4s steps(2,end);z-index:3}
 @keyframes fbAtkDebris{
   0%{transform:translate(0,0) rotate(0)}
-  25%{transform:translate(-2px,-4px) rotate(-2deg)}
-  50%{transform:translate(2px,8px) rotate(1.4deg)}
-  75%{transform:translate(-1px,3px) rotate(-.8deg)}
+  25%{transform:translate(-3px,-6px) rotate(-2.2deg)}
+  50%{transform:translate(3px,12px) rotate(1.54deg)}
+  75%{transform:translate(-1.5px,4.5px) rotate(-0.88deg)}
   100%{transform:translate(0,0) rotate(0)}}
 .enemy[data-k="fused"].lunge-down{animation:fbAtkFused .5s cubic-bezier(.3,.9,.3,1);z-index:3}
 @keyframes fbAtkFused{
   0%,6%{transform:translate(0,0) scale(1,1)}
-  18%{transform:translate(0,-5px) scale(.97,1.04) rotate(-1deg)}
-  36%{transform:translate(0,13px) scale(1.07,.95) rotate(1.4deg)}
-  58%{transform:translate(0,8px) scale(1.02,.99)}
+  18%{transform:translate(0,-7.5px) scale(.97,1.04) rotate(-1.1deg)}
+  36%{transform:translate(0,19.5px) scale(1.07,.95) rotate(1.54deg)}
+  58%{transform:translate(0,12px) scale(1.02,.99)}
   100%{transform:translate(0,0) scale(1,1) rotate(0)}}
 
 /* =========================== 적 · 피격 =========================== */
 .enemy[data-k="hound"].struck{animation:fbHitHound .42s ease-out;z-index:3}
 @keyframes fbHitHound{
   0%{transform:translate(0,0) rotate(0) scale(1)}
-  10%{transform:translate(6px,-4px) rotate(4deg) scale(1.04,.97)}
-  28%{transform:translate(-7px,2px) rotate(-3deg) scale(.98,1.02)}
-  52%{transform:translate(3px,0) rotate(1deg)}
+  10%{transform:translate(9px,-6px) rotate(4.4deg) scale(1.04,.97)}
+  28%{transform:translate(-10.5px,3px) rotate(-3.3deg) scale(.98,1.02)}
+  52%{transform:translate(4.5px,0) rotate(1.1deg)}
   100%{transform:translate(0,0) rotate(0) scale(1)}}
 .enemy[data-k="sentinel"].struck{animation:fbHitSentinel .46s ease-out;z-index:3}
 @keyframes fbHitSentinel{
   0%{transform:translate(0,0) rotate(0)}
-  12%{transform:translate(-4px,2px) rotate(-1.2deg)}
-  34%{transform:translate(2px,0) rotate(.4deg)}
-  64%{transform:translate(-1px,0)}
+  12%{transform:translate(-6px,3px) rotate(-1.32deg)}
+  34%{transform:translate(3px,0) rotate(0.44deg)}
+  64%{transform:translate(-1.5px,0)}
   100%{transform:translate(0,0) rotate(0)}}
 .enemy[data-k="count"].struck{animation:fbHitCount .44s ease-out;z-index:3}
 @keyframes fbHitCount{
   0%{transform:translate(0,0) rotate(0)}
-  10%{transform:translate(5px,-2px) rotate(2.4deg)}
-  26%{transform:translate(-6px,1px) rotate(-2deg)}
-  50%{transform:translate(3px,0) rotate(.8deg)}
+  10%{transform:translate(7.5px,-3px) rotate(2.64deg)}
+  26%{transform:translate(-9px,1.5px) rotate(-2.2deg)}
+  50%{transform:translate(4.5px,0) rotate(0.88deg)}
   100%{transform:translate(0,0) rotate(0)}}
 .enemy[data-k="debris"].struck{animation:fbHitDebris .36s steps(2,end);z-index:3}
 @keyframes fbHitDebris{
   0%{transform:translate(0,0) rotate(0)}
-  25%{transform:translate(5px,1px) rotate(3deg)}
-  50%{transform:translate(-4px,-1px) rotate(-2deg)}
-  75%{transform:translate(2px,0) rotate(1deg)}
+  25%{transform:translate(7.5px,1.5px) rotate(3.3deg)}
+  50%{transform:translate(-6px,-1.5px) rotate(-2.2deg)}
+  75%{transform:translate(3px,0) rotate(1.1deg)}
   100%{transform:translate(0,0) rotate(0)}}
 .enemy[data-k="fused"].struck{animation:fbHitFused .46s ease-out;z-index:3}
 @keyframes fbHitFused{
   0%{transform:translate(0,0) scale(1,1)}
-  10%{transform:translate(5px,-3px) scale(1.04,.96) rotate(2deg)}
-  26%{transform:translate(-6px,2px) scale(.96,1.04) rotate(-2deg)}
-  52%{transform:translate(3px,0) scale(1.01,.99)}
+  10%{transform:translate(7.5px,-4.5px) scale(1.04,.96) rotate(2.2deg)}
+  26%{transform:translate(-9px,3px) scale(.96,1.04) rotate(-2.2deg)}
+  52%{transform:translate(4.5px,0) scale(1.01,.99)}
   100%{transform:translate(0,0) scale(1,1) rotate(0)}}
 
 /* ============================================================
@@ -1256,80 +1263,80 @@ svg{display:block}
 .slot.guard-stance{animation:fbGuardAlly .56s cubic-bezier(.2,.9,.3,1);z-index:3}
 @keyframes fbGuardAlly{
   0%{transform:translate(0,0) scale(1,1)}
-  18%{transform:translate(0,2px) scale(1.06,.92)}
-  38%{transform:translate(0,-1px) scale(.97,1.04)}
-  62%{transform:translate(0,1px) scale(1.01,.99)}
+  18%{transform:translate(0,2.8px) scale(1.06,.92)}
+  38%{transform:translate(0,-1.4px) scale(.97,1.04)}
+  62%{transform:translate(0,1.4px) scale(1.01,.99)}
   100%{transform:translate(0,0) scale(1,1)}}
 .slot[data-p="edwin"].guard-stance{animation:fbGuardEdwin .56s cubic-bezier(.2,.9,.3,1)}
 @keyframes fbGuardEdwin{
   0%{transform:translate(0,0) rotate(0) scale(1,1)}
-  20%{transform:translate(-1px,3px) rotate(-2deg) scale(1.07,.9)}
-  46%{transform:translate(0,-1px) rotate(.8deg) scale(.98,1.03)}
+  20%{transform:translate(-1.4px,4.2px) rotate(-2.3deg) scale(1.07,.9)}
+  46%{transform:translate(0,-1.4px) rotate(0.92deg) scale(.98,1.03)}
   100%{transform:translate(0,0) rotate(0) scale(1,1)}}
 .slot[data-p="morgan"].guard-stance{animation:fbGuardMorgan .54s cubic-bezier(.2,.9,.3,1)}
 @keyframes fbGuardMorgan{
   0%{transform:translate(0,0) rotate(0) scale(1,1)}
-  18%{transform:translate(4px,1px) rotate(6deg) scale(.96,1.03)}
-  44%{transform:translate(-2px,0) rotate(-3deg) scale(1.03,.98)}
+  18%{transform:translate(5.6px,1.4px) rotate(6.9deg) scale(.96,1.03)}
+  44%{transform:translate(-2.8px,0) rotate(-3.45deg) scale(1.03,.98)}
   100%{transform:translate(0,0) rotate(0) scale(1,1)}}
 .slot[data-p="agnes"].guard-stance{animation:fbGuardAgnes .6s cubic-bezier(.2,.9,.3,1)}
 @keyframes fbGuardAgnes{
   0%{transform:translate(0,0) scale(1,1)}
-  22%{transform:translate(0,4px) scale(1.03,.94)}
-  48%{transform:translate(0,-4px) scale(.97,1.05)}
+  22%{transform:translate(0,5.6px) scale(1.03,.94)}
+  48%{transform:translate(0,-5.6px) scale(.97,1.05)}
   100%{transform:translate(0,0) scale(1,1)}}
 .slot[data-p="balthazar"].guard-stance{animation:fbGuardRook .62s cubic-bezier(.25,.9,.3,1)}
 @keyframes fbGuardRook{
   0%{transform:translate(0,0) scale(1,1)}
-  16%{transform:translate(0,5px) scale(1.1,.88)}
-  40%{transform:translate(0,2px) scale(1.04,.96)}
-  70%{transform:translate(0,1px) scale(1.01,.99)}
+  16%{transform:translate(0,7px) scale(1.1,.88)}
+  40%{transform:translate(0,2.8px) scale(1.04,.96)}
+  70%{transform:translate(0,1.4px) scale(1.01,.99)}
   100%{transform:translate(0,0) scale(1,1)}}
 .slot[data-p="isolde"].guard-stance{animation:fbGuardQueen .6s cubic-bezier(.2,.9,.3,1)}
 @keyframes fbGuardQueen{
   0%{transform:translate(0,0) scale(1,1) rotate(0)}
-  20%{transform:translate(0,4px) scale(1.04,.93) rotate(-1deg)}
-  46%{transform:translate(0,-3px) scale(.98,1.04) rotate(1deg)}
+  20%{transform:translate(0,5.6px) scale(1.04,.93) rotate(-1.15deg)}
+  46%{transform:translate(0,-4.2px) scale(.98,1.04) rotate(1.15deg)}
   100%{transform:translate(0,0) scale(1,1) rotate(0)}}
 
 /* 적 — 무게를 실어 땅을 누르는 방벽 자세 */
 .enemy.guard-stance{animation:fbGuardEnemy .64s cubic-bezier(.25,.9,.3,1);z-index:3}
 @keyframes fbGuardEnemy{
   0%{transform:translate(0,0) scale(1,1)}
-  18%{transform:translate(0,6px) scale(1.08,.9)}
-  44%{transform:translate(0,2px) scale(1.02,.98)}
+  18%{transform:translate(0,9px) scale(1.08,.9)}
+  44%{transform:translate(0,3px) scale(1.02,.98)}
   100%{transform:translate(0,0) scale(1,1)}}
 .enemy[data-k="hound"].guard-stance{animation:fbGuardHound .5s cubic-bezier(.25,.9,.3,1)}
 @keyframes fbGuardHound{
   0%{transform:translate(0,0) rotate(0) scale(1,1)}
-  22%{transform:translate(-3px,4px) rotate(-4deg) scale(1.04,.92)}
-  52%{transform:translate(2px,1px) rotate(2deg)}
+  22%{transform:translate(-4.5px,6px) rotate(-4.4deg) scale(1.04,.92)}
+  52%{transform:translate(3px,1.5px) rotate(2.2deg)}
   100%{transform:translate(0,0) rotate(0) scale(1,1)}}
 .enemy[data-k="sentinel"].guard-stance{animation:fbGuardSentinel .68s cubic-bezier(.25,.9,.3,1)}
 @keyframes fbGuardSentinel{
   0%{transform:translate(0,0) scale(1,1)}
-  16%{transform:translate(0,7px) scale(1.1,.87)}
-  42%{transform:translate(0,3px) scale(1.04,.96)}
-  74%{transform:translate(0,1px) scale(1.01,.99)}
+  16%{transform:translate(0,10.5px) scale(1.1,.87)}
+  42%{transform:translate(0,4.5px) scale(1.04,.96)}
+  74%{transform:translate(0,1.5px) scale(1.01,.99)}
   100%{transform:translate(0,0) scale(1,1)}}
 .enemy[data-k="count"].guard-stance{animation:fbGuardCount .6s cubic-bezier(.2,.9,.3,1)}
 @keyframes fbGuardCount{
   0%{transform:translate(0,0) scale(1,1) rotate(0)}
-  22%{transform:translate(0,4px) scale(1.03,.94) rotate(-1deg)}
-  50%{transform:translate(0,-2px) scale(.98,1.03) rotate(1deg)}
+  22%{transform:translate(0,6px) scale(1.03,.94) rotate(-1.1deg)}
+  50%{transform:translate(0,-3px) scale(.98,1.03) rotate(1.1deg)}
   100%{transform:translate(0,0) scale(1,1) rotate(0)}}
 .enemy[data-k="debris"].guard-stance{animation:fbGuardDebris .4s steps(2,end)}
 @keyframes fbGuardDebris{
   0%{transform:translate(0,0) rotate(0)}
-  25%{transform:translate(0,4px) scale(1.05,.93)}
-  50%{transform:translate(1px,2px) rotate(-1deg)}
-  75%{transform:translate(0,3px) scale(1.02,.97)}
+  25%{transform:translate(0,6px) scale(1.05,.93)}
+  50%{transform:translate(1.5px,3px) rotate(-1.1deg)}
+  75%{transform:translate(0,4.5px) scale(1.02,.97)}
   100%{transform:translate(0,0) rotate(0)}}
 .enemy[data-k="fused"].guard-stance{animation:fbGuardFused .6s cubic-bezier(.3,.9,.3,1)}
 @keyframes fbGuardFused{
   0%{transform:translate(0,0) scale(1,1)}
-  20%{transform:translate(0,5px) scale(1.06,.92) rotate(1deg)}
-  48%{transform:translate(0,1px) scale(.99,1.02)}
+  20%{transform:translate(0,7.5px) scale(1.06,.92) rotate(1.1deg)}
+  48%{transform:translate(0,1.5px) scale(.99,1.02)}
   100%{transform:translate(0,0) scale(1,1) rotate(0)}}
 /* 방어막 — 낮게 깔린 보호 띠(방어 자세와 함께 한 번만 번진다) */
 .vfx .afx .ward{animation:fbWardIn .56s cubic-bezier(.15,.85,.3,1) forwards}
@@ -1729,6 +1736,7 @@ svg{display:block}
 #storyStage.anim .story-text{animation:storyRise .42s ease both}
 
 /* ============================================================
+   v2.4.1 — 기물·적 확대 (아군 37→60px, 적 80→140px) · 카드 여백 축소 · 모션 진폭 강화
    v2.4 — 새 기물 원화 5종 · 아군/적 대기·타격·피격·방어 모션 · 시그니처 VFX
    v2.3.1 — 기보사 이름 입력칸 폭 수정(저장 버튼이 줄을 다 먹던 문제) · 예시 문구에서 개인 이름 제거
    v2.3 — 성능·코드 최적화 : DOM 쓰기 캐시 · VFX 배치 읽기 · GPU 합성 애니메이션
@@ -1801,8 +1809,8 @@ svg{display:block}
 }
 .tt-x{color:#8b8599;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);padding:2px 6px}
 /* 안내 중에는 적 그림을 조금 줄여 HP·예고가 가려지지 않게 */
-.arena.tut-on .enemy .e-art{height:calc(var(--art-h) - 18px)}
-.arena.tut-on .enemy.boss .e-art{height:calc(var(--boss-h) - 26px)}
+.arena.tut-on .enemy .e-art{max-height:calc(var(--art-h) - 18px)}
+.arena.tut-on .enemy.boss .e-art{max-height:calc(var(--boss-h) - 26px)}
 /* 화면이 낮으면 안내 문구가 우선 — 그동안 로그 줄을 접어 자리를 내준다 */
 @media (max-height:660px){
   .arena.tut-on + .log-strip{display:none}
@@ -1892,10 +1900,6 @@ svg{display:block}
   #app{max-width:620px}
   .title-main{font-size:54px}
   .title-emblem{width:190px;height:190px}
-  .e-art{height:88px}
-  .enemy.boss .e-art{height:118px}
-  .enemy.minion .e-art{height:72px}
-  .slot-art{height:42px}
   .card{width:104px;height:156px}
   .hand{min-height:164px}
   .bg-board{background-size:56px 56px}
@@ -1934,6 +1938,16 @@ svg{display:block}
 @media (min-width:560px){
   .sheet{align-items:center}
   .sheet-card{margin-bottom:0}
+}
+
+/* v2.4.1 — 가로로 낮은 태블릿(예: 1024×600): 로그 줄과 군더더기 여백을 접어 전장에 자리를 준다.
+   적 그림은 flex 로 줄어들 뿐, 예고·이름·HP 줄은 그대로 남는다. */
+@media (min-width:768px) and (max-height:640px){
+  .log-strip{display:none}
+  .hand{padding-top:10px}
+  .hand-head{padding:4px 18px 2px}
+  .party-wrap{padding-top:2px}
+  .bottombar{padding-top:0}
 }
 
 /* ============================================================
@@ -2283,7 +2297,7 @@ body.admin-on .admin-inbox{display:flex}
   .topbar{padding-left:18px;padding-right:18px}
   .chap{font-size:14px}
   .stage-chip,.turn-chip{font-size:11px}
-  .arena{padding:10px 16px 4px}
+  .arena{padding:5px 16px 2px}
   .enemy-zone{gap:26px}
   .enemy{flex:0 1 190px}
   .enemy.boss{flex:0 1 260px}
@@ -2293,8 +2307,9 @@ body.admin-on .admin-inbox{display:flex}
   .e-meta{font-size:10px}
   .intent .i-nm{font-size:11.5px}
   .intent .i-v{font-size:11px}
-  .log-strip{height:38px;margin:0 18px 2px;font-size:11.5px}
-  .party-wrap{padding:6px 16px 0}
+  .log-strip{height:34px;margin:0 18px 2px;font-size:11.5px}
+  .party-wrap{padding:4px 16px 0}
+  .party-row{padding-bottom:4px}
   .omok-line,.party-row{width:100%;max-width:780px;margin-left:auto;margin-right:auto}
   .omok-line{gap:7px}
   .omok-dot{width:13px;height:13px}
@@ -2335,7 +2350,7 @@ body.admin-on .admin-inbox{display:flex}
   .rule-li{font-size:11px}
 }
 @media (min-width:768px) and (min-height:660px){
-  :root{--card-w:124px;--card-h:184px;--art-h:104px;--boss-h:150px;--slot-art:52px}
+  :root{--card-w:124px;--card-h:184px;--art-h:clamp(112px,15.5vh,126px);--boss-h:clamp(112px,15.4vh,124px);--slot-art:clamp(66px,9.5vh,78px)}
   .card{width:var(--card-w);height:var(--card-h)}
   .pick-row .card{width:124px;height:184px}
   .ci-cardbox .card{width:132px;height:196px}
@@ -2348,9 +2363,8 @@ body.admin-on .admin-inbox{display:flex}
   .title-emblem{width:220px;height:220px}
   .reward-body{max-width:780px}
 }
-@media (min-width:1024px) and (min-height:720px){
-  :root{--card-w:142px;--card-h:204px;--art-h:118px;--boss-h:170px;--slot-art:64px}
-  .card{width:var(--card-w);height:var(--card-h)}
+@media (min-width:1024px) and (min-height:760px){
+  :root{--card-w:142px;--card-h:204px;--art-h:clamp(116px,15.5vh,126px);--boss-h:clamp(116px,15.4vh,128px);--slot-art:clamp(70px,9.5vh,80px)}  .card{width:var(--card-w);height:var(--card-h)}
   .pick-row .card{width:142px;height:204px}
   .ci-cardbox .card{width:146px;height:212px}
   .slot-name{font-size:10.5px}
@@ -2359,6 +2373,11 @@ body.admin-on .admin-inbox{display:flex}
   .card-desc{font-size:11px}
   .card-eff .eff{font-size:8px}
   .card-eff .eff b{font-size:8.5px}
+}
+/* v2.4.1 — 낮은 PC 화면: 카드가 세로 공간을 크게 차지해 전장이 좁아진다.
+   그림을 줄여 적의 예고·이름·HP가 잘리지 않게 한다. */
+@media (min-width:768px) and (max-height:740px){
+  :root{--art-h:clamp(80px,11.6vh,92px);--boss-h:clamp(88px,12.6vh,102px);--slot-art:clamp(40px,6.2vh,48px)}
 }
 
 /* ============================================================
@@ -3514,6 +3533,11 @@ body.admin-on .admin-inbox{display:flex}
 <symbol id="ic-stone" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" fill="currentColor" opacity=".7"/></symbol>
 <symbol id="ic-heal" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 <symbol id="ic-draw" viewBox="0 0 24 24"><rect x="4" y="7" width="10" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4h9a2 2 0 012 2v11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="ic-pierce" viewBox="0 0 24 24"><path d="M12 3.7l6.6 2.8V12c0 4.6-2.8 6.9-6.6 8.4C8.2 18.9 5.4 16.6 5.4 12V6.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.4 20.6L20.6 3.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20.6 3.4l-4.1 1M20.6 3.4l-1 4.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
+<symbol id="ic-recycle" viewBox="0 0 24 24"><path d="M3.9 9.4a8.6 8.6 0 0114.2-3.6l2.6 2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.7 4.4v4.2h-4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.1 14.6a8.6 8.6 0 01-14.2 3.6l-2.6-2.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.3 19.6v-4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-vuln" viewBox="0 0 24 24"><path d="M6.5 5.5l5.5 5 5.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 13l5.5 5 5.5-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-bleed" viewBox="0 0 24 24"><path d="M12 3.2c3.4 4.6 6 7.7 6 11.1a6 6 0 11-12 0c0-3.4 2.6-6.5 6-11.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+<symbol id="ic-weak" viewBox="0 0 24 24"><path d="M4.5 6.5h15M7.5 12h9M10.5 17.5h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 <symbol id="ic-taunt" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 8v3.6M12 14.6h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
 </svg>
 
@@ -3554,7 +3578,7 @@ body.admin-on .admin-inbox{display:flex}
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.4</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.4.1</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -5069,7 +5093,7 @@ function readyVfx(id, kind, opts){
   if(!el) return null;
   var r = el.getBoundingClientRect();
   if(r.width < 1 && r.height < 1) return null;
-  var size = opts.size || Math.max(56, Math.round(Math.min(r.width, r.height) * (opts.s || 1.12)));
+  var size = opts.size || Math.max(56, Math.round(Math.min(r.width, r.height) * (opts.s || 1.17)));
   return { kind:kind, opts:opts, r:r, w:Math.round(size * (opts.sx || 1)), h:Math.round(size) };
 }
 
@@ -6250,20 +6274,20 @@ var DISC_ICON = {
 /* 카드의 효과 칩 — 숫자와 아이콘만으로 한눈에 읽히게 */
 var EFF_META = {
   dmg:    { ico:'ic-sword',  cls:'dmg' },
-  pierce: { ico:'ic-sword',  cls:'dmg' },
+  pierce: { ico:'ic-pierce', cls:'dmg' },
   crit:   { ico:'ic-skull',  cls:'dmg' },
   shield: { ico:'ic-shield', cls:'sh' },
   heal:   { ico:'ic-heal',   cls:'heal' },
   cleanse:{ ico:'ic-seal',   cls:'heal' },
   draw:   { ico:'ic-draw',   cls:'draw' },
-  shuffle:{ ico:'ic-draw',   cls:'draw' },
+  shuffle:{ ico:'ic-recycle',cls:'draw' },
   mana:   { ico:'ic-stone',  cls:'mana' },
   sp:     { ico:'ic-odd',    cls:'sp' },
   fwd:    { ico:'ic-fwd',    cls:'sp' },
   buff:   { ico:'ic-crown',  cls:'buff' },
   taunt:  { ico:'ic-taunt',  cls:'taunt' },
-  vuln:   { ico:'ic-seal',   cls:'debuff' },
-  bleed:  { ico:'ic-flame',  cls:'debuff' },
+  vuln:   { ico:'ic-vuln',   cls:'debuff' },
+  bleed:  { ico:'ic-bleed',  cls:'debuff' },
   cond:   { ico:'ic-book',   cls:'cond' }
 };
 var EFF_LABEL = {
@@ -6388,28 +6412,38 @@ function renderParty(){
     var pct = Math.max(0, Math.round(p.hp / p.maxHp * 100));
     var tgt = canTarget && p.alive ? ' targetable' : '';
     var badges = '';
-    if(p.fwd > 0) badges += '<span class="mini-badge fwd">전진 ' + p.fwd + '</span>';
-    if(p.promo > 0) badges += '<span class="mini-badge prm">승진 ' + p.promo + '</span>';
-    if(p.taunt > 0) badges += '<span class="mini-badge taunt">도발 ' + p.taunt + '</span>';
-    if(p.corrode > 0) badges += '<span class="mini-badge corrupt">침식 <b>' + p.corrode + '</b></span>';
-    if(p.bleed > 0) badges += '<span class="mini-badge bleed">출혈 ' + p.bleed + '</span>';
-    if(p.vuln > 0) badges += '<span class="mini-badge vuln">취약</span>';
-    if(p.weak > 0) badges += '<span class="mini-badge weak">약화</span>';
+    var blist = [];
+    if(p.fwd > 0) blist.push('<span class="mini-badge fwd">전진 ' + p.fwd + '</span>');
+    if(p.promo > 0) blist.push('<span class="mini-badge prm">승진 ' + p.promo + '</span>');
+    if(p.taunt > 0) blist.push('<span class="mini-badge taunt">도발 ' + p.taunt + '</span>');
+    if(p.corrode > 0) blist.push('<span class="mini-badge corrupt">침식 <b>' + p.corrode + '</b></span>');
+    if(p.bleed > 0) blist.push('<span class="mini-badge bleed">출혈 ' + p.bleed + '</span>');
+    if(p.vuln > 0) blist.push('<span class="mini-badge vuln">취약</span>');
+    if(p.weak > 0) blist.push('<span class="mini-badge weak">약화</span>');
     var stance = '';
     if(p.id === 'agnes' && p.alive){
-      stance = '<span class="mini-badge stance">' + (p.stance === 'white' ? '○ 백의 칸' : '● 흑의 칸') + '</span>';
+      stance = '<span class="mini-badge stance">' + (p.stance === 'white' ? '○ 백' : '● 흑') + '</span>';
     }
+    if(stance) blist.push(stance);
+    /* v2.4.1 — 카드가 작아 배지를 다 쌓을 수 없다: 4개까지 보이고 나머지는 +N (자세한 상태는 상태 보기 시트에) */
+    if(blist.length > 4){
+      badges = blist.slice(0, 3).join('') + '<span class="mini-badge more">+' + (blist.length - 3) + '</span>';
+    } else {
+      badges = blist.join('');
+    }
+    stance = '';
     return '<div class="slot' + (p.alive ? '' : ' dead') + (p.promo ? ' promoted' : '') + (pct <= 30 ? ' low' : '') + tgt + '"'
       + ' data-p="' + p.id + '" id="pc-' + p.id + '" style="--pc:' + p.color + '">'
       + '<div class="slot-top"><span class="stone-badge ' + (p.stone || '') + '"></span>'
       +   '<span class="u-info" data-inspect="ally:' + p.id + '" role="button" aria-label="상태 보기">i</span>'
       +   (p.shield > 0 ? '<span class="shield-badge">' + p.shield + '</span>' : '')
       + '</div>'
-      + '<div class="slot-art"><span class="p-fig"><svg class="fig" viewBox="0 0 100 130"><use href="#' + p.svg + '"/></svg><svg class="acc" viewBox="0 0 100 130" aria-hidden="true">' + (P_ACC[p.kind] || '') + '</svg></span></div>'
+      + '<div class="slot-art"><span class="p-fig"><svg class="fig" viewBox="0 0 100 130"><use href="#' + p.svg + '"/></svg><svg class="acc" viewBox="0 0 100 130" aria-hidden="true">' + (P_ACC[p.kind] || '') + '</svg></span>'
+      +   (badges ? '<div class="slot-badges">' + badges + '</div>' : '')
+      +   '</div>'
       + '<div class="slot-name">' + p.name + '</div>'
       + '<div class="slot-hp"><i style="width:' + pct + '%"></i></div>'
       + '<div class="slot-num"><span>' + p.hp + '</span><span class="sp ' + (p.sp > 0 ? 'pos' : (p.sp < 0 ? 'neg' : '')) + '">' + (p.sp > 0 ? '+' : '') + p.sp + '</span></div>'
-      + '<div class="slot-badges">' + badges + stance + '</div>'
       + '</div>';
   }).join('');
   setHTML(wrap, html);
@@ -6862,15 +6896,15 @@ var KEYWORDS = {
   '보호막':    { ico:'ic-shield', ds:'피해를 먼저 흡수하는 임시 HP. <b>그 턴이 끝나면</b> 사라진다.' },
   '회복':      { ico:'ic-heal',   ds:'HP를 수치만큼 되돌린다. 최대 HP를 넘지 않는다.' },
   '드로우':    { ico:'ic-draw',   ds:'덱에서 카드를 즉시 더 뽑아 손패에 넣는다.' },
-  '재순환':    { ico:'ic-draw',   ds:'버림 더미를 덱에 섞어 다시 쌓는다. 덱이 비어도 판이 이어진다.' },
+  '재순환':    { ico:'ic-recycle',ds:'버림 더미를 덱에 섞어 다시 쌓는다. 덱이 비어도 판이 이어진다.' },
   '마력':      { ico:'ic-stone',  ds:'카드를 내는 비용. 턴이 시작되면 <b>3</b>으로 다시 채워진다.' },
   '공격 강화': { ico:'ic-crown',  ds:'아군 전원의 공격력이 수치만큼 오른다. 이번 턴이 끝나면 사라진다.' },
   '전체 공격': { ico:'ic-sword',  ds:'적 하나가 아니라 <b>살아 있는 모든 적</b>을 함께 때린다. 도발로 막을 수 없다.' },
-  '방어 무시': { ico:'ic-sword',  ds:'적의 방어도를 빼지 않고 피해를 그대로 넣는다.' },
+  '방어 무시': { ico:'ic-pierce', ds:'적의 방어도를 빼지 않고 피해를 그대로 넣는다.' },
   '치명타':    { ico:'ic-skull',  ds:'정해진 확률로 피해가 <b>1.62배</b>가 된다. SP가 높을수록 확률이 오른다.' },
-  '취약':      { ico:'ic-seal',   ds:'받는 피해가 <b>1.5배</b>. 턴이 지나면 1씩 풀린다.' },
-  '약화':      { ico:'ic-flame',  ds:'주는 피해가 <b>28%</b> 줄어든다(×0.72). 턴이 지나면 1씩 풀린다.' },
-  '출혈':      { ico:'ic-flame',  ds:'턴이 시작될 때 수치만큼 HP를 잃고, 그 뒤 수치가 1 줄어든다.' },
+  '취약':      { ico:'ic-vuln',   ds:'받는 피해가 <b>1.5배</b>. 턴이 지나면 1씩 풀린다.' },
+  '약화':      { ico:'ic-weak',   ds:'주는 피해가 <b>28%</b> 줄어든다(×0.72). 턴이 지나면 1씩 풀린다.' },
+  '출혈':      { ico:'ic-bleed',  ds:'턴이 시작될 때 수치만큼 HP를 잃고, 그 뒤 수치가 1 줄어든다.' },
   '정화':      { ico:'ic-seal',   ds:'아군 칸에 놓인 <b>흑돌·백돌 낙인</b>을 모두 걷어낸다. 5목을 끊는 유일한 방법이다.' },
   '흑돌 낙인': { ico:'ic-stone',  ds:'적의 공격에 맞으면 아군 칸에 놓이는 검은 돌. 같은 색이 <b>5칸</b>이 되면 석주가 떨어진다.' },
   '백돌 낙인': { ico:'ic-stone',  ds:'같은 규칙의 흰 돌. 흑돌과 섞여 있으면 5목으로 세지 않는다.' },
@@ -8722,7 +8756,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.4';
+var APP_VER = 'v2.4.1';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
