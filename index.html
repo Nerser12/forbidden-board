@@ -9,6 +9,7 @@
 /* ============================================================
    《금단의 반상: 오목의 숲》 — deckbuilding card battle
    v2.7.1 — 성능·렌더·코드 정리 (칸 단위 렌더 · 비활성 화면 모션 정지 · i18n 관찰 축소)
+   v2.8   — 도감·업적 보상(칭호 · 카드 테두리 테마) · 전투 편의성(1x/2x 배속 · 덱 확인 · 전투 기록)
    obsidian / slate / velvet crimson / tarnished gold / bone ivory
    ============================================================ */
 :root{
@@ -2172,6 +2173,115 @@ body.admin-on .admin-inbox{display:flex}
 @media (prefers-reduced-motion:reduce){ .ach-toast{transition:none} }
 .ch-achv{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:5px 7px;border-radius:99px;font-size:12px;color:var(--gold-2); background:rgba(21,19,30,.7);box-shadow:inset 0 0 0 1px rgba(212,175,55,.28);flex:0 0 auto}
 .ch-achv:active{transform:translateY(1px)}
+
+/* ============================================================
+   v2.8 — 칭호 · 카드 테두리 테마 · 전투 편의성(배속 · 덱 확인 · 전투 기록)
+   ============================================================ */
+/* 테마 변수 — 기본값은 지금까지의 흑요석 테두리 그대로 */
+body{--th-edge:rgba(212,175,55,.30);--th-ring:rgba(0,0,0,0);--th-top:rgba(212,175,55,.62);--th-glow:0 0 0 0 rgba(0,0,0,0);--th-shine:0 0 0 0 rgba(0,0,0,0);--th-bg:rgba(212,175,55,.10)}
+.theme-gold{--th-edge:rgba(242,223,155,.78);--th-ring:rgba(212,175,55,.40);--th-top:rgba(242,223,155,.95);--th-glow:0 0 10px rgba(212,175,55,.30);--th-shine:0 0 14px rgba(255,236,170,.30);--th-bg:rgba(212,175,55,.20)}
+.theme-abyss{--th-edge:rgba(178,146,246,.72);--th-ring:rgba(122,84,178,.44);--th-top:rgba(198,168,255,.94);--th-glow:0 0 10px rgba(122,84,178,.36);--th-shine:0 0 14px rgba(170,134,244,.30);--th-bg:rgba(122,84,178,.22)}
+.theme-silver{--th-edge:rgba(226,236,250,.74);--th-ring:rgba(159,192,232,.38);--th-top:rgba(240,246,255,.95);--th-glow:0 0 10px rgba(159,192,232,.28);--th-shine:0 0 14px rgba(222,234,250,.28);--th-bg:rgba(159,192,232,.16)}
+
+/* 기본 흑요석(.theme-default)은 v2.7.1 의 카드 모양 그대로 — 테마를 고른 손패에만 테두리·모서리 광·배경 광택을 덧입힌다.
+   (카드의 계율 색 띠 .card::before 는 어떤 테마에서도 건드리지 않는다) */
+body:not(.theme-default) .card{
+  background:linear-gradient(168deg,rgba(45,39,60,.98),rgba(20,17,30,.99) 55%,rgba(12,10,18,1)),radial-gradient(ellipse at 50% 0%,var(--th-bg),transparent 60%);
+  box-shadow:inset 0 0 0 1px var(--th-edge),0 0 0 1px var(--th-ring),0 8px 16px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05),var(--th-glow)}
+body:not(.theme-default) .card.sel{
+  box-shadow:inset 0 0 0 1px var(--gold),0 0 0 1px var(--th-ring),0 14px 26px rgba(0,0,0,.75),0 0 22px rgba(212,175,55,.25),var(--th-glow)}
+body:not(.theme-default) .card::after{background-image:
+  radial-gradient(circle at 0 0,var(--th-shine),transparent 70%),
+  radial-gradient(circle at 100% 0,var(--th-shine),transparent 70%),
+  radial-gradient(circle at 0 100%,var(--th-shine),transparent 70%),
+  radial-gradient(circle at 100% 100%,var(--th-shine),transparent 70%),
+  radial-gradient(rgba(255,255,255,.0225) .4px,transparent .4px);
+  background-size:19px 19px,19px 19px,19px 19px,19px 19px,3px 3px;
+  background-position:0 0,100% 0,0 100%,100% 100%,0 0;
+  background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat;opacity:1}
+
+/* 타이틀 화면 — 기보사 이름 위의 칭호 한 줄 (칩이 조금도 커지지 않게 안쪽에 넣는다) */
+.cloud-pill.rec .cp-tx{display:flex;flex-direction:column;align-items:flex-start;line-height:1.24}
+.cp-tit{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap; font-family:var(--serif);font-size:8.5px;letter-spacing:.16em;color:var(--gold-dim)}
+.cloud-pill.rec.on .cp-tit{color:var(--gold-2)}
+
+/* 업적 모달 — 보상 · 꾸미기 탭 */
+.rw-lede{font-size:10.5px;line-height:1.62;color:var(--muted);margin-bottom:4px;word-break:keep-all}
+.rw-sec{margin-top:13px}
+.rw-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-bottom:5px;border-bottom:1px solid rgba(212,175,55,.14);margin-bottom:7px}
+.rw-h{font-family:var(--serif);font-size:11px;letter-spacing:.18em;color:var(--gold-dim)}
+.rw-cnt{font-family:var(--mono);font-size:9.5px;color:var(--gold)}
+.rw-grid{display:grid;grid-template-columns:1fr;gap:6px}
+@media (min-width:560px){ .rw-grid{grid-template-columns:1fr 1fr} }
+.rw-card{display:grid;grid-template-columns:22px 1fr auto;gap:9px;align-items:center;text-align:left; padding:8px 10px;border-radius:5px; background:linear-gradient(168deg,rgba(40,35,54,.92),rgba(15,13,22,.96)); box-shadow:inset 0 0 0 1px rgba(212,175,55,.14);transition:box-shadow .16s,background .16s}
+.rw-card .rw-ico{font-size:14px;line-height:1;filter:grayscale(1) brightness(.78);opacity:.6}
+.rw-card .rw-main{display:flex;flex-direction:column;min-width:0}
+.rw-card .rw-nm{font-family:var(--serif);font-size:12.5px;letter-spacing:.02em;color:#8b8599;word-break:keep-all}
+.rw-card .rw-d{font-size:10px;line-height:1.45;color:#7c7689;margin-top:2px;word-break:keep-all}
+.rw-card.on .rw-ico{filter:none;opacity:1}
+.rw-card.on .rw-nm{color:var(--ivory)}
+.rw-card.on .rw-d{color:#a49db3}
+.rw-card.eq{background:linear-gradient(168deg,rgba(58,48,30,.9),rgba(18,15,24,.97));box-shadow:inset 0 0 0 1px rgba(242,223,155,.6),0 0 16px rgba(212,175,55,.16)}
+.rw-card.eq .rw-nm{color:var(--gold-2)}
+.rw-card.lock{opacity:.74}
+.rw-tag{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:#6b6577;white-space:nowrap; padding:2px 5px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(235,228,214,.14)}
+.rw-card.eq .rw-tag{color:#1a1408;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:none}
+.th-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media (min-width:560px){ .th-grid{grid-template-columns:repeat(4,1fr)} }
+.th-tile{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center; padding:9px 6px;border-radius:5px; background:linear-gradient(168deg,rgba(40,35,54,.92),rgba(15,13,22,.96)); box-shadow:inset 0 0 0 1px rgba(212,175,55,.14);transition:box-shadow .16s}
+.th-tile.eq{box-shadow:inset 0 0 0 1px rgba(242,223,155,.62),0 0 16px rgba(212,175,55,.18)}
+.th-tile.lock{opacity:.66}
+.th-mini{position:relative;display:block;width:46px;height:62px;border-radius:6px; background:linear-gradient(168deg,rgba(45,39,60,.98),rgba(20,17,30,.99) 55%,rgba(12,10,18,1)),radial-gradient(ellipse at 50% 0%,var(--th-bg),transparent 60%); box-shadow:inset 0 0 0 1px var(--th-edge),0 0 0 1px var(--th-ring),var(--th-glow)}
+.th-mini::after{content:"";position:absolute;inset:0;border-radius:6px;pointer-events:none; background:radial-gradient(circle at 0 0,var(--th-shine),transparent 70%),radial-gradient(circle at 100% 0,var(--th-shine),transparent 70%),radial-gradient(circle at 0 100%,var(--th-shine),transparent 70%),radial-gradient(circle at 100% 100%,var(--th-shine),transparent 70%);background-size:19px 19px,19px 19px,19px 19px,19px 19px;background-position:0 0,100% 0,0 100%,100% 100%;background-repeat:no-repeat}
+.th-mini::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,transparent,var(--th-top),transparent)}
+.th-main{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;width:100%}
+.th-nm{font-family:var(--serif);font-size:11px;letter-spacing:.02em;color:var(--ivory-dim);word-break:keep-all}
+.th-tile.eq .th-nm{color:var(--gold-2)}
+.th-d{font-size:9px;line-height:1.42;color:#7c7689;word-break:keep-all}
+
+/* 전투 HUD — 덱/버린 더미 버튼 · 배속 · 전투 기록 */
+.pile-info{display:flex;align-items:center;gap:4px;min-width:0}
+.pile-btn{display:inline-flex;align-items:center;gap:3px;white-space:nowrap; font-family:var(--mono);font-size:9.5px;letter-spacing:.02em;color:var(--muted); padding:2px 6px;border-radius:2px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+.pile-btn b{font-weight:700;color:#cfc8dc}
+.pile-btn:active{background:rgba(212,175,55,.16)}
+.hh-tools{display:flex;align-items:center;gap:5px;flex:0 0 auto}
+.spd-btn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.02em;color:var(--muted); padding:3px 6px;border-radius:2px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.spd-btn.on{color:#1a1408;background:linear-gradient(180deg,var(--gold-2),var(--gold));box-shadow:inset 0 0 0 1px rgba(242,223,155,.8)}
+.spd-btn:active{transform:translateY(1px)}
+.hud-btn{width:22px;height:20px;display:grid;place-items:center;font-size:11px;line-height:1;border-radius:2px; background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px rgba(255,255,255,.10)}
+.hud-btn:active{background:rgba(212,175,55,.16)}
+
+/* 덱 확인 모달 */
+.pl-note{font-size:10px;line-height:1.55;color:var(--muted);margin-bottom:9px;word-break:keep-all}
+.pl-list{display:flex;flex-direction:column;gap:5px}
+.pl-row{display:grid;grid-template-columns:22px 1fr;gap:9px;padding:7px 9px;border-radius:3px; background:linear-gradient(160deg,rgba(38,33,51,.72),rgba(14,12,20,.9));box-shadow:inset 0 0 0 1px rgba(212,175,55,.12)}
+.pl-cost{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:10px;color:#d8ecff; background:radial-gradient(circle at 34% 28%,#4a6f9e,#16273d 78%);box-shadow:inset 0 0 0 1px rgba(140,180,230,.7)}
+.pl-cost.free{background:radial-gradient(circle at 34% 28%,#6f7a58,#2a2d1e 78%);color:#eef0d8;box-shadow:inset 0 0 0 1px rgba(212,175,55,.7)}
+.pl-main{display:flex;flex-direction:column;min-width:0}
+.pl-nm{font-family:var(--serif);font-size:12px;letter-spacing:.02em;color:var(--ivory)}
+.pl-nm .up-tag{color:var(--gold-2);font-weight:700}
+.pl-meta{font-family:var(--mono);font-size:8.5px;letter-spacing:.04em;color:var(--gold-dim);margin-top:1px}
+.pl-tx{font-size:10px;line-height:1.45;color:#a49db3;margin-top:2px;word-break:keep-all}
+.pl-tx b{color:var(--gold-2);font-weight:600}
+
+/* 전투 기록 모달 */
+.bl-empty{font-size:10.5px;line-height:1.6;color:var(--muted);padding:12px 2px}
+.bl-turn{display:flex;align-items:center;gap:8px;margin:13px 0 6px; font-family:var(--serif);font-size:10px;letter-spacing:.18em;color:var(--gold-dim)}
+.bl-turn:first-child{margin-top:0}
+.bl-turn::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.32),transparent)}
+.bl-row{position:relative;font-size:10.5px;line-height:1.5;color:#a8a2b8;padding:4px 8px;border-radius:2px;margin-bottom:3px;background:rgba(255,255,255,.022);word-break:keep-all}
+.bl-row b{color:var(--ivory);font-weight:500}
+.bl-row .c{color:#e58a99}
+.bl-row .g{color:var(--gold-2)}
+.bl-row .w{color:#f4f0e4}
+.bl-row .b{color:#9fc0e8}
+.bl-row .k{font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;color:#7f96b5;text-transform:uppercase}
+.bl-row.play{box-shadow:inset 2px 0 0 rgba(212,175,55,.5)}
+.bl-row.hit{box-shadow:inset 2px 0 0 rgba(194,69,60,.5)}
+.bl-row.start{color:var(--gold-2);font-family:var(--serif);letter-spacing:.04em;box-shadow:inset 2px 0 0 rgba(242,223,155,.5)}
+.bl-row.evt{box-shadow:inset 2px 0 0 rgba(138,107,191,.5)}
+.bl-dmg{font-family:var(--mono);color:#ff9aa6}
+.bl-eff{margin-left:6px}
 </style>
 </head>
 <body>
@@ -2228,7 +2338,7 @@ body.admin-on .admin-inbox{display:flex}
     </button>
     <button class="cloud-pill rec" id="btnPlayerName" type="button" aria-label="기보사 이름 · 바꾸기">
       <span class="cp-ico" aria-hidden="true">🖋</span>
-      <span class="cp-tx" id="recNameTx">기보사 · 이름 짓기</span>
+      <span class="cp-tx"><span class="cp-tit" id="recTitleTx"></span><span id="recNameTx">기보사 · 이름 짓기</span></span>
     </button>
     <div class="title-actions">
       <button class="btn-deploy" id="btnStart"><span class="sheen"></span>출정하기<span class="dsub">장 선택</span></button>
@@ -2246,7 +2356,7 @@ body.admin-on .admin-inbox{display:flex}
       <span class="sep">·</span>
       <button class="foot-txt" id="btnSettingsHome" aria-label="설정">⚙️ 설정</button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.7.1</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.8</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -2307,8 +2417,15 @@ body.admin-on .admin-inbox{display:flex}
   <div class="hand-wrap">
     <div class="hand-head">
       <div class="mana-orb" id="manaOrb"><span id="manaNow">3</span><i>/</i><span id="manaMax">3</span></div>
-      <div class="pile-info" id="pileInfo">덱 10 · 버림 0</div>
-      <button class="link-btn" id="btnDeck">덱</button>
+      <div class="pile-info" id="pileInfo" role="group" aria-label="덱과 버린 더미">
+        <button class="pile-btn" id="btnDrawPile" type="button" aria-label="뽑을 덱 보기">뽑을 덱 <b id="drawN">0</b></button>
+        <button class="pile-btn" id="btnDiscPile" type="button" aria-label="버린 덱 보기">버린 덱 <b id="discN">0</b></button>
+      </div>
+      <div class="hh-tools">
+        <button class="spd-btn" id="btnSpeed" type="button" aria-pressed="false" aria-label="전투 배속 1배">1x</button>
+        <button class="hud-btn" id="btnBattleLog" type="button" aria-label="전투 기록"><span aria-hidden="true">📜</span></button>
+        <button class="link-btn" id="btnDeck">덱</button>
+      </div>
     </div>
     <div class="hand" id="hand"></div>
     <div class="hint-bar" id="hintBar"></div>
@@ -2419,10 +2536,36 @@ body.admin-on .admin-inbox{display:flex}
       <span class="modal-title">🏆 업적</span>
       <button class="modal-close" id="achvClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
     </div>
+    <div class="tabs" id="achvTabs" role="tablist">
+      <button class="tab on" data-atab="list" role="tab" aria-selected="true">업적 목록</button>
+      <button class="tab" data-atab="rewards" role="tab" aria-selected="false">보상 · 꾸미기</button>
+    </div>
     <div class="modal-body" id="achvBody"></div>
   </div>
 </div>
 <div id="achieveToast" class="ach-toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+<!-- ============ v2.8 PILE VIEWER ============ -->
+<div class="modal" id="pileModal" role="dialog" aria-label="덱 확인">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <span class="modal-title" id="pileTitle">뽑을 덱</span>
+      <button class="modal-close" id="pileClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="pileBody"></div>
+  </div>
+</div>
+
+<!-- ============ v2.8 BATTLE LOG ============ -->
+<div class="modal" id="battleLogModal" role="dialog" aria-label="전투 기록">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <span class="modal-title">📜 전투 기록</span>
+      <button class="modal-close" id="blogClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="blogBody"></div>
+  </div>
+</div>
 
 <!-- ============ UNIT INSPECT ============ -->
 <div class="modal" id="unitInspectModal" role="dialog" aria-label="유닛 정보">
@@ -2518,7 +2661,7 @@ body.admin-on .admin-inbox{display:flex}
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <button type="button" class="set-row set-row-info" id="setGameInfo" role="button" tabindex="0" aria-haspopup="dialog" aria-label="게임 정보 · 개인정보 처리방침 보기">
-        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.7.1 · 개인정보 처리방침 보기</span></span>
+        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.8 · 개인정보 처리방침 보기</span></span>
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <p class="set-foot">언어 · 배경 음악 · 효과음 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.</p>
@@ -3429,7 +3572,7 @@ var I18N_V26 = {
     'Language, music and sound settings are saved on this device and kept the next time you open it.',
   '언어 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.':
     'Language settings are saved on this device and kept the next time you open it.',
-  '버전 v2.7.1 · 개인정보 처리방침 보기': 'v2.7.1 · View Privacy Policy',
+  '버전 v2.8 · 개인정보 처리방침 보기': 'v2.8 · View Privacy Policy',
   '탭하여 건너뛰기': 'Tap to skip',
   '보스 출현': 'BOSS ENCOUNTER',
   '중간 보스 출현': 'MID BOSS ENCOUNTER',
@@ -3450,6 +3593,28 @@ var I18N_V27 = {
   '불러오': 'Load'
 };
 for(var _i18nV27 in I18N_V27){ if(I18N[_i18nV27] === undefined) I18N[_i18nV27] = I18N_V27[_i18nV27]; }
+
+/* v2.8 — 도감·업적 보상(칭호 · 카드 테두리) · 전투 편의성의 정적 라벨 */
+var I18N_V28 = {
+  '업적 목록': 'Achievements',
+  '보상 · 꾸미기': 'Rewards & Style',
+  '뽑을 덱': 'Draw',
+  '버린 덱': 'Discard',
+  '뽑을 덱 보기': 'View draw pile',
+  '버린 덱 보기': 'View discard pile',
+  '덱과 버린 더미': 'Deck and discard piles',
+  '전투 기록': 'Battle log',
+  '전투 배속 1배': 'Battle speed ×1',
+  '전투 배속 2배': 'Battle speed ×2',
+  '덱 확인': 'Deck view',
+  '📜 전투 기록': '📜 Battle Log',
+  '칭호': 'Title',
+  '카드 테두리': 'Card frame',
+  '장착 중': 'Equipped',
+  '눌러 장착': 'Tap to equip',
+  '미해금': 'Locked'
+};
+for(var _i18nV28 in I18N_V28){ if(I18N[_i18nV28] === undefined) I18N[_i18nV28] = I18N_V28[_i18nV28]; }
 
 var I18N_RE = null, I18N_KEYS = null, I18N_HTML_RE = null;
 function i18nHtmlIndex(){
@@ -3673,6 +3838,8 @@ function setLang(l){
   }
   if(typeof renderCamp === 'function' && CAMP.open) renderCamp();
   if(typeof renderAchv === 'function' && achvOpen()) renderAchv();
+  if(typeof refreshBattleQoL === 'function') refreshBattleQoL();
+  if(typeof refreshDecorUi === 'function') refreshDecorUi();
   if(typeof renderSettings === 'function') renderSettings();
   if(typeof updateSound === 'function') updateSound();
   if(typeof bossIntroRelabel === 'function') bossIntroRelabel();
@@ -4433,7 +4600,7 @@ function handSize(){ return 5 + (hasRelic('geometric_rein')?1:0); }
 function pushFx(elId, text, cls){
   state.pendingFx.push({ id:elId, text:text, cls:cls||'' });
 }
-function log(html){ state.logLine = html; }
+function log(html){ state.logLine = html; blogPush(html); }
 
 /* DOM 쓰기 캐시 — 내용이 그대로인 컨테이너는 다시 그리지 않는다(innerHTML 재파싱·레이아웃 0). */
 var DOM_HTML = new WeakMap(), DOM_TEXT = new WeakMap();
@@ -4534,12 +4701,13 @@ function applyPulse(id, cls, ms, delay){
     el.classList.remove(cls);
     void el.offsetWidth;
     el.classList.add(cls);
+    spdAnims(el);
     var k = id + '|' + cls;
     if(PULSE_TIMERS[k]) clearTimeout(PULSE_TIMERS[k]);
     PULSE_TIMERS[k] = setTimeout(function(){
       var cur = document.getElementById(id);
       if(cur && cur.classList) cur.classList.remove(cls);
-    }, (ms || 420) + 40);
+    }, waitMs((ms || 420) + 40));
   };
   if(delay) setTimeout(run, delay); else run();
 }
@@ -4868,7 +5036,8 @@ function mountVfx(s){
   if(opts.delay) d.style.setProperty('--d', opts.delay + 'ms');
   d.innerHTML = VFX_HTML[s.kind] || '';
   layer.appendChild(d);
-  setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, (opts.delay || 0) + 900);
+  spdAnims(d);
+  setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, waitMs((opts.delay || 0) + 900));
 }
 
 function pushVfx(id, kind, opts){ state.pendingVfx.push({ id:id, kind:kind, opts:opts || {} }); }
@@ -4878,7 +5047,7 @@ function screenFlash(kind, ms){
   if(!f || !f.classList) return;
   f.className = kind ? ('on ' + kind) : 'on';
   if(screenFlash.t) clearTimeout(screenFlash.t);
-  screenFlash.t = setTimeout(function(){ f.className = ''; }, ms || 110);
+  screenFlash.t = setTimeout(function(){ f.className = ''; }, waitMs(ms || 110));
 }
 
 /* ============================================================
@@ -5127,12 +5296,12 @@ async function forceCorrosion(p){
   sfx('omok');
   shakeScreen();
   render();
-  await sleep(950);
+  await sleep(waitMs(950));
   blackout(p, true);          // 실제 침식 — 이성을 잃고 피아를 가리지 않고 휩쓴다
   banner('심연 잠식', p.name + '의 이성이 무너졌다', true, 1400);
   render();
   tutorJump('corrode');
-  await sleep(700);
+  await sleep(waitMs(700));
 }
 
 /* ---------- stones ---------- */
@@ -5212,7 +5381,7 @@ function executeOmok(){
 async function checkOmok(){
   if(omokLineColor()){
     executeOmok();
-    await sleep(700);
+    await sleep(waitMs(700));
     return true;
   }
   return false;
@@ -5375,6 +5544,7 @@ function playCard(idx, targetObj){
   }
   sfx('card');
 
+  var __snap = combatSnap();
   ACTOR = owner;
   if(adminOn()){
     /* 금기의 손 — 원래 효과 대신 99 고정 피해 */
@@ -5412,6 +5582,7 @@ function playCard(idx, targetObj){
     if(state.res[d] === 2) triggerResonance(d, owner);
   }
 
+  blogCardPlay(card, targetObj, __snap);
   render();
   tutorEvent('play');
   if(!checkWin()) checkLose();
@@ -5518,7 +5689,7 @@ function endTurn(){
   render();
 
   (async function(){
-    await sleep(260);
+    await sleep(waitMs(260));
 
     // 바둑통 뚜껑
     if(hasRelic('go_bowl_lid') && Math.random() < 0.5){
@@ -5541,7 +5712,7 @@ function endTurn(){
     if(checkWin()) return;
 
     state.turn += 1;
-    await sleep(220);
+    await sleep(waitMs(220));
     beginPlayerTurn(false);
   })();
 }
@@ -5560,7 +5731,7 @@ async function enemyPhase(){
       await executeIntent(e, e.intents[j]);
       E_ACTOR = null;
       render();
-      await sleep(430);
+      await sleep(waitMs(430));
     }
   }
 }
@@ -5667,7 +5838,7 @@ async function executeIntent(e, it){
     pushVfx('en-' + e.uid, 'corrupt', { size:76, delay:20 });
     sfx('res');
     render();
-    await sleep(420);
+    await sleep(waitMs(420));
     if(ct) await forceCorrosion(ct);
     render();
     return;
@@ -5680,7 +5851,7 @@ async function executeIntent(e, it){
     state.party.forEach(function(p){ if(p.alive && !p.stone) p.stone = color; });
     log('<b>' + e.name + '</b>이(가) 마지막 한 점을 놓았다.');
     render();
-    await sleep(320);
+    await sleep(waitMs(320));
     executeOmok();
     // 추가 타격
     alivePieces().forEach(function(p){ hitAlly(p, it.dmg + e.str); });
@@ -5691,6 +5862,7 @@ async function executeIntent(e, it){
   if(it.aoe){
     log('<b>' + e.name + '</b>의 <span class="c">' + it.name + '</span> — 모든 기물을 덮친다.');
     pushPulse('en-' + e.uid, 'lunge-down', 440);
+    var __aoeHp = alivePieces().map(function(p){ return p.hp; });
     alivePieces().forEach(function(p, i){
       hitAlly(p, it.dmg + e.str);
     });
@@ -5700,9 +5872,12 @@ async function executeIntent(e, it){
       var frees = alivePieces().filter(function(p){ return !p.stone; });
       shuffle(frees).slice(0, 2).forEach(function(p){ placeStone(p, col); });
     }
+    var __aoeDealt = 0;
+    alivePieces().forEach(function(p, i){ __aoeDealt += Math.max(0, __aoeHp[i] - p.hp); });
+    if(__aoeDealt) blogPush('<span class="k">' + vL('전체 피해', 'all dmg') + '</span> <span class="bl-dmg">-' + __aoeDealt + '</span>', 'hit');
     render();
     if(!alivePieces().length) return;
-    await sleep(200);
+    await sleep(waitMs(200));
     return;
   }
 
@@ -5712,13 +5887,16 @@ async function executeIntent(e, it){
   log('<b>' + e.name + '</b>의 <span class="c">' + it.name + '</span> → ' + t.name);
   pushPulse('en-' + e.uid, 'lunge-down', 440);
   var hits = it.hits || 1;
+  var __hp0 = t.hp;
   for(var h=0; h<hits; h++){
     if(!t.alive) break;
     hitAlly(t, it.dmg + e.str);
     sfx('hit');
     render();
-    await sleep(180);
+    await sleep(waitMs(180));
   }
+  var __dealt = Math.max(0, __hp0 - Math.max(0, t.hp));
+  if(__dealt) blogPush('<span class="k">' + vL('피격', 'hit') + '</span> ' + tr(t.name) + ' <span class="bl-dmg">-' + __dealt + ' HP</span>', 'hit');
   if(it.weak && t.alive){
     applyWeak(t, it.weak);
     log('<b>' + t.name + '</b>에게 속박 — 약화 ' + it.weak + '.');
@@ -5796,7 +5974,7 @@ function checkWin(){
       if(pbKey) storyPlayOnce(pbKey, showReward);
       else showReward();
     } else showReward();
-  }, 760);
+  }, waitMs(760));
   return true;
 }
 
@@ -5804,7 +5982,7 @@ function checkLose(){
   if(alivePieces().length) return false;
   state.busy = true;
   if(!bgmStinger('defeat')) sfx('lose');
-  setTimeout(function(){ showResult(false); }, 760);
+  setTimeout(function(){ showResult(false); }, waitMs(760));
   return true;
 }
 
@@ -5869,6 +6047,10 @@ function startBattleNow(){
   if(hasRelic('wall_fragment')) state.party.forEach(function(p){ if(p.alive) p.shield += 6; });
 
   showScreen('battle');
+  blogClear();
+  if(spdLevel() === 2) applySpeedClass();
+  blogPush(vL('전투 시작 — ' + state.stage + ' / ' + stageCount(state.chapter) + '판',
+    'Battle start — stage ' + state.stage + ' of ' + stageCount(state.chapter)), 'start');
   state.tutorMuted = false;
   tutorBegin();
   /* v2.6 — 판에 들어선 순간, 보스라면 경고 컷인을 먼저 보여 준다 (스토리는 이미 닫힌 뒤) */
@@ -6388,8 +6570,9 @@ function renderMana(){
   setText(max, state.manaMax);
   if(orb) orb.classList.toggle('spent', state.mana === 0);
 
-  var pile = byId('pileInfo');
-  setText(pile, '덱 ' + state.draw.length + ' · 버림 ' + state.discard.length);
+  /* v2.8 — 뽑을 덱 / 버린 덱은 각각 눌러서 확인하는 버튼이 되었다 */
+  setText(byId('drawN'), state.draw.length);
+  setText(byId('discN'), state.discard.length);
 
   setText(byId('stageChip'), state.stage + ' / ' + stageCount(state.chapter));
   setText(byId('turnChip'), '턴 ' + state.turn);
@@ -6728,7 +6911,8 @@ function flushFx(){
     d.style.left = (r.left + r.width / 2 + (Math.random() * 20 - 10)) + 'px';
     d.style.top = (r.top + r.height * 0.42) + 'px';
     layer.appendChild(d);
-    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, 1150);
+    spdAnims(d);
+    setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, waitMs(1150));
   });
 
   // impact sprites — placed on the freshly rendered target
@@ -6746,21 +6930,23 @@ function banner(a, b, danger, ms){
   fxRoot().appendChild(d);
   if(d.offsetWidth !== undefined){ void d.offsetWidth; }
   if(d.classList) d.classList.add('show');
-  setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, ms || 1900);
+  spdAnims(d);
+  setTimeout(function(){ if(d.parentNode) d.parentNode.removeChild(d); }, waitMs(ms || 1900));
 }
 
 function pillarDrop(){
   var p = document.createElement('div');
   p.className = 'pillar drop';
   fxRoot().appendChild(p);
-  setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, 900);
+  spdAnims(p);
+  setTimeout(function(){ if(p.parentNode) p.parentNode.removeChild(p); }, waitMs(900));
 }
 
 function shakeScreen(){
   var app = document.getElementById('app');
   if(!app || !app.classList) return;
   app.classList.add('shake-screen');
-  setTimeout(function(){ app.classList.remove('shake-screen'); }, 520);
+  setTimeout(function(){ app.classList.remove('shake-screen'); }, waitMs(520));
 }
 
 var toastTimer = null;
@@ -7706,12 +7892,14 @@ function achvDate(ts){
   var p = function(n){ return (n < 10 ? '0' : '') + n; };
   return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
 }
+var ACHV_TAB = 'list';
 function achvOpen(){
   var m = document.getElementById('achieveModal');
   return !!(m && m.classList && m.classList.contains('open'));
 }
 function openAchv(){
-  renderAchv();
+  ACHV_TAB = 'list';
+  renderAchv('list');
   var m = document.getElementById('achieveModal');
   if(m) m.classList.add('open');
   sfx('click');
@@ -7725,26 +7913,42 @@ function refreshAchvCounters(){
   var st = document.getElementById('menuAchieveState');
   if(st) st.textContent = n + ' / ' + total;
 }
-function renderAchv(){
-  var o = achvData(), n = achvCount(), total = ACHV.length;
+/* v2.8 — 업적 모달은 두 탭으로 나뉜다: 업적 목록 / 보상 · 꾸미기 */
+function renderAchv(tab){
+  if(tab === 'list' || tab === 'rewards') ACHV_TAB = tab;
+  var tabsEl = document.getElementById('achvTabs');
+  if(tabsEl){
+    var bs = tabsEl.querySelectorAll('.tab');
+    for(var i = 0; i < bs.length; i++){
+      var on = bs[i].getAttribute('data-atab') === ACHV_TAB;
+      bs[i].className = 'tab' + (on ? ' on' : '');
+      bs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+  }
   var body = document.getElementById('achvBody');
   if(body){
-    var html = '<div class="ach-head"><span class="ach-count">' + n + ' / ' + total + '</span>'
-      + '<span class="camp-sub">' + vL('해금한 업적', 'Achievements unlocked') + '</span></div>'
-      + '<div class="ach-bar"><i style="width:' + Math.round(n / total * 100) + '%"></i></div>'
-      + '<div class="ach-grid">' + ACHV.map(function(a){
-          var on = !!o[a.id];
-          return '<div class="ach-card' + (on ? ' on' : '') + '" data-ach="' + a.id + '">'
-            + '<span class="ai" aria-hidden="true">' + a.ico + '</span>'
-            + '<span class="am"><span class="an">' + (LANG === 'en' ? a.en : a.ko) + '</span>'
-            + '<span class="ad">' + (LANG === 'en' ? a.de : a.dk) + '</span>'
-            + '<span class="at">' + (on ? achvDate(o[a.id]) : vL('아직 해금되지 않음', 'Not unlocked yet')) + '</span></span></div>';
-        }).join('') + '</div>'
-      + '<div class="ach-foot">' + vL('업적은 이 기기에 저장되고, 계정 저장본에도 함께 담긴다.',
-          'Achievements are kept on this device and travel with the cloud save.') + '</div>';
-    setHTML(body, html);
+    if(ACHV_TAB === 'rewards') renderAchvRewards(body);
+    else renderAchvList(body);
   }
   refreshAchvCounters();
+}
+
+function renderAchvList(body){
+  var o = achvData(), n = achvCount(), total = ACHV.length;
+  var html = '<div class="ach-head"><span class="ach-count">' + n + ' / ' + total + '</span>'
+    + '<span class="camp-sub">' + vL('해금한 업적', 'Achievements unlocked') + '</span></div>'
+    + '<div class="ach-bar"><i style="width:' + Math.round(n / total * 100) + '%"></i></div>'
+    + '<div class="ach-grid">' + ACHV.map(function(a){
+        var on = !!o[a.id];
+        return '<div class="ach-card' + (on ? ' on' : '') + '" data-ach="' + a.id + '">'
+          + '<span class="ai" aria-hidden="true">' + a.ico + '</span>'
+          + '<span class="am"><span class="an">' + (LANG === 'en' ? a.en : a.ko) + '</span>'
+          + '<span class="ad">' + (LANG === 'en' ? a.de : a.dk) + '</span>'
+          + '<span class="at">' + (on ? achvDate(o[a.id]) : vL('아직 해금되지 않음', 'Not unlocked yet')) + '</span></span></div>';
+      }).join('') + '</div>'
+    + '<div class="ach-foot">' + vL('업적은 이 기기에 저장되고, 계정 저장본에도 함께 담긴다.',
+        'Achievements are kept on this device and travel with the cloud save.') + '</div>';
+  setHTML(body, html);
 }
 function achvCheckCodex(){
   if(typeof codexTotal !== 'function' || typeof codexCount !== 'function') return;
@@ -7752,6 +7956,370 @@ function achvCheckCodex(){
   if(!total) return;
   if(codexCount() / total >= 0.5) achvUnlock('codex_half');
 }
+
+/* ============================================================
+   15d. v2.8 — 칭호 · 카드 테두리 테마 (fb_title · fb_card_theme)
+   업적(fb_achievements)과 도감 해금률에 묶어 열고, 한 번 눌러 장착한다.
+   두 키 모두 fb_* 이라 클라우드 저장본에 그대로 담긴다.
+   ============================================================ */
+var TITLE_KEY = 'fb_title';
+var THEME_KEY = 'fb_card_theme';
+
+function codexPct(){
+  var t = codexTotal();
+  if(!t) return 0;
+  return Math.round(codexCount() / t * 100);
+}
+
+var TITLES = [
+  { id:'default',   ico:'🖋', ko:'깨어난 기보사', en:'Awakened Recorder',
+    dk:'기본 칭호 — 처음부터 주어진다.', de:'Default title — yours from the start.',
+    need:function(){ return true; } },
+  { id:'pioneer',   ico:'🧭', ko:'반상의 개척자', en:'Pioneer of the Board',
+    dk:'0장 《무너진 반상》을 클리어한다.', de:'Clear Chapter 0 — The Broken Board.',
+    need:function(){ return achvHas('tut_clear'); } },
+  { id:'forest',    ico:'🏯', ko:'숲의 정복자', en:'Conqueror of the Forest',
+    dk:'1장 《오목의 숲》을 클리어한다.', de:'Clear Chapter 1 — Forest of Omok.',
+    need:function(){ return achvHas('ch1_clear'); } },
+  { id:'flawless',  ico:'🛡', ko:'무결의 지휘관', en:'Commander of Integrity',
+    dk:'아무도 쓰러지지 않고 1장을 클리어하거나, 압도적 승리로 보스를 꺾는다.',
+    de:'Clear Chapter 1 with no piece fallen, or beat the boss in an overwhelming victory.',
+    need:function(){ return achvHas('ch1_nodeath') || achvHas('boss_healthy'); } },
+  { id:'abyss',     ico:'🌀', ko:'심연을 걷는 자', en:'Walker of the Abyss',
+    dk:'아군이 심연 잠식 상태인 채로 승리한다.', de:'Win a battle with an ally under Abyssal Corrosion.',
+    need:function(){ return achvHas('win_corrupted'); } },
+  { id:'campfire',  ico:'🔥', ko:'모닥불의 벗', en:'Friend of the Campfire',
+    dk:'정비 구간에서 카드를 강화하거나 제거한다.', de:'Upgrade or remove a card at a camp.',
+    need:function(){ return achvHas('first_camp'); } },
+  { id:'collector', ico:'📖', ko:'만물 수집가', en:'Collector of All Things',
+    dk:'도감을 50% 이상 해금한다.', de:'Unlock 50% or more of the codex.',
+    need:function(){ return codexPct() >= 50; } },
+  { id:'legend',    ico:'👑', ko:'전설의 기록자', en:'Legendary Chronicler',
+    dk:'도감 100% 또는 업적 10개 이상.', de:'Codex 100%, or 10 or more achievements.',
+    need:function(){ return codexPct() >= 100 || achvCount() >= 10; } }
+];
+
+var THEMES = [
+  { id:'default', ko:'기본 흑요석', en:'Obsidian Default',
+    dk:'기본 카드 테두리 — 처음부터 주어진다.', de:'Default card frame — yours from the start.',
+    need:function(){ return true; } },
+  { id:'gold',    ko:'금빛 왕관', en:'Golden Crown',
+    dk:'1장 《오목의 숲》을 클리어한다.', de:'Clear Chapter 1 — Forest of Omok.',
+    need:function(){ return achvHas('ch1_clear'); } },
+  { id:'abyss',   ko:'심연의 자수정', en:'Abyssal Amethyst',
+    dk:'심연 잠식 상태로 승리하거나, 업적을 4개 이상 해금한다.',
+    de:'Win under Abyssal Corrosion, or unlock 4 or more achievements.',
+    need:function(){ return achvHas('win_corrupted') || achvCount() >= 4; } },
+  { id:'silver',  ko:'백은 성좌', en:'Silver Constellation',
+    dk:'도감 50% 이상 또는 업적 8개 이상.', de:'Codex 50% or more, or 8 or more achievements.',
+    need:function(){ return codexPct() >= 50 || achvCount() >= 8; } }
+];
+
+var TITLE_BY_ID = {}, THEME_BY_ID = {}, THEME_CLASSES = ['theme-default','theme-gold','theme-abyss','theme-silver'];
+TITLES.forEach(function(t){ TITLE_BY_ID[t.id] = t; });
+THEMES.forEach(function(t){ THEME_BY_ID[t.id] = t; });
+
+function itemUnlocked(it){ try{ return !!(it && it.need()); }catch(e){ return false; } }
+function titleById(id){ return TITLE_BY_ID[id] || TITLES[0]; }
+function themeById(id){ return THEME_BY_ID[id] || THEMES[0]; }
+function equippedTitle(){
+  var it = titleById(LS.get(TITLE_KEY, 'default'));
+  return itemUnlocked(it) ? it : TITLES[0];
+}
+function equippedTheme(){
+  var it = themeById(LS.get(THEME_KEY, 'default'));
+  return itemUnlocked(it) ? it : THEMES[0];
+}
+function titleName(it){ return vL(it.ko, it.en); }
+function themeName(it){ return vL(it.ko, it.en); }
+function itemCond(it){ return vL(it.dk, it.de); }
+
+/* 저장값 검증 — 해금되지 않은 칭호·테마가 저장돼 있으면 기본값으로 되돌린다 */
+function validateDecor(){
+  var th = themeById(LS.get(THEME_KEY, 'default'));
+  if(!THEME_BY_ID[th.id] || !itemUnlocked(th)) LS.set(THEME_KEY, 'default');
+  var ti = titleById(LS.get(TITLE_KEY, 'default'));
+  if(!TITLE_BY_ID[ti.id] || !itemUnlocked(ti)) LS.set(TITLE_KEY, 'default');
+}
+
+function applyDecor(){
+  var th = equippedTheme();
+  if(document.body && document.body.classList){
+    THEME_CLASSES.forEach(function(c){ document.body.classList.remove(c); });
+    document.body.classList.add('theme-' + th.id);
+  }
+  refreshDecorUi();
+}
+function refreshDecorUi(){
+  var tx = document.getElementById('recTitleTx');
+  if(tx) tx.textContent = titleName(equippedTitle());
+}
+function equipTitle(id){
+  var it = TITLE_BY_ID[id];
+  if(!it) return false;
+  if(!itemUnlocked(it)){
+    toast(vL('아직 해금되지 않은 칭호입니다', 'This title is not unlocked yet'));
+    sfx('click');
+    return false;
+  }
+  LS.set(TITLE_KEY, it.id);
+  applyDecor();
+  if(achvOpen()) renderAchv('rewards');
+  sfx('res');
+  toast(vL('칭호 · ' + it.ko, 'Title · ' + it.en));
+  return true;
+}
+function equipTheme(id){
+  var it = THEME_BY_ID[id];
+  if(!it) return false;
+  if(!itemUnlocked(it)){
+    toast(vL('아직 해금되지 않은 테마입니다', 'This card frame is not unlocked yet'));
+    sfx('click');
+    return false;
+  }
+  LS.set(THEME_KEY, it.id);
+  applyDecor();
+  if(achvOpen()) renderAchv('rewards');
+  sfx('res');
+  toast(vL('카드 테두리 · ' + it.ko, 'Card frame · ' + it.en));
+  return true;
+}
+
+/* 보상 · 꾸미기 탭 — 칭호 8종 · 카드 테두리 4종, 잠긴 것은 조건을 그대로 보여 준다 */
+function renderAchvRewards(body){
+  var curT = equippedTitle().id, curH = equippedTheme().id;
+  var nT = TITLES.filter(itemUnlocked).length, nH = THEMES.filter(itemUnlocked).length;
+  var html = '<div class="rw-lede">' + vL('업적과 도감으로 열리는 보상입니다. 해금한 칭호와 카드 테두리는 한 번 눌러 장착하고, 계정 저장본에도 함께 담깁니다.',
+      'Rewards opened by achievements and the codex. Tap an unlocked title or card frame to equip it — it travels with the cloud save too.') + '</div>';
+
+  html += '<div class="rw-sec"><div class="rw-head"><span class="rw-h">' + vL('칭호', 'TITLES') + '</span>'
+    + '<span class="rw-cnt">' + nT + ' / ' + TITLES.length + '</span></div><div class="rw-grid">';
+  TITLES.forEach(function(it){
+    var on = itemUnlocked(it), eq = (it.id === curT);
+    html += '<button type="button" class="rw-card' + (on ? ' on' : ' lock') + (eq ? ' eq' : '') + '" data-tit="' + it.id + '" aria-pressed="' + (eq ? 'true' : 'false') + '">'
+      + '<span class="rw-ico" aria-hidden="true">' + it.ico + '</span>'
+      + '<span class="rw-main"><span class="rw-nm">' + titleName(it) + '</span>'
+      + '<span class="rw-d">' + itemCond(it) + '</span></span>'
+      + '<span class="rw-tag">' + (eq ? vL('장착 중', 'Equipped') : (on ? vL('눌러 장착', 'Tap to equip') : vL('미해금', 'Locked'))) + '</span>'
+      + '</button>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="rw-sec"><div class="rw-head"><span class="rw-h">' + vL('카드 테두리', 'CARD FRAMES') + '</span>'
+    + '<span class="rw-cnt">' + nH + ' / ' + THEMES.length + '</span></div><div class="th-grid">';
+  THEMES.forEach(function(it){
+    var on = itemUnlocked(it), eq = (it.id === curH);
+    html += '<button type="button" class="th-tile theme-' + it.id + (on ? '' : ' lock') + (eq ? ' eq' : '') + '" data-th="' + it.id + '" aria-pressed="' + (eq ? 'true' : 'false') + '">'
+      + '<span class="th-mini" aria-hidden="true"></span>'
+      + '<span class="th-main"><span class="th-nm">' + themeName(it) + '</span><span class="th-d">' + itemCond(it) + '</span></span>'
+      + '<span class="rw-tag">' + (eq ? vL('장착 중', 'Equipped') : (on ? vL('눌러 장착', 'Tap to equip') : vL('미해금', 'Locked'))) + '</span>'
+      + '</button>';
+  });
+  html += '</div></div>';
+
+  html += '<div class="ach-foot">' + vL('칭호는 타이틀 화면의 기보사 이름 위에, 카드 테두리는 손패 · 덱 · 보상 카드에 적용됩니다.',
+      'The title shows above the recorder name on the title screen; the card frame applies to hand, deck and reward cards.') + '</div>';
+  setHTML(body, html);
+}
+
+/* ============================================================
+   15e. v2.8 — 전투 편의성 (1x/2x 배속 · 덱 확인 · 전투 기록)
+   ============================================================ */
+var SPEED_KEY = 'fb_speed';
+function spdLevel(){ return LS.get(SPEED_KEY, '1') === '2' ? 2 : 1; }
+/* 전투 연출·대기의 모든 시간은 이 한 곳을 지난다 — 2x 면 절반 */
+function waitMs(ms){ return spdLevel() === 2 ? Math.max(0, Math.round(ms / 2)) : ms; }
+
+/* 새로 만든 연출 요소의 애니메이션도 같은 배속으로 */
+function spdAnims(el){
+  if(!el || spdLevel() !== 2) return;
+  var list = null;
+  try{ list = el.getAnimations ? el.getAnimations({ subtree:true }) : null; }catch(e){ list = null; }
+  if(!list) return;
+  for(var i = 0; i < list.length; i++){ try{ list[i].playbackRate = 2; }catch(e){} }
+}
+
+function setSpeed(v){
+  LS.set(SPEED_KEY, v === 2 ? '2' : '1');
+  applySpeedClass();
+  refreshBattleQoL();
+  sfx('click');
+  toast(vL('전투 배속 ' + spdLevel() + '배', 'Battle speed ×' + spdLevel()));
+}
+function toggleSpeed(){ setSpeed(spdLevel() === 2 ? 1 : 2); }
+/* #app 안에서 이미 돌고 있는 연출도 배속에 맞춘다 (보스 컷인 · 배너 등) */
+function applySpeedClass(){
+  var app = document.getElementById('app');
+  if(!app) return;
+  if(app.classList) app.classList.toggle('spd-2x', spdLevel() === 2);
+  spdAnims(app);
+}
+
+/* HUD 상태(배속 · 더미 숫자 · 버튼 라벨)를 한 번에 맞춘다 */
+function refreshBattleQoL(){
+  var b = document.getElementById('btnSpeed');
+  if(b){
+    var s2 = (spdLevel() === 2);
+    b.textContent = s2 ? '2x' : '1x';
+    b.classList.toggle('on', s2);
+    b.setAttribute('aria-pressed', s2 ? 'true' : 'false');
+    b.setAttribute('aria-label', vL('전투 배속 ' + spdLevel() + '배', 'Battle speed ×' + spdLevel()));
+  }
+  setText(document.getElementById('drawN'), (state.draw || []).length);
+  setText(document.getElementById('discN'), (state.discard || []).length);
+  var dp = document.getElementById('btnDrawPile');
+  if(dp) dp.setAttribute('aria-label', vL('뽑을 덱 보기', 'View draw pile'));
+  var ep = document.getElementById('btnDiscPile');
+  if(ep) ep.setAttribute('aria-label', vL('버린 덱 보기', 'View discard pile'));
+  var lb = document.getElementById('btnBattleLog');
+  if(lb) lb.setAttribute('aria-label', vL('전투 기록', 'Battle log'));
+  if(pileOpen()) renderPile();
+  if(blogOpen()) renderBattleLog();
+}
+
+/* ---------- 뽑을 덱 / 버린 덱 보기 ---------- */
+function pileOpen(){
+  var m = document.getElementById('pileModal');
+  return !!(m && m.classList && m.classList.contains('open'));
+}
+/* 뽑을 덱은 실제 섞인 순서를 감춘다 — 계율 → 비용 → 이름 → 강화 순으로 고정 정렬 */
+function pileSorted(ids){
+  return ids.slice().sort(function(a, b){
+    var ca = cardOf(a), cb = cardOf(b);
+    if(!ca || !cb) return 0;
+    if(ca.d !== cb.d) return ca.d < cb.d ? -1 : 1;
+    if(ca.c !== cb.c) return ca.c - cb.c;
+    if(ca.name !== cb.name) return ca.name < cb.name ? -1 : 1;
+    return (isUpCard(a) ? 1 : 0) - (isUpCard(b) ? 1 : 0);
+  });
+}
+function openPile(which){
+  state.pileView = (which === 'discard') ? 'discard' : 'draw';
+  renderPile();
+  var m = document.getElementById('pileModal');
+  if(m) m.classList.add('open');
+  sfx('click');
+}
+function closePile(){
+  var m = document.getElementById('pileModal');
+  if(m) m.classList.remove('open');
+}
+function renderPile(){
+  var which = (state.pileView === 'discard') ? 'discard' : 'draw';
+  var ids = which === 'draw' ? pileSorted(state.draw || []) : (state.discard || []).slice().reverse();
+  var title = document.getElementById('pileTitle');
+  if(title) title.textContent = which === 'draw'
+    ? vL('뽑을 덱 · ' + ids.length + '장', 'Draw pile · ' + ids.length)
+    : vL('버린 덱 · ' + ids.length + '장', 'Discard pile · ' + ids.length);
+  var body = document.getElementById('pileBody');
+  if(!body) return;
+  var note = which === 'draw'
+    ? vL('무작위 순서로 표시됩니다 — 실제로 뽑히는 순서와는 다릅니다.', 'Shown in a fixed order — not the order they will be drawn.')
+    : vL('최근에 버린 카드부터 보여 줍니다.', 'Most recently discarded first.');
+  if(!ids.length){
+    setHTML(body, '<div class="pl-note">' + note + '</div><div class="bl-empty">' + vL('이 더미에는 카드가 없습니다.', 'There are no cards in this pile.') + '</div>');
+    return;
+  }
+  var html = '<div class="pl-note">' + note + '</div><div class="pl-list">';
+  ids.forEach(function(id){
+    var c = cardOf(id);
+    if(!c) return;
+    var owner = c.o ? PIECE_BY_ID[c.o] : null;
+    html += '<div class="pl-row" data-cid="' + id + '">'
+      + '<span class="pl-cost' + (cardCostOf(id) === 0 ? ' free' : '') + '">' + cardCostOf(id) + '</span>'
+      + '<span class="pl-main"><span class="pl-nm">' + tr(c.name) + (isUpCard(id) ? '<b class="up-tag"> +</b>' : '') + '</span>'
+      + '<span class="pl-meta">' + tr(c.d) + (owner ? ' · ' + tr(owner.name) : '') + '</span>'
+      + '<span class="pl-tx">' + c.txt + '</span></span></div>';
+  });
+  html += '</div>';
+  setHTML(body, html);
+  body.scrollTop = 0;
+}
+
+/* ---------- 전투 기록 (최근 100줄) ---------- */
+var BLOG = [], BLOG_MAX = 100;
+function blogPush(html, cls){
+  if(!html) return;
+  BLOG.push({ t: state.turn || 1, c: cls || '', h: html });
+  if(BLOG.length > BLOG_MAX) BLOG.splice(0, BLOG.length - BLOG_MAX);
+}
+function blogClear(){ BLOG = []; }
+function blogOpen(){
+  var m = document.getElementById('battleLogModal');
+  return !!(m && m.classList && m.classList.contains('open'));
+}
+function openBattleLog(){
+  renderBattleLog();
+  var m = document.getElementById('battleLogModal');
+  if(m) m.classList.add('open');
+  sfx('click');
+}
+function closeBattleLog(){
+  var m = document.getElementById('battleLogModal');
+  if(m) m.classList.remove('open');
+}
+function renderBattleLog(){
+  var body = document.getElementById('blogBody');
+  if(!body) return;
+  if(!BLOG.length){
+    setHTML(body, '<div class="bl-empty">' + vL('아직 기록이 없습니다. 카드를 펼치고 턴을 넘기면 이곳에 쌓입니다.',
+      'No entries yet. Play cards and end turns, and the record piles up here.') + '</div>');
+    return;
+  }
+  var html = '', last = -1;
+  BLOG.forEach(function(e){
+    if(e.t !== last){
+      html += '<div class="bl-turn"><span>' + vL('제 ' + e.t + ' 턴', 'Turn ' + e.t) + '</span></div>';
+      last = e.t;
+    }
+    html += '<div class="bl-row ' + (e.c || '') + '">' + e.h + '</div>';
+  });
+  setHTML(body, html);
+  body.scrollTop = body.scrollHeight;
+}
+
+/* 카드 한 장의 결과 — 피해 · 보호막 · 회복 · SP 변화를 한 줄로 */
+function combatSnap(){
+  var o = { e:{}, p:{} };
+  (state.enemies || []).forEach(function(en){ o.e[en.uid] = [en.hp, en.shield]; });
+  (state.party || []).forEach(function(p){ o.p[p.id] = [p.hp, p.shield, p.sp]; });
+  return o;
+}
+function combatDelta(snap){
+  var d = { dmg:0, sh:0, heal:0, sp:0, esh:0, eheal:0 };
+  (state.enemies || []).forEach(function(en){
+    var b = snap.e[en.uid];
+    if(!b) return;
+    d.dmg += Math.max(0, b[0] - en.hp);
+    if(en.shield > b[1]) d.esh += en.shield - b[1];
+    if(en.hp > b[0]) d.eheal += en.hp - b[0];
+  });
+  (state.party || []).forEach(function(p){
+    var b = snap.p[p.id];
+    if(!b) return;
+    if(p.hp > b[0]) d.heal += p.hp - b[0];
+    if(p.shield > b[1]) d.sh += p.shield - b[1];
+    d.sp += (p.sp - b[2]);
+  });
+  return d;
+}
+function combatDeltaHtml(d){
+  var out = [];
+  if(d.dmg) out.push('<span class="k">' + vL('피해', 'dmg') + '</span> ' + d.dmg);
+  if(d.sh) out.push('<span class="k">' + vL('보호막', 'barrier') + '</span> +' + d.sh);
+  if(d.heal) out.push('<span class="k">' + vL('회복', 'heal') + '</span> +' + d.heal);
+  if(d.sp) out.push('<span class="k">SP</span> ' + (d.sp > 0 ? '+' : '') + d.sp);
+  if(d.esh) out.push('<span class="k">' + vL('적 보호막', 'enemy barrier') + '</span> +' + d.esh);
+  if(d.eheal) out.push('<span class="k">' + vL('적 회복', 'enemy heal') + '</span> +' + d.eheal);
+  return out.join(' · ');
+}
+function blogCardPlay(card, target, snap){
+  if(!card) return;
+  var eff = combatDeltaHtml(combatDelta(snap));
+  blogPush('🃏 <b>' + tr(card.name) + '</b>' + (target && target.name ? ' → ' + tr(target.name) : '')
+    + (eff ? '<span class="bl-eff">' + eff + '</span>' : ''), 'play');
+}
+
 
 /* ============================================================
    16. CODEX
@@ -8320,6 +8888,35 @@ function wire(){
   if(achvChBtn) achvChBtn.addEventListener('click', function(){ sfx('click'); openAchv(); });
   document.getElementById('achvClose').addEventListener('click', closeAchv);
   document.getElementById('achieveModal').addEventListener('click', function(ev){ if(ev.target === this) closeAchv(); });
+  /* v2.8 — 보상 탭 · 덱 확인 · 전투 기록 · 배속 */
+  var achvTabsEl = document.getElementById('achvTabs');
+  if(achvTabsEl) achvTabsEl.addEventListener('click', function(ev){
+    var b = (ev.target && ev.target.closest) ? ev.target.closest('[data-atab]') : null;
+    if(!b) return;
+    sfx('click');
+    renderAchv(b.getAttribute('data-atab'));
+  });
+  var achvBodyEl = document.getElementById('achvBody');
+  if(achvBodyEl) achvBodyEl.addEventListener('click', function(ev){
+    var t = ev.target;
+    if(!t || !t.closest) return;
+    var te = t.closest('[data-tit]');
+    if(te){ equipTitle(te.getAttribute('data-tit')); return; }
+    var he = t.closest('[data-th]');
+    if(he){ equipTheme(he.getAttribute('data-th')); return; }
+  });
+  var drawBtn = document.getElementById('btnDrawPile');
+  if(drawBtn) drawBtn.addEventListener('click', function(){ openPile('draw'); });
+  var discBtn = document.getElementById('btnDiscPile');
+  if(discBtn) discBtn.addEventListener('click', function(){ openPile('discard'); });
+  var spdBtn = document.getElementById('btnSpeed');
+  if(spdBtn) spdBtn.addEventListener('click', toggleSpeed);
+  var blogBtn = document.getElementById('btnBattleLog');
+  if(blogBtn) blogBtn.addEventListener('click', openBattleLog);
+  document.getElementById('pileClose').addEventListener('click', closePile);
+  document.getElementById('pileModal').addEventListener('click', function(ev){ if(ev.target === this) closePile(); });
+  document.getElementById('blogClose').addEventListener('click', closeBattleLog);
+  document.getElementById('battleLogModal').addEventListener('click', function(ev){ if(ev.target === this) closeBattleLog(); });
   document.getElementById('campClose').addEventListener('click', campCloseClick);
   document.getElementById('campModal').addEventListener('click', function(ev){ if(ev.target === this) campCloseClick(); });
   document.getElementById('campBody').addEventListener('click', campBodyClick);
@@ -8574,6 +9171,8 @@ function wire(){
     if(ev.key === 'Escape' && inboxOpen()){ closeInbox(); return; }
     if(ev.key === 'Escape' && accOpen()){ closeAccount(); return; }
     if(ev.key === 'Escape' && cardInspectOpen()){ closeCardInspect(); return; }
+    if(ev.key === 'Escape' && pileOpen()){ closePile(); return; }
+    if(ev.key === 'Escape' && blogOpen()){ closeBattleLog(); return; }
     if(ev.key === 'Escape' && achvOpen()){ closeAchv(); return; }
     if(ev.key === 'Escape' && CAMP.open){ campCloseClick(); return; }
     if(!storyState) return;
@@ -9257,7 +9856,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.7.1';
+var APP_VER = 'v2.8';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
@@ -9718,6 +10317,9 @@ function cloudApply(raw){
 function refreshAfterCloud(){
   refreshAccountUi();
   refreshPlayerName();
+  /* v2.8 — 저장본의 칭호 · 카드 테두리도 즉시 반영 */
+  if(typeof validateDecor === 'function'){ validateDecor(); applyDecor(); }
+  if(typeof refreshBattleQoL === 'function') refreshBattleQoL();
   renderHome();
   if(state.screen === 'reward') renderReward();
   if(state.screen === 'result') renderResult();
@@ -10326,6 +10928,10 @@ function boot(){
   renderHome();
   refreshAccountUi();
   refreshPlayerName();
+  validateDecor();
+  applyDecor();
+  if(typeof applySpeedClass === 'function') applySpeedClass();
+  refreshBattleQoL();
   accNote();
   showScreen('home');
   var lg = document.getElementById('rulesLegend');
