@@ -1586,6 +1586,51 @@ svg{display:block}
   color:#9a93a8;background:rgba(28,25,39,.55);box-shadow:inset 0 0 0 1px rgba(212,175,55,.12);
 }
 .rp-privacy b{color:var(--ivory-dim);font-weight:600}
+.rp-pv-link{
+  display:flex;align-items:center;gap:6px;width:100%;margin-top:7px;padding:9px 10px;border-radius:4px;
+  font-size:10px;line-height:1.3;letter-spacing:.04em;color:var(--gold);text-align:left;
+  background:rgba(212,175,55,.07);box-shadow:inset 0 0 0 1px rgba(212,175,55,.22);
+}
+.rp-pv-link:active{background:rgba(212,175,55,.15)}
+.rp-pv-link .go{margin-left:auto;color:var(--gold-dim);font-size:14px;line-height:1}
+
+/* ============================================================
+   v2.5.1 — 개인정보 처리방침 모달
+   ============================================================ */
+#privacyModal .modal-sheet{max-width:560px}
+.pv-body{display:flex;flex-direction:column}
+.pv-lede{
+  padding:12px 13px 13px;border-radius:6px;
+  background:linear-gradient(160deg,rgba(37,32,52,.92),rgba(15,13,22,.94));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.17);
+}
+.pv-kick{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--gold-dim)}
+.pv-lede p{margin-top:7px;font-size:11px;line-height:1.72;color:#a9a2b5;word-break:keep-all}
+.pv-lede p b{color:var(--ivory-dim);font-weight:500}
+.pv-stamp{
+  display:inline-block;margin-top:9px;padding:1px 6px;border-radius:2px;
+  border:1px solid rgba(212,175,55,.28);font-family:var(--mono);font-size:8.5px;
+  letter-spacing:.06em;color:var(--gold);
+}
+.pv-sec{margin-top:16px}
+.pv-sec>h4{
+  display:flex;align-items:center;gap:8px;margin:0 0 7px;
+  font-family:var(--serif);font-size:11.5px;letter-spacing:.14em;color:var(--gold-dim);
+}
+.pv-sec>h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(212,175,55,.24),transparent)}
+.pv-li{display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(212,175,55,.08);font-size:10.5px;line-height:1.7;color:#a9a2b5}
+.pv-li>b{flex:0 0 66px;font-family:var(--serif);font-weight:500;font-size:10.5px;color:var(--gold-dim);letter-spacing:.04em;word-break:keep-all}
+.pv-li>span{min-width:0;word-break:keep-all}
+.pv-li span b{color:var(--ivory-dim);font-weight:500}
+.pv-tbl{margin-top:4px;padding:2px 10px;border-radius:5px;background:rgba(28,25,39,.5);box-shadow:inset 0 0 0 1px rgba(212,175,55,.10)}
+.pv-tbl>div{display:flex;gap:10px;padding:7px 0;border-top:1px solid rgba(212,175,55,.07);font-size:10px;line-height:1.65;color:#a9a2b5}
+.pv-tbl>div:first-child{border-top:0}
+.pv-tbl dt{flex:0 0 62px;font-family:var(--serif);font-size:10px;color:var(--gold-dim);letter-spacing:.03em;word-break:keep-all}
+.pv-tbl dd{min-width:0;word-break:keep-all}
+.pv-a{color:var(--gold);text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(212,175,55,.42);word-break:break-all}
+.pv-foot{margin-top:16px;padding:10px 11px;border-radius:5px;background:rgba(28,25,39,.5);box-shadow:inset 0 0 0 1px rgba(212,175,55,.10);font-size:10px;line-height:1.7;color:#9a93a8;word-break:keep-all}
+.pv-foot b{color:var(--ivory-dim);font-weight:500}
+.set-row-info .set-sub{color:#9a93a8}
 /* ============================================================
    v2.5 — 방어도 배지 · 백칸/흑칸 타일 · 공명 대비
    ============================================================ */
@@ -3120,6 +3165,58 @@ body.admin-on .admin-inbox{display:flex}
   <ellipse cx="50" cy="109.6" rx="14" ry="2" fill="#000" opacity=".45"/>
 </symbol>
 
+<!-- ===== PAWN : Edwin 승진 단계 (기본 그림 위에 겹쳐 그린다) ===== -->
+<!-- 1단계 — 크림슨·금 깃털 장식 + 은금 어깨 테 + 빛나는 창끝 -->
+<symbol id="pc-pawn-up1" viewBox="0 0 100 130">
+  <g>
+    <path d="M50.6 23.4C46.8 18.4 42.4 14.6 35.8 12.2c2.6 5.4 6.4 9.4 11.2 12.2-4-1-7.4-1-10.6.2 3.6 2.8 8 4 13 3.4z"
+          fill="url(#gx-cloakR)" stroke="#0a0910" stroke-width=".8"/>
+    <path d="M50.6 23.4C46.8 18.4 42.4 14.6 35.8 12.2" fill="none" stroke="url(#gGold)" stroke-width=".75" opacity=".9"/>
+    <path d="M43.2 20.6c-2.2-2.6-4.6-4.4-7.6-5.6" stroke="#f4a2ac" stroke-width=".5" fill="none" opacity=".7"/>
+    <path d="M40.8 51.4q-8.6.8-9.6 9.4" fill="none" stroke="url(#gGold)" stroke-width="1.6" stroke-linecap="round" opacity=".92"/>
+    <path d="M59.2 51.4q8.6.8 9.6 9.4" fill="none" stroke="url(#gGold)" stroke-width="1.6" stroke-linecap="round" opacity=".92"/>
+    <circle cx="32.4" cy="57.2" r="1.5" fill="url(#gGold)" stroke="#0a0910" stroke-width=".4"/>
+    <circle cx="67.6" cy="57.2" r="1.5" fill="url(#gGold)" stroke="#0a0910" stroke-width=".4"/>
+    <ellipse cx="68.4" cy="15.6" rx="6.4" ry="11.6" fill="#ffe9a8" opacity=".22" filter="url(#fSoft)"/>
+    <path d="M68.4 8.2c-2.4 4-2.6 9.4-.4 14.2" stroke="#fff6d0" stroke-width="1.4" fill="none" opacity=".85" filter="url(#fGlow)"/>
+  </g>
+</symbol>
+
+<!-- 2단계 — 금테 흔갑 + 방패 왕관 문장 + 창 광휘 -->
+<symbol id="pc-pawn-up2" viewBox="0 0 100 130">
+  <g>
+    <path d="M43 54.6q7-2.2 14 0l.6 12.6q-7.6 2.4-15.2 0z" fill="none" stroke="url(#gGold)" stroke-width="1" opacity=".85"/>
+    <path d="M42.6 54q-1.8 1.4-1.4 3.4M57.4 54q1.8 1.4 1.4 3.4" stroke="url(#gGold)" stroke-width="1.1" fill="none" opacity=".75"/>
+    <circle cx="50" cy="61.4" r="2.2" fill="none" stroke="url(#gGold)" stroke-width=".9"/>
+    <path d="M50 59.4v10M46.2 63.4h7.6" stroke="url(#gGold)" stroke-width=".7" opacity=".8"/>
+    <path d="M26.6 79.4h8.4l-.6 4.2q-3.6 2.6-7.2 0z" fill="url(#gGold)" opacity=".92" stroke="#0a0910" stroke-width=".5"/>
+    <path d="M27.4 79.4l1.2-3 1.4 2.4 1.4-2.8 1.4 2.8 1.4-2.4 1.2 3z" fill="url(#gGold)" stroke="#0a0910" stroke-width=".45"/>
+    <path d="M71.6 108.4 66.6 30.6" stroke="#ffe9a8" stroke-width="3.6" opacity=".2" stroke-linecap="round"/>
+    <g stroke="#fff2c0" stroke-width=".7" opacity=".55" stroke-linecap="round">
+      <path d="M63.6 34.6l-2.8-2.2M74.6 40.4l3-2M62.4 48.6l-3.2-1.4M75.8 54.6l3.4-1M61.8 62.8l-3-1"/>
+    </g>
+  </g>
+</symbol>
+
+<!-- 3단계(최대 승진) — 금 왕관·후광 + 휘날리는 크림슨금 망토 + 타오르는 창 -->
+<symbol id="pc-pawn-up3" viewBox="0 0 100 130">
+  <g>
+    <circle cx="50" cy="26" r="17.2" fill="none" stroke="#ffe9a8" stroke-width="1.2" opacity=".45" filter="url(#fGlow)"/>
+    <path d="M40.4 52.6Q24.6 56 15.2 74.6Q9.4 88.4 12.6 104.4L20.4 96.2L22.2 104.6L31.6 90.6L34.4 98.4Q37.6 74.6 40.4 52.6Z"
+          fill="url(#gx-cloakR)" stroke="#0a0910" stroke-width=".9" opacity=".96"/>
+    <path d="M40.4 52.6Q24.6 56 15.2 74.6Q9.4 88.4 12.6 104.4" fill="none" stroke="url(#gGold)" stroke-width="1.2" opacity=".9"/>
+    <path d="M59.6 52.6Q75.4 56 84.8 74.6Q90.6 88.4 87.4 104.4L79.6 96.2L77.8 104.6L68.4 90.6L65.6 98.4Q62.4 74.6 59.6 52.6Z"
+          fill="url(#gx-cloakR)" stroke="#0a0910" stroke-width=".9" opacity=".96"/>
+    <path d="M59.6 52.6Q75.4 56 84.8 74.6Q90.6 88.4 87.4 104.4" fill="none" stroke="url(#gGold)" stroke-width="1.2" opacity=".9"/>
+    <path d="M43.8 17.6l-1.4-8 5 4.2 2.6-6.4 2.6 6.4 5-4.2-1.4 8z" fill="url(#gGold)" stroke="#0a0910" stroke-width=".7"/>
+    <circle cx="50" cy="12.4" r="1.1" fill="#fffbe6"/>
+    <path d="M68.6 4.2c4.8 5.4 6.4 12.4 3.8 19.8-4.4-5.2-6-12.6-3.8-19.8z" fill="#ffe9a8" opacity=".55" filter="url(#fGlow)"/>
+    <path d="M69 7.2c3.2 4.4 4 10 1.8 15.6-2.6-4.2-3.2-9-1.8-15.6z" fill="url(#gGold)" opacity=".95"/>
+    <path d="M72.6 112.4 67.4 27.8" stroke="#ffe28a" stroke-width="1.5" opacity=".95" filter="url(#fGlow)"/>
+    <ellipse cx="69" cy="18" rx="7" ry="14" fill="#ffd870" opacity=".18" filter="url(#fSoft)"/>
+  </g>
+</symbol>
+
 <!-- ===== KNIGHT : Morgan ===== -->
 <symbol id="pc-knight" viewBox="0 0 100 130">
   <ellipse cx="50" cy="119" rx="31" ry="5.8" fill="url(#gAura)"/>
@@ -3727,7 +3824,7 @@ body.admin-on .admin-inbox{display:flex}
       <span class="sep">·</span>
       <button class="foot-txt" id="btnSettingsHome" aria-label="설정">⚙️ 설정</button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.5</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.5.1</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -3947,10 +4044,10 @@ body.admin-on .admin-inbox{display:flex}
         <span class="set-tx"><span class="set-lbl">전투 규칙</span><span class="set-sub">한 판의 흐름 · 키워드 · 카드 표기</span></span>
         <span class="set-go" aria-hidden="true">›</span>
       </button>
-      <div class="set-card">
-        <div class="set-h">게임 정보</div>
-        <div class="set-d" id="setVer">v2.5 · 《금단의 반상: 오목의 숲》</div>
-      </div>
+      <button type="button" class="set-row set-row-info" id="setGameInfo" role="button" tabindex="0" aria-haspopup="dialog" aria-label="게임 정보 · 개인정보 처리방침 보기">
+        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.5.1 · 개인정보 처리방침 보기</span></span>
+        <span class="set-go" aria-hidden="true">›</span>
+      </button>
       <p class="set-foot">언어 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.</p>
     </div>
   </div>
@@ -4219,6 +4316,7 @@ body.admin-on .admin-inbox{display:flex}
       <label class="rp-label" for="reportName">닉네임 또는 연락처<span class="rp-opt">선택</span></label>
       <input class="rp-input" id="reportName" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="답장을 받고 싶다면 적어 주세요">
       <p class="rp-privacy" id="reportPrivacy" data-en-block="rpPrivacy"><b>개인정보 안내</b> — 닉네임·연락처는 <b>선택</b>이며, <b>문의 처리 목적 외에는 사용하지 않습니다</b>(확인과 답변에만 사용). 접수 내용은 Google Apps Script(스프레드시트)에 저장되고, 답변이 끝난 문의는 정리됩니다. 적지 않아도 문의는 접수됩니다.</p>
+      <button type="button" class="rp-pv-link" id="reportPrivacyLink"><span>개인정보 처리방침 전문 보기</span><span class="go" aria-hidden="true">›</span></button>
 
       <div class="rp-ctx">
         <div class="rp-ctx-head"><span>자동 첨부</span><span class="rp-ctx-tag">READ ONLY</span></div>
@@ -4236,6 +4334,78 @@ body.admin-on .admin-inbox{display:flex}
       </div>
       <p class="rp-foot" data-en-block="rpFoot">접수된 문의는 기록관의 <b>문의함</b>에 차례로 쌓입니다. 이 화면에서 자동 전송이 막혀 있으면 <b>제보 내용 복사</b>로 내용을 통째로 복사하거나, 웹 버전 <a class="rp-link" href="https://nerser12.github.io/forbidden-board/">nerser12.github.io/forbidden-board</a>에서 보내 주세요.</p>
       <textarea class="rp-fallback" id="reportFallback" readonly aria-label="복사할 제보 내용"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PRIVACY — 개인정보 처리방침 (v2.5.1) ============ -->
+<div class="modal" id="privacyModal" role="dialog" aria-modal="true" aria-label="개인정보 처리방침">
+  <div class="modal-sheet pv-sheet">
+    <div class="modal-head">
+      <span class="modal-title">개인정보 처리방침</span>
+      <button class="modal-close" id="privacyClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body pv-body" id="privacyBody">
+      <div class="pv-lede">
+        <span class="pv-kick">PRIVACY POLICY · 개인정보 처리방침</span>
+        <p data-en-block="pvLede">《금단의 반상: 오목의 숲》은 한 사람이 비영리로 만든 취미 게임입니다. 이름이나 연락처를 주지 않아도 게임은 끝까지 즐길 수 있고, 아래는 이 게임이 실제로 저장하고 보내는 정보와 그 쓰임입니다.</p>
+        <span class="pv-stamp">시행 2026-12-10 · v2.5.1</span>
+      </div>
+
+      <div class="pv-sec" data-en-block="pvSec1">
+        <h4>처리자 · 문의처</h4>
+        <div class="pv-li"><b>처리자</b><span>허지후 (개인 · 비영리 취미 개발)</span></div>
+        <div class="pv-li"><b>문의처</b><span>GitHub <a class="pv-a" href="https://github.com/Nerser12/forbidden-board/issues">Nerser12/forbidden-board</a> 이슈 · 게임 안 <b>🐛 버그 · 문의</b> (타이틀·메뉴 → 🐛 버그 · 문의)</span></div>
+        <div class="pv-li"><b>시행일</b><span>2026-12-10 · v2.5.1 — 이전 v2.5의 ‘개인정보 안내’를 대신합니다.</span></div>
+      </div>
+
+      <div class="pv-sec" data-en-block="pvSec2">
+        <h4>수집하는 정보</h4>
+        <div class="pv-li"><b>문의 제보</b><span>제보 유형(버그·건의·기타), 한 줄 요약과 내용, <b>선택</b>으로 적는 닉네임 또는 연락처. 함께 자동 첨부되는 값 — 게임 버전, 지금 화면, 진행 상황(장·스테이지·턴), 관리자 모드 여부, 화면 해상도·DPR, 실행 환경(OS·브라우저·앱/웹). 자동 첨부 값에는 이름이나 위치 같은 개인 식별 정보가 들어가지 않습니다.</span></div>
+        <div class="pv-li"><b>클라우드 저장</b><span>닉네임, <b>4자리 PIN</b>, 게임 진행 기록(<b>fb_*</b> 값 — 기보사 이름·도감·완주 기록·언어·효과음 설정 등). PIN은 저장본을 구분하고 불러오는 데에만 쓰입니다.</span></div>
+        <div class="pv-li"><b>보내지 않는 것</b><span>문의도 클라우드 저장도 쓰지 않으면 어떤 정보도 밖으로 전송되지 않습니다. 게임은 이름·연락처 없이도 끝까지 즐길 수 있습니다.</span></div>
+      </div>
+
+      <div class="pv-sec" data-en-block="pvSec3">
+        <h4>이용 목적</h4>
+        <div class="pv-li"><b>문의 제보</b><span>접수된 문의를 확인하고 답변하기 위해서만 사용합니다.</span></div>
+        <div class="pv-li"><b>클라우드 저장</b><span>다른 기기에서 진행 기록을 이어서 불러오기 위해서만 사용합니다.</span></div>
+        <div class="pv-li"><b>그 밖</b><span>광고·통계·판매에 쓰지 않고, 제3자에게 제공하지 않습니다.</span></div>
+      </div>
+
+      <div class="pv-sec" data-en-block="pvSec4">
+        <h4>보유 및 파기</h4>
+        <div class="pv-li"><b>문의</b><span>처리(답변)가 끝나면 <b>지체 없이 파기</b>합니다. 관리자 모드의 문의함에서 완료로 표시된 문의도 정리됩니다.</span></div>
+        <div class="pv-li"><b>클라우드 저장</b><span>삭제·초기화를 요청하면 <b>지체 없이 파기</b>합니다. 계정 화면의 ‘연결 해제’는 이 기기의 연결만 끊고 서버의 저장본은 남으므로, 삭제는 위 문의처로 따로 알려 주세요.</span></div>
+        <div class="pv-li"><b>이 기기의 기록</b><span><b>localStorage</b>의 <b>fb_*</b> 값은 브라우저의 사이트 데이터를 지우거나 앱의 데이터를 삭제하면 함께 사라집니다.</span></div>
+      </div>
+
+      <div class="pv-sec" data-en-block="pvSec5">
+        <h4>국외 이전 — Google LLC (미국)</h4>
+        <div class="pv-tbl">
+          <div><dt>이전받는 자</dt><dd>Google LLC (미국) — Google Apps Script · Google 스프레드시트</dd></div>
+          <div><dt>이전 항목</dt><dd>위 ‘수집하는 정보’와 같습니다(문의 내용·선택적 닉네임/연락처 / 닉네임·PIN·진행 기록)</dd></div>
+          <div><dt>시기·방법</dt><dd>문의를 보내거나 클라우드에 저장·불러올 때 네트워크로 전송</dd></div>
+          <div><dt>이용 목적</dt><dd>보관 및 처리자(운영자)의 확인</dd></div>
+          <div><dt>보유 기간</dt><dd>위 ‘보유 및 파기’와 같습니다</dd></div>
+          <div><dt>거부 방법</dt><dd>문의·클라우드 저장을 쓰지 않으면 됩니다. 게임 플레이에는 영향이 없습니다.</dd></div>
+        </div>
+      </div>
+
+      <div class="pv-sec" data-en-block="pvSec6">
+        <h4>기기 안 저장소 (localStorage)</h4>
+        <div class="pv-li"><b>저장 항목</b><span>언어(<b>fb_lang</b>)·효과음·기보사 이름·진행·도감 기록 등이 브라우저의 localStorage에 <b>fb_*</b> 이름으로 남습니다. 이 값은 기본적으로 <b>이 기기 안에만</b> 있습니다.</span></div>
+        <div class="pv-li"><b>전송 시점</b><span>☁️ 계정 화면에서 <b>저장</b>을 누를 때, 또는 문의를 보낼 때만 위 Google 서비스로 전송됩니다.</span></div>
+        <div class="pv-li"><b>지우는 방법</b><span>메뉴의 ‘런 초기화’는 진행 중인 원정을 지우고, 브라우저/앱의 사이트 데이터를 삭제하면 저장된 <b>fb_*</b> 값이 모두 함께 지워집니다.</span></div>
+      </div>
+
+      <div class="pv-sec" data-en-block="pvSec7">
+        <h4>이용자의 권리</h4>
+        <div class="pv-li"><b>권리</b><span>언제든 열람·정정·삭제·처리 정지를 요구할 수 있습니다. 위 문의처로 알려 주시면 <b>지체 없이</b> 처리합니다.</span></div>
+        <div class="pv-li"><b>만 14세 미만</b><span>보호자와 함께 이용해 주세요. 보호자의 동의 없이 문의가 접수된 사실을 알게 되면 <b>즉시 삭제</b>합니다.</span></div>
+      </div>
+
+      <div class="pv-foot" data-en-block="pvFoot"><b>문의처</b> — GitHub <a class="pv-a" href="https://github.com/Nerser12/forbidden-board">Nerser12/forbidden-board</a> · 게임 안 <b>🐛 버그 · 문의</b><br><b>방침 버전</b> — v2.5.1 · 시행 2026-12-10. 내용이 바뀌면 이 화면과 함께 게임 버전을 올려 알립니다.</div>
     </div>
   </div>
 </div>
@@ -4753,6 +4923,17 @@ var I18N_RULES = [
   [/^조건 흑의 칸 \+(\d+)\/\+(\d+)$/g, 'If Black square +$1/+$2'],
   [/^방어 (\d+)$/g, 'Defense $1']
 ];
+/* v2.5.1 — 개인정보 처리방침 모달에서 쓰는 문장 (기존 사전을 덮어쓰지 않고 더한다) */
+var I18N_V251 = {
+  '개인정보 처리방침': 'Privacy Policy',
+  '개인정보 처리방침 전문 보기': 'Read the full privacy policy',
+  '게임 정보 · 개인정보 처리방침 보기': 'Game info · View Privacy Policy',
+  '버전 v2.5.1 · 개인정보 처리방침 보기': 'v2.5.1 · View Privacy Policy',
+  'PRIVACY POLICY · 개인정보 처리방침': 'PRIVACY POLICY',
+  '시행 2026-12-10 · v2.5.1': 'Effective 2026-12-10 · v2.5.1'
+};
+for(var _i18nV251 in I18N_V251){ if(I18N[_i18nV251] === undefined) I18N[_i18nV251] = I18N_V251[_i18nV251]; }
+
 var I18N_RE = null, I18N_KEYS = null, I18N_HTML_RE = null;
 function i18nHtmlIndex(){
   var keys = Object.keys(I18N).filter(function(k){ return k.indexOf('<') >= 0; })
@@ -4763,6 +4944,20 @@ function i18nHtmlIndex(){
 }
 
 var EN_BLOCK = {"titleEpi": "The Great Table shattered; only its rules remain on the board.<br>Five pieces bearing shards of the crown cross the <b>otherworld board</b>.", "adminNote": "Entering the code turns every card into <b>0 cost</b> and changes card effects to <b>99 fixed damage</b>. The effects printed on the cards vanish, and enemy defense and barrier are ignored.<span class=\"red\">The hand of forbidden power that breaks balance — leaving it on is not advised.</span>", "snHint": "2–12 characters. This name is used in the lines from now on. You can change it later from the <b>🖋 Recorder</b> chip on the title screen.", "rpPrivacy": "<b>Privacy notice</b> — Nickname and contact are <b>optional</b> and are <b>not used for anything other than handling your inquiry</b> (only to check and reply). Submissions are saved in Google Apps Script (a spreadsheet), and inquiries are cleared once answered. You can send it without writing them.", "rpFoot": "Inquiries stack up in the recorder's <b>inbox</b> in order. If automatic sending is blocked on this screen, copy the whole content with <b>Copy report</b>, or send it from the web version <a class=\"rp-link\" href=\"https://nerser12.github.io/forbidden-board/\">nerser12.github.io/forbidden-board</a>.", "accLede": "Just set a nickname and a <b>4-digit PIN</b> and this device's records go up to the cloud, so you can set the board again on another device. A nickname with no saved record is created new when you <b>save</b>.", "accOver": "This device's records will be <b>overwritten</b> with the save. The codex and clear records you have gathered so far will be replaced by what is in the save.", "ruleFixed": "At the start of a turn you discard your whole hand and draw <b>5 cards</b> (6 with the Reins of Geometry). When the deck runs out, the discard pile is shuffled back.", "ruleFallen": "A fallen piece's cards are <b>not drawn</b>. They are filtered out of the deck and discard too, so they never clog your hand.", "ruleMana": "The number at the top-left of a card is its cost. At the start of each turn mana refills to <b>3</b>.", "ruleMarker": "The marker above an enemy is its next action. A sword is an attack, a shield is barrier, a crown is a buff, and the word <b>taunt</b> means that attack was pulled onto Balthazar. Markers tied to a chapter's rules, such as ●/○, are explained in <b>Chapter Rules</b>.", "ruleTaunt": "While Balthazar is taunting, all <b>single-target enemy attacks turn to him</b>. He cannot stop area attacks (<b>[All]</b>), and it drops by 1 each ally turn.", "ruleAdvance": "Edwin promotes each time advance reaches 3. Each promotion gives <b>attack +3 · max HP +5</b>, up to <b>3 times</b>, and after that advance stacks up to 9.", "ruleHeal": "When you win a board, with no choice involved, <b>living pieces heal to 30% of max HP</b> and <b>fallen pieces revive at 35%</b>.", "ruleChips": "The small chips under a card are its effects. The icon is the kind, the number is the amount, and the same number is calculated differently depending on the precept. <b>Press and hold or right-click</b> a card to see its full text and the meanings of its keywords."};
+/* v2.5.1 — 개인정보 처리방침 모달의 영어 블록 */
+var EN_BLOCK_V251 = {
+  "pvLede": "《The Forbidden Board: Forest of Omok》 is a hobby game made by one person, with no revenue. You can play it to the end without giving a name or a contact, and below is what this game actually stores and sends, and what it is used for.",
+  "pvSec1": "<h4>Owner · Contact</h4><div class='pv-li'><b>Owner</b><span>Jihoo Heo (individual · non-commercial hobby project)</span></div><div class='pv-li'><b>Contact</b><span>An issue on GitHub <a class='pv-a' href='https://github.com/Nerser12/forbidden-board/issues'>Nerser12/forbidden-board</a> · <b>🐛 Bugs · Inquiries</b> in the game (title · menu → 🐛 Bugs · Inquiries)</span></div><div class='pv-li'><b>Effective</b><span>2026-12-10 · v2.5.1 — replaces the “Privacy notice” of v2.5.</span></div>",
+  "pvSec2": "<h4>Information collected</h4><div class='pv-li'><b>Inquiry</b><span>The type (bug · suggestion · other), your one-line summary and message, and, if you choose, a nickname or contact. Attached automatically: game version, current screen, progress (chapter · stage · turn), whether admin mode is on, screen resolution and DPR, and environment (OS · browser · app or web). These automatic values contain no identifying details such as your name or location.</span></div><div class='pv-li'><b>Cloud save</b><span>Nickname, <b>4-digit PIN</b>, and game progress (the <b>fb_*</b> values — recorder name, codex and clear records, language and sound settings). The PIN is used only to tell saves apart and to load one.</span></div><div class='pv-li'><b>Not sent</b><span>If you use neither inquiries nor cloud save, nothing leaves your device. The game can be played to the end without a name or contact.</span></div>",
+  "pvSec3": "<h4>How it is used</h4><div class='pv-li'><b>Inquiry</b><span>Only to check the inquiry you sent and reply to it.</span></div><div class='pv-li'><b>Cloud save</b><span>Only to load your progress and continue on another device.</span></div><div class='pv-li'><b>Nothing else</b><span>Not used for advertising, statistics or sale, and not provided to third parties.</span></div>",
+  "pvSec4": "<h4>Retention and deletion</h4><div class='pv-li'><b>Inquiry</b><span>Destroyed <b>without delay</b> once it has been handled (answered). In the admin inbox, inquiries marked done are cleared too.</span></div><div class='pv-li'><b>Cloud save</b><span>Destroyed <b>without delay</b> when you ask for deletion or a reset. ‘Unlink’ on the account screen only disconnects this device and leaves the copy on the server, so please ask for deletion at the contact above.</span></div><div class='pv-li'><b>On this device</b><span>The <b>fb_*</b> values in <b>localStorage</b> disappear together when you clear the browser's site data or delete the app's data.</span></div>",
+  "pvSec5": "<h4>Transfer abroad — Google LLC (United States)</h4><div class='pv-tbl'><div><dt>Recipient</dt><dd>Google LLC (United States) — Google Apps Script · Google Sheets</dd></div><div><dt>Items</dt><dd>The same as ‘Information collected’ (inquiry text and optional nickname/contact / nickname, PIN, progress)</dd></div><div><dt>When · how</dt><dd>Sent over the network when you send an inquiry or save to / load from the cloud</dd></div><div><dt>Purpose</dt><dd>Storage and review by the owner (operator)</dd></div><div><dt>Retention</dt><dd>The same as ‘Retention and deletion’</dd></div><div><dt>How to refuse</dt><dd>Simply do not use inquiries or cloud save. Gameplay is unaffected.</dd></div></div>",
+  "pvSec6": "<h4>Storage on your device (localStorage)</h4><div class='pv-li'><b>Stored</b><span>Language (<b>fb_lang</b>), sound, recorder name, progress and codex records are kept in the browser's localStorage under <b>fb_*</b> names. By default these values stay <b>only on this device</b>.</span></div><div class='pv-li'><b>When sent</b><span>Only when you press <b>Save</b> on the ☁️ Account screen, or when you send an inquiry, are they sent to the Google services above.</span></div><div class='pv-li'><b>How to clear</b><span>‘Reset run’ in the menu clears the run in progress; clearing the browser's or app's site data removes every stored <b>fb_*</b> value together.</span></div>",
+  "pvSec7": "<h4>Your rights</h4><div class='pv-li'><b>Rights</b><span>You may ask to view, correct, delete or stop the processing of your information at any time. Tell us at the contact above and it is handled <b>without delay</b>.</span></div><div class='pv-li'><b>Under 14</b><span>Please play together with a guardian. If we learn that an inquiry was sent without a guardian's consent, we delete it <b>immediately</b>.</span></div>",
+  "pvFoot": "<b>Contact</b> — GitHub <a class='pv-a' href='https://github.com/Nerser12/forbidden-board'>Nerser12/forbidden-board</a> · <b>🐛 Bugs · Inquiries</b> in the game<br><b>Policy version</b> — v2.5.1 · effective 2026-12-10. When this changes, the game version is raised along with it."
+};
+for(var _ebV251 in EN_BLOCK_V251){ EN_BLOCK[_ebV251] = EN_BLOCK_V251[_ebV251]; }
+
 function i18nIndex(){
   if(I18N_RE) return;
   I18N_KEYS = Object.keys(I18N).sort(function(a, b){ return b.length - a.length; });
@@ -6941,6 +7136,26 @@ function renderEnemies(){
   setHTML(wrap, html);
 }
 
+/* v2.5.1 — 에드원의 전진·승진 단계별 모습
+   0: 기본 폰 / 1: 깃털·어깨 금테·창끝 발광 / 2: 흔갑·방패 문장·창 광휘 / 3: 왕관·후광·망토·불꽃 창
+   단계는 승진(promo)과 전진(fwd — 3·6·9) 중 높은 쪽을 따른다 */
+var EDWIN_UP = ['', '#pc-pawn-up1', '#pc-pawn-up2', '#pc-pawn-up3'];
+function edwinTier(p){
+  if(!p) return 0;
+  var promo = p.promo || 0, fwd = p.fwd || 0;
+  var t = Math.max(promo, Math.floor(fwd / 3));
+  return t < 0 ? 0 : (t > 3 ? 3 : t);
+}
+/* 기물 그림의 <use> 목록 — 에드원은 지금 단계까지 겸쳐 그린다 */
+function artUses(p){
+  if(!p) return '';
+  var out = '<use href="#' + p.svg + '"/>';
+  if(p.id !== 'edwin') return out;
+  var t = edwinTier(p);
+  for(var i = 1; i <= t; i++) out += '<use href="' + EDWIN_UP[i] + '"/>';
+  return out;
+}
+
 function renderParty(){
   var selCard = state.sel !== null ? CARDS[state.hand[state.sel]] : null;
   var canTarget = !!(selCard && cardTarget(selCard) === 'ally') && !state.busy && state.phase === 'player';
@@ -6976,7 +7191,7 @@ function renderParty(){
       +   '<span class="u-info" data-inspect="ally:' + p.id + '" role="button" aria-label="상태 보기">i</span>'
       +   (p.shield > 0 ? '<span class="shield-badge"><svg><use href="#ic-shield"/></svg><b>' + p.shield + '</b></span>' : '')
       + '</div>'
-      + '<div class="slot-art"><span class="p-fig"><svg class="fig" viewBox="0 0 100 130"><use href="#' + p.svg + '"/></svg><svg class="acc" viewBox="0 0 100 130" aria-hidden="true">' + (P_ACC[p.kind] || '') + '</svg></span>'
+      + '<div class="slot-art"><span class="p-fig"><svg class="fig" viewBox="0 0 100 130">' + artUses(p) + '</svg><svg class="acc" viewBox="0 0 100 130" aria-hidden="true">' + (P_ACC[p.kind] || '') + '</svg></span>'
       +   (badges ? '<div class="slot-badges">' + badges + '</div>' : '')
       +   '</div>'
       + '<div class="slot-name"><span class="nm">' + p.name + '</span><span class="sp ' + (p.sp > 0 ? 'pos' : (p.sp < 0 ? 'neg' : '')) + '">' + (p.sp > 0 ? '+' : '') + p.sp + '</span></div>'
@@ -7226,7 +7441,7 @@ function buildAllyInspect(id){
   var crit = critChanceOf(u, 0);
   var html = '<div class="ui-hero">'
     + '<div class="ui-portrait' + (u.alive ? '' : ' down') + '" style="--pc:' + d.color + '">'
-    +   '<svg viewBox="0 0 100 130"><use href="#' + d.svg + '"/></svg></div>'
+    +   '<svg viewBox="0 0 100 130">' + artUses({ id:u.id, svg:d.svg, fwd:u.fwd, promo:u.promo }) + '</svg></div>'
     + '<div class="ui-head">'
     +   '<div class="ui-kick">아군 기물</div>'
     +   '<div class="ui-name">' + d.name + '</div>'
@@ -8266,9 +8481,28 @@ function renderSettings(){
   var sub = document.getElementById('setSoundSub');
   if(sub) sub.textContent = muted ? '꺼짐 · 소리 없이 진행' : '켜짐 · 카드 · 타격 · 공명 소리';
   var ver = document.getElementById('setVer');
-  if(ver) ver.textContent = APP_VER + ' · 《금단의 반상: 오목의 숲》';
+  if(ver) ver.textContent = tr('버전 ' + APP_VER + ' · 개인정보 처리방침 보기');
+  var infoBtn = document.getElementById('setGameInfo');
+  if(infoBtn) infoBtn.setAttribute('aria-label', tr('게임 정보 · 개인정보 처리방침 보기'));
 }
 
+
+/* ---------- 개인정보 처리방침 (v2.5.1) — 설정·문의 양쪽에서 연다 ---------- */
+function privacyOpen(){
+  var m = document.getElementById('privacyModal');
+  return !!(m && m.classList.contains('open'));
+}
+function openPrivacy(){
+  var m = document.getElementById('privacyModal');
+  if(!m) return;
+  m.classList.add('open');
+  var b = document.getElementById('privacyBody');
+  if(b) b.scrollTop = 0;
+}
+function closePrivacy(){
+  var m = document.getElementById('privacyModal');
+  if(m) m.classList.remove('open');
+}
 
 /* ============================================================
    19. INTERACTION
@@ -8354,6 +8588,15 @@ function wire(){
     var rm = document.getElementById('rulesModal');
     if(rm) rm.classList.add('open');
   });
+  /* v2.5.1 — 게임 정보 / 개인정보 처리방침 */
+  var setGameInfoBtn = document.getElementById('setGameInfo');
+  if(setGameInfoBtn) setGameInfoBtn.addEventListener('click', function(){ sfx('click'); openPrivacy(); });
+  var reportPrivacyBtn = document.getElementById('reportPrivacyLink');
+  if(reportPrivacyBtn) reportPrivacyBtn.addEventListener('click', function(){ sfx('click'); openPrivacy(); });
+  var privacyCloseBtn = document.getElementById('privacyClose');
+  if(privacyCloseBtn) privacyCloseBtn.addEventListener('click', function(){ sfx('click'); closePrivacy(); });
+  var privacyModalEl = document.getElementById('privacyModal');
+  if(privacyModalEl) privacyModalEl.addEventListener('click', function(ev){ if(ev.target === this) closePrivacy(); });
   var setLangBox = document.getElementById('setLang');
   if(setLangBox) setLangBox.addEventListener('click', function(ev){
     var b = ev.target && ev.target.closest ? ev.target.closest('button[data-lang]') : null;
@@ -8795,6 +9038,7 @@ function wire(){
     });
   }
   document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && privacyOpen()){ closePrivacy(); return; }
     if(ev.key === 'Escape' && inboxOpen()){ closeInbox(); return; }
     if(ev.key === 'Escape' && accOpen()){ closeAccount(); return; }
     if(ev.key === 'Escape' && cardInspectOpen()){ closeCardInspect(); return; }
@@ -9353,7 +9597,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.5';
+var APP_VER = 'v2.5.1';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
