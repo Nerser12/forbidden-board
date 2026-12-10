@@ -2886,6 +2886,90 @@ body.admin-on .admin-inbox{display:flex}
 @media (prefers-reduced-motion:reduce){
   .cx-tag-new{animation:none}
 }
+
+/* ================= v2.7 — 카드 강화 · 정비 구간 · 업적 ================= */
+.card.upg{box-shadow:inset 0 0 0 1px rgba(242,223,155,.72),0 8px 18px rgba(0,0,0,.6),0 0 20px rgba(127,240,194,.22)}
+.card.upg::before{background:linear-gradient(90deg,transparent,#7ff0c2,#d4af37,transparent);opacity:1}
+.upg-badge{
+  position:absolute;top:-6px;right:-5px;z-index:3;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-size:12px;font-weight:700;line-height:1;color:#0d231b;
+  background:radial-gradient(circle at 34% 28%,#f2fff9,#7ff0c2 46%,#2f7a5e 100%);
+  box-shadow:inset 0 0 0 1px rgba(127,240,194,.85),0 0 12px rgba(127,240,194,.5),0 2px 6px rgba(0,0,0,.55)}
+.card.upg .card-cost{background:radial-gradient(circle at 34% 28%,#8fe8c4,#1d4a3a 78%);color:#eafff6;box-shadow:inset 0 0 0 1px rgba(127,240,194,.7),0 2px 6px rgba(0,0,0,.6)}
+
+/* 정비 구간 */
+#campModal .modal-sheet{max-width:520px}
+.camp-kick{font-family:var(--serif);font-size:9.5px;letter-spacing:.34em;color:var(--gold-dim);text-indent:.34em}
+.camp-lead{font-family:var(--serif);font-size:15px;color:var(--gold-2);letter-spacing:.02em;margin:5px 0 3px}
+.camp-sub{font-size:11px;line-height:1.6;color:var(--muted)}
+.camp-choices{display:grid;gap:8px;margin-top:12px}
+.camp-choice{
+  display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;text-align:left;width:100%;
+  padding:11px 12px;border-radius:6px;color:var(--ivory);
+  background:linear-gradient(168deg,rgba(38,33,52,.95),rgba(16,14,23,.98));
+  box-shadow:inset 0 0 0 1px rgba(212,175,55,.2)}
+.camp-choice:active{transform:translateY(1px)}
+.camp-choice .cc-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:16px;
+  background:radial-gradient(circle at 34% 28%,rgba(212,175,55,.28),rgba(20,17,30,.9) 76%);box-shadow:inset 0 0 0 1px rgba(212,175,55,.35)}
+.camp-choice .cc-main{display:block;min-width:0}
+.camp-choice .cc-nm{display:block;font-family:var(--serif);font-size:13px;letter-spacing:.06em;color:var(--gold-2)}
+.camp-choice .cc-ds{display:block;font-size:10.5px;line-height:1.5;color:#b6afc5;margin-top:2px}
+.camp-choice .cc-go{color:var(--gold-dim);font-size:14px}
+.camp-choice.off{opacity:.42;pointer-events:none}
+.camp-choice.off .cc-nm{color:var(--muted)}
+.camp-why{font-size:10px;line-height:1.5;color:#e0b7a4;margin-top:7px}
+.camp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:7px;margin-top:10px}
+.camp-grid .card{width:100%;height:auto;min-height:var(--card-h)}
+.camp-grid .card.pick{box-shadow:inset 0 0 0 1px var(--gold),0 0 0 1px rgba(242,223,155,.45),0 0 20px rgba(212,175,55,.3)}
+.camp-bar{display:flex;gap:8px;margin-top:12px;align-items:stretch;flex-wrap:wrap}
+.camp-bar .btn{flex:1 1 120px}
+.camp-note{font-size:10.5px;line-height:1.6;color:var(--muted);margin-top:8px}
+.camp-sum{display:grid;gap:6px;margin-top:10px}
+.camp-sum-row{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:7px 9px;border-radius:5px;
+  background:rgba(255,255,255,.035);box-shadow:inset 0 0 0 1px rgba(212,175,55,.14)}
+.camp-sum-row .nm{color:var(--ivory)}
+.camp-sum-row .hp{font-family:var(--mono);color:#a8e0b6;text-align:right}
+.camp-sum-row.rev .hp{color:#f2df9b}
+
+/* 업적 */
+.ach-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.ach-count{font-family:var(--mono);font-size:13px;color:var(--gold-2)}
+.ach-bar{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;margin-top:7px;box-shadow:inset 0 0 0 1px rgba(212,175,55,.16)}
+.ach-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a7328,#d4af37 55%,#7ff0c2);transition:width .4s}
+.ach-grid{display:grid;grid-template-columns:1fr;gap:7px;margin-top:12px}
+@media (min-width:560px){ .ach-grid{grid-template-columns:1fr 1fr} }
+.ach-card{display:grid;grid-template-columns:32px 1fr;gap:9px;padding:9px 10px;border-radius:6px;align-items:start;
+  background:linear-gradient(168deg,rgba(40,35,54,.92),rgba(15,13,22,.96));box-shadow:inset 0 0 0 1px rgba(212,175,55,.14)}
+.ach-card .ai{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:15px;filter:grayscale(1) brightness(.7);opacity:.55;
+  background:radial-gradient(circle at 34% 28%,rgba(80,72,100,.6),rgba(16,14,23,.9) 78%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.ach-card .am{display:flex;flex-direction:column;min-width:0}
+.ach-card .an{display:block;font-family:var(--serif);font-size:12.5px;letter-spacing:.03em;color:#8b8599}
+.ach-card .ad{display:block;font-size:10.5px;line-height:1.5;color:#7c7689;margin-top:2px}
+.ach-card .at{display:block;font-family:var(--mono);font-size:9px;color:#6b6577;margin-top:4px}
+.ach-card.on{box-shadow:inset 0 0 0 1px rgba(212,175,55,.6),0 0 16px rgba(212,175,55,.14);
+  background:linear-gradient(168deg,rgba(58,48,30,.9),rgba(18,15,24,.97))}
+.ach-card.on .ai{filter:none;opacity:1;background:radial-gradient(circle at 34% 28%,rgba(242,223,155,.34),rgba(24,20,32,.92) 78%);box-shadow:inset 0 0 0 1px rgba(242,223,155,.55),0 0 14px rgba(212,175,55,.35)}
+.ach-card.on .an{color:var(--gold-2)}
+.ach-card.on .ad{color:#c3bcd0}
+.ach-card.on .at{color:var(--gold-dim)}
+.ach-foot{font-size:10.5px;line-height:1.6;color:var(--muted);margin-top:12px}
+.ach-toast{
+  position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));z-index:9000;
+  transform:translate(-50%,-140%);opacity:0;pointer-events:none;
+  display:flex;align-items:center;gap:9px;max-width:min(92vw,420px);
+  padding:9px 13px;border-radius:999px;color:var(--ivory);
+  background:linear-gradient(180deg,rgba(52,44,30,.97),rgba(18,16,26,.98));
+  box-shadow:inset 0 0 0 1px rgba(242,223,155,.5),0 10px 26px rgba(0,0,0,.7),0 0 22px rgba(212,175,55,.3);
+  transition:transform .34s cubic-bezier(.2,.9,.2,1),opacity .28s}
+.ach-toast.on{transform:translate(-50%,0);opacity:1}
+.ach-toast .at-ico{font-size:18px;line-height:1}
+.ach-toast .at-tx{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.ach-toast .at-tx b{font-family:var(--serif);font-size:9px;letter-spacing:.22em;color:var(--gold-dim);font-weight:600}
+.ach-toast .at-tx span{font-family:var(--serif);font-size:12.5px;color:var(--gold-2)}
+@media (prefers-reduced-motion:reduce){ .ach-toast{transition:none} }
+.ch-achv{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:5px 7px;border-radius:99px;font-size:12px;color:var(--gold-2);
+  background:rgba(21,19,30,.7);box-shadow:inset 0 0 0 1px rgba(212,175,55,.28);flex:0 0 auto}
+.ch-achv:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -4038,13 +4122,17 @@ body.admin-on .admin-inbox{display:flex}
         <svg width="15" height="15" style="color:var(--gold-dim)"><use href="#ic-book"/></svg>
         도감
       </button>
+      <button class="btn ghost" id="btnAchvHome">
+        <span aria-hidden="true" style="font-size:13px">🏆</span>
+        업적
+      </button>
     </div>
     <div class="title-foot">
       <button class="sound-toggle" id="btnSoundHome" aria-label="음소거 토글"><i></i><span id="soundLabelHome">소리 켜짐</span></button>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnSettingsHome" aria-label="설정">⚙️ 설정</button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.6.1</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.7</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -4072,6 +4160,7 @@ body.admin-on .admin-inbox{display:flex}
       <div class="ch-head-n">장 선택</div>
     </div>
     <div class="ch-head-r" id="chHeadRec">완주 0<br>최고 —</div>
+    <button class="ch-achv" id="btnAchvCh" type="button" aria-label="🏆 업적" title="🏆 업적"><span aria-hidden="true">🏆</span></button>
   </header>
   <div class="ch-body" id="chBody"></div>
 </section>
@@ -4198,6 +4287,29 @@ body.admin-on .admin-inbox{display:flex}
   </div>
 </div>
 
+<!-- ============ v2.7 CAMP / REST STOP ============ -->
+<div class="modal" id="campModal" role="dialog" aria-label="정비 구간">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <span class="modal-title">정비 구간</span>
+      <button class="modal-close" id="campClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="campBody"></div>
+  </div>
+</div>
+
+<!-- ============ v2.7 ACHIEVEMENTS ============ -->
+<div class="modal" id="achieveModal" role="dialog" aria-label="업적">
+  <div class="modal-sheet">
+    <div class="modal-head">
+      <span class="modal-title">🏆 업적</span>
+      <button class="modal-close" id="achvClose" aria-label="닫기"><svg width="16" height="16"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="modal-body" id="achvBody"></div>
+  </div>
+</div>
+<div id="achieveToast" class="ach-toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
 <!-- ============ UNIT INSPECT ============ -->
 <div class="modal" id="unitInspectModal" role="dialog" aria-label="유닛 정보">
   <div class="modal-sheet ui-sheet">
@@ -4219,6 +4331,7 @@ body.admin-on .admin-inbox{display:flex}
     <div class="modal-body" id="menuBody">
       <div class="menu-row" id="menuCodex"><span>도감</span><span class="r">기물 · 적 · 카드</span></div>
       <div class="menu-row" id="menuDeck"><span>원정 덱 보기</span><span class="r">현재 덱</span></div>
+      <div class="menu-row" id="menuAchieve"><span>🏆 업적</span><span class="r" id="menuAchieveState">0 / 12</span></div>
       <div class="menu-row" id="menuAccount"><span>☁️ 계정 · 이어하기</span><span class="r" id="menuAccountState">미연결</span></div>
       <div class="menu-row" id="menuChapterRules"><span>장별 규칙</span><span class="r" id="menuChapterRulesState">1장 · 오목의 저주</span></div>
       <div class="menu-row" id="menuStory"><span id="menuStoryTx">1장 스토리 다시 보기</span><span class="r">프롤로그 → 에필로그</span></div>
@@ -4291,7 +4404,7 @@ body.admin-on .admin-inbox{display:flex}
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <button type="button" class="set-row set-row-info" id="setGameInfo" role="button" tabindex="0" aria-haspopup="dialog" aria-label="게임 정보 · 개인정보 처리방침 보기">
-        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.6.1 · 개인정보 처리방침 보기</span></span>
+        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.7 · 개인정보 처리방침 보기</span></span>
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <p class="set-foot">언어 · 배경 음악 · 효과음 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.</p>
@@ -5202,7 +5315,7 @@ var I18N_V26 = {
     'Language, music and sound settings are saved on this device and kept the next time you open it.',
   '언어 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.':
     'Language settings are saved on this device and kept the next time you open it.',
-  '버전 v2.6.1 · 개인정보 처리방침 보기': 'v2.6.1 · View Privacy Policy',
+  '버전 v2.7 · 개인정보 처리방침 보기': 'v2.7 · View Privacy Policy',
   '탭하여 건너뛰기': 'Tap to skip',
   '보스 출현': 'BOSS ENCOUNTER',
   '중간 보스 출현': 'MID BOSS ENCOUNTER',
@@ -5212,6 +5325,17 @@ var I18N_V26 = {
   '바둑통 방패를 든 정예': 'Elite of the Go-Bowl Shield'
 };
 for(var _i18nV26 in I18N_V26){ if(I18N[_i18nV26] === undefined) I18N[_i18nV26] = I18N_V26[_i18nV26]; }
+
+/* v2.7 — 업적 · 정비 구간의 정적 라벨 */
+var I18N_V27 = {
+  '🏆 업적': '🏆 Achievements',
+  '🏆': '🏆',
+  '업적': 'Achievements',
+  '정비 구간': 'Camp · Rest Stop',
+  '강화': 'Upgraded',
+  '불러오': 'Load'
+};
+for(var _i18nV27 in I18N_V27){ if(I18N[_i18nV27] === undefined) I18N[_i18nV27] = I18N_V27[_i18nV27]; }
 
 var I18N_RE = null, I18N_KEYS = null, I18N_HTML_RE = null;
 function i18nHtmlIndex(){
@@ -5408,6 +5532,8 @@ function setLang(l){
     L10N_OBS.disconnect();
     L10N_OBS = null;
   }
+  if(typeof renderCamp === 'function' && CAMP.open) renderCamp();
+  if(typeof renderAchv === 'function' && achvOpen()) renderAchv();
   if(typeof renderSettings === 'function') renderSettings();
   if(typeof updateSound === 'function') updateSound();
   if(typeof bossIntroRelabel === 'function') bossIntroRelabel();
@@ -5458,6 +5584,33 @@ function adminOn(){ return ADMIN_ON === true; }
 
 /* 카드의 지금 유효 코스트 — 관리자 모드에서는 항상 0 */
 function cardCost(card){ return adminOn() ? 0 : (card ? card.c : 0); }
+
+/* ===== v2.7 — 카드 강화의 한 곳 처리 =====
+   강화된 카드는 덱에서 id 뒤에 '+' 를 붙여 산다('ed_pierce+').
+   원본 CARDS 정의는 건드리지 않고, 표시·코스트·실행을 여기서만 해석한다. */
+var UPG_BOOST = { dmg:3, shield:3, heal:3, sp:3 };
+var UPG_CTX = 0;   /* 지금 실행 중인 카드가 강화 카드면 1 */
+function isUpCard(id){ return typeof id === 'string' && id.charAt(id.length - 1) === '+'; }
+function baseCardId(id){ return isUpCard(id) ? id.slice(0, -1) : id; }
+function cardOf(id){ return CARDS[baseCardId(id)] || null; }
+/* 강화 비용 — 2코스트 이상은 1 줄고, 1코스트 이하는 그대로 */
+function upCostOf(c){ return (c && c.c >= 2) ? c.c - 1 : (c ? c.c : 0); }
+function cardCostOf(id){
+  var c = cardOf(id);
+  if(!c) return 0;
+  if(adminOn()) return 0;
+  return isUpCard(id) ? upCostOf(c) : c.c;
+}
+/* 카드 효과 칩 숫자 — 강화 카드는 +3(SP는 +3)으로 보여 준다 */
+function upgEffVal(tag, val){
+  var v = String(val);
+  if(tag === 'sp'){ if(/^\+\d+$/.test(v)) return '+' + (parseInt(v.slice(1), 10) + UPG_BOOST.sp); return v; }
+  if(tag === 'dmg' || tag === 'shield' || tag === 'heal'){
+    if(/^\d+$/.test(v)) return String(parseInt(v, 10) + UPG_BOOST[tag]);
+  }
+  return v;
+}
+
 
 /* 카드가 지금 요구하는 대상 — 관리자 모드에서는 어떤 카드든 적을 지정한다 */
 function cardTarget(card){ return adminOn() ? 'enemy' : (card ? card.t : 'none'); }
@@ -5555,7 +5708,11 @@ function adminStrike(owner, target){
 }
 
 function unlocked(kind, id){ return LS.get('fb_cx_' + kind + '_' + id, '') === '1'; }
-function unlock(kind, id){ if(!unlocked(kind,id)) LS.set('fb_cx_' + kind + '_' + id, '1'); }
+function unlock(kind, id){
+  if(kind === 'card') id = baseCardId(id);       /* 강화 카드도 도감에는 원본으로 */
+  if(!unlocked(kind,id)) LS.set('fb_cx_' + kind + '_' + id, '1');
+  if(typeof achvCheckCodex === 'function') achvCheckCodex();
+}
 
 /* ---------- hidden side stage: 6장 3연패 이스터에그 (지뢰찾기) ----------
    fb_ee_minesweeper     '1' once the side stage has been uncovered.
@@ -6583,6 +6740,7 @@ function atk(owner, target, base, opts){
   if(!isEnemy) return 0;
 
   var dmg = base + ownerPower(owner);
+  if(UPG_CTX) dmg += UPG_BOOST.dmg;          /* v2.7 — 강화 카드의 일격 +3 */
   if(owner && owner.weak > 0) dmg = Math.floor(dmg * 0.72);
   var crit = Math.random()*100 < critChanceOf(owner, opts.crit);
   if(crit) dmg = Math.round(dmg * 1.62);
@@ -6643,6 +6801,7 @@ function hitAlly(p, dmg, opts){
   else pushFx('pc-' + p.id, '방어', 'shield');
   p.flash = 1;
   if(!p.alive){
+    if(state.run) state.run.deaths = (state.run.deaths || 0) + 1;   /* v2.7 — 무결점 행진 판정 */
     log('<span class="c">' + p.name + '</span>이(가) 판 위에서 쓰러졌다.');
     sfx('stone');
     /* v2.5.2 — 쓰러지는 순간 갈라져 내린다(정지 자세는 CSS .dead 가 잡는다) */
@@ -6655,7 +6814,9 @@ function shieldTo(p, n, silent){
   if(!p || !p.alive) return;
   var add = n;
   if(p.id === 'balthazar' && !silent) add += 3;
+  if(UPG_CTX) add += UPG_BOOST.shield;        /* v2.7 — 강화 카드의 보호막 +3 */
   p.shield += add;
+  if(p.shield >= 20) achvUnlock('high_shield');
   pushFx('pc-' + p.id, '+' + add, 'shield');
   pushPulse('pc-' + p.id, 'aura-shield', 460);
   /* v2.4 — 방어 자세(버티기) + 기물별 방어막 */
@@ -6665,6 +6826,7 @@ function shieldTo(p, n, silent){
 
 function healTo(p, n){
   if(!p || !p.alive) return;
+  if(UPG_CTX) n += UPG_BOOST.heal;             /* v2.7 — 강화 카드의 회복 +3 */
   if(ACTOR && ACTOR.id === 'agnes' && ACTOR.stance === 'white') n = Math.round(n * 1.45);
   var before = p.hp;
   p.hp = Math.min(p.maxHp, p.hp + n);
@@ -6697,6 +6859,7 @@ function addForward(p, n){
   while(p.fwd >= 3 && p.promo < PROMO_CAP){
     p.fwd -= 3;
     p.promo += 1;
+    if(p.id === 'edwin' && p.promo >= 3) achvUnlock('edwin_promo3');
     p.maxHp += 5;
     p.hp = Math.min(p.maxHp, p.hp + 6);
     log('<span class="g">에드윈이 승진했다.</span> 여덟 번째 칸이 가까워진다.');
@@ -6873,7 +7036,7 @@ async function checkOmok(){
    관리자 모드(GM99)에서는 이 필터를 걸지 않아 모든 카드로 시전할 수 있다.
    ============================================================ */
 function cardUsableNow(id){
-  var c = CARDS[id];
+  var c = cardOf(id);
   if(!c) return false;
   if(adminOn()) return true;
   if(!c.o) return true;
@@ -6924,7 +7087,7 @@ function drawScriptedHand(ids){
   var placed = 0;
   ids.forEach(function(id){
     if(state.hand.length >= 8) return;
-    if(!CARDS[id] || !cardUsableNow(id)) return;
+    if(!cardOf(id) || !cardUsableNow(id)) return;
     var at = state.draw.indexOf(id);
     if(at >= 0){
       state.draw.splice(at, 1);
@@ -6972,8 +7135,8 @@ function triggerResonance(disc, owner){
 function canPlay(idx){
   var id = state.hand[idx];
   if(!id) return false;
-  var card = CARDS[id];
-  if(cardCost(card) > state.mana) return false;
+  var card = cardOf(id);
+  if(cardCostOf(id) > state.mana) return false;
   if(!adminOn() && card.o){
     var owner = getPiece(card.o);
     if(!owner || !owner.alive) return false;
@@ -6985,7 +7148,8 @@ function playCard(idx, targetObj){
   if(state.busy || state.phase !== 'player') return false;
   var id = state.hand[idx];
   if(!id) return false;
-  var card = CARDS[id];
+  var card = cardOf(id);
+  var upg = isUpCard(id);
   var owner = card.o ? getPiece(card.o) : null;
 
   if(!adminOn() && card.o && (!owner || !owner.alive)){
@@ -6993,7 +7157,7 @@ function playCard(idx, targetObj){
     sfx('click');
     return false;
   }
-  if(cardCost(card) > state.mana){
+  if(cardCostOf(id) > state.mana){
     toast('마력이 부족하다');
     sfx('click');
     state.cardShake = idx;
@@ -7003,11 +7167,13 @@ function playCard(idx, targetObj){
   var tKind = cardTarget(card);
   if(tKind !== 'none' && !targetObj && !(adminOn() && card.aoe)) return false;
 
-  state.mana -= cardCost(card);
+  state.mana -= cardCostOf(id);
   state.hand.splice(idx, 1);
   state.discard.push(id);
   state.sel = null;
   state.cardShake = -1;
+  state.turnCards = (state.turnCards || 0) + 1;          /* v2.7 — 시간의 방랑자 */
+  if(state.turnCards >= 6) achvUnlock('morgan_combo');
 
   if(owner){
     owner.flash = 1;
@@ -7032,13 +7198,17 @@ function playCard(idx, targetObj){
     }
     tgts.forEach(function(e){ adminStrike(owner, e); });
   } else {
+    UPG_CTX = upg ? 1 : 0;
     try{
       card.fn(owner, targetObj);
     }catch(err){
       log('카드 처리 오류: ' + err.message);
     }
+    UPG_CTX = 0;
   }
   ACTOR = null;
+  /* 강화 카드는 매번 SP +3 을 더 준다 — 피해·보호막이 없는 카드도 강화가 체감되도록 */
+  if(!adminOn() && upg && owner && owner.alive) addSp(owner, UPG_BOOST.sp);
 
   if(!adminOn()){
     if(owner && card.sp) addSp(owner, card.sp);
@@ -7048,6 +7218,7 @@ function playCard(idx, targetObj){
     // resonance — 같은 계율 2장째
     var d = card.d;
     state.res[d] = (state.res[d] || 0) + 1;
+    if(state.res[d] >= 3) achvUnlock('isolde_res3');
     if(state.res[d] === 2) triggerResonance(d, owner);
   }
 
@@ -7098,8 +7269,16 @@ function beginPlayerTurn(first){
     }
   });
 
+  state.turnCards = 0;
   var ag = getPiece('agnes');
-  if(ag && ag.alive) ag.stance = (state.turn % 2 === 0) ? 'black' : 'white';
+  if(ag && ag.alive){
+    var nStance = (state.turn % 2 === 0) ? 'black' : 'white';
+    if(ag.stance && ag.stance !== nStance){
+      state.run.stanceFlips = (state.run.stanceFlips || 0) + 1;
+      if(state.run.stanceFlips >= 4) achvUnlock('agnes_stance5');
+    }
+    ag.stance = nStance;
+  }
 
   if(hasRelic('bloody_pawn')){
     var al = aliveEnemies();
@@ -7405,6 +7584,14 @@ function checkWin(){
   state.busy = true;
   if(!bgmStinger('victory')) sfx('win');
   state.run.turns += state.turn;
+  /* v2.7 — 승리 순간의 파티 상태 (자동 회복 전 값) — 업적 판정용 */
+  state.run.winSnap = {
+    allAlive: state.party.every(function(p){ return p.alive; }),
+    hp: state.party.map(function(p){ return p.hp; }),
+    max: state.party.map(function(p){ return Math.max(1, p.maxHp); }),
+    corroded: state.party.some(function(p){ return (p.corrode || 0) > 0; })
+  };
+  if(state.run.winSnap.corroded) achvUnlock('win_corrupted');
   render();
   var win = state.stage >= stageCount(state.chapter);
   setTimeout(function(){
@@ -7437,7 +7624,8 @@ function checkLose(){
 function startRun(chNo){
   state.chapter = (chNo === undefined || chNo === null || chNo === '') ? (state.chapter || 1) : chNo;
   state.party = PIECES.map(makePiece);
-  state.run = { deck: START_DECK.slice(), relics: [], turns: 0 };
+  state.run = { deck: START_DECK.slice(), relics: [], turns: 0, deaths: 0, stanceFlips: 0 };
+  CAMP.open = false; state.campOpen = false;
   state.stage = 1;
   state.lastResult = null;
   tutorHide();
@@ -7506,7 +7694,7 @@ function showReward(){
   rewardTipOff = false;
 
   var owned = {};
-  state.run.deck.forEach(function(id){ owned[id] = (owned[id]||0)+1; });
+  state.run.deck.forEach(function(id){ var b = baseCardId(id); owned[b] = (owned[b]||0)+1; });
   var pool = DRAFT_POOL.filter(function(id){ return !owned[id]; });
   if(pool.length < 3) pool = DRAFT_POOL.slice();
   state.reward.cards = shuffle(pool).slice(0,3);
@@ -7524,6 +7712,7 @@ function showReward(){
 /* ---------- 0장 완주 — 무너진 성을 빠져나와 1장으로 ---------- */
 function showChapter0End(){
   LS.set('fb_ch0_clear', '1');
+  achvUnlock('tut_clear');
   var nm = pName() || '기보사';
   var turns = state.run.turns + state.turn;
   var tx = document.getElementById('ch0EndTx');
@@ -7635,6 +7824,15 @@ function confirmRewardRelic(){
 }
 
 function nextStage(){
+  if(CAMP.open) return;
+  if(campCanOffer()){ openCamp(); return; }
+  advanceStage();
+}
+
+function advanceStage(){
+  var elC = document.getElementById('campModal');
+  if(elC) elC.classList.remove('open');
+  CAMP.open = false; state.campOpen = false;
   state.stage += 1;
   var maxSt = stageCount(state.chapter);
   if(state.stage > maxSt){
@@ -7650,6 +7848,17 @@ function showResult(win){
   state.busy = true;
   var tut = (state.chapter === 0);
   var maxSt = stageCount(state.chapter);
+  /* v2.7 — 1장 완주 · 무결점 · 압도적 승리 */
+  if(win && !tut && state.chapter === 1){
+    achvUnlock('ch1_clear');
+    var snap = state.run.winSnap || null;
+    if(snap && (state.run.deaths || 0) === 0) achvUnlock('ch1_nodeath');
+    if(snap && snap.allAlive && snap.hp.length){
+      var sum = 0;
+      for(var si = 0; si < snap.hp.length; si++) sum += snap.hp[si] / snap.max[si];
+      if(sum / snap.hp.length >= 0.8) achvUnlock('boss_healthy');
+    }
+  }
   var best = parseInt(LS.get('fb_best','0'), 10) || 0;
   var clears = parseInt(LS.get('fb_clears','0'), 10) || 0;
   var reached = win ? maxSt : Math.max(1, state.stage);
@@ -7715,33 +7924,37 @@ var EFF_LABEL = {
   fwd:'전진', buff:'공격', taunt:'도발', vuln:'취약', bleed:'출혈', cond:'조건'
 };
 
-function cardEffHtml(c){
+function cardEffHtml(c, upg){
   if(!c || !c.eff || !c.eff.length) return '';
   return '<div class="card-eff">' + c.eff.map(function(e){
     var m = EFF_META[e[0]] || { ico:'ic-stone', cls:'' };
     var lbl = EFF_LABEL[e[0]] || e[0];
-    return '<span class="eff ' + m.cls + '" title="' + lbl + ' ' + e[1] + '">'
-      + '<svg width="8" height="8"><use href="#' + m.ico + '"/></svg><b>' + e[1] + '</b></span>';
+    var val = upg ? upgEffVal(e[0], e[1]) : String(e[1]);
+    return '<span class="eff ' + m.cls + '" title="' + lbl + ' ' + val + '">'
+      + '<svg width="8" height="8"><use href="#' + m.ico + '"/></svg><b>' + val + '</b></span>';
   }).join('') + '</div>';
 }
 
 function cardHtml(id, cls, attrs, extra){
-  var c = CARDS[id];
+  var c = cardOf(id);
+  if(!c) return '';
+  var upg = isUpCard(id);
   var owner = c.o ? PIECE_BY_ID[c.o] : null;
   var disc = DISC_COLOR[c.d] || '#7d7690';
   var adm = adminOn();
-  var cost = cardCost(c);
+  var cost = cardCostOf(id);
   var desc = adm
     ? '<span class="admin-tag"><b>0 코스트</b><b class="c">99 고정 피해</b></span>'
       + '<span class="admin-orig">' + c.txt + '</span>'
     : c.txt;
-  return '<div class="card ' + (cls||'') + (adm ? ' admin-card' : '') + '" data-cid="' + id + '" ' + (attrs||'') + ' style="--disc:' + disc + '">'
+  return '<div class="card ' + (cls||'') + (adm ? ' admin-card' : '') + (upg ? ' upg' : '') + '" data-cid="' + id + '" ' + (attrs||'') + ' style="--disc:' + disc + '">'
     + (extra||'')
+    + (upg ? '<span class="upg-badge" aria-label="강화">+</span>' : '')
     + '<div class="card-cost' + (cost === 0 ? ' free' : '') + (adm ? ' admin' : '') + '">' + cost + '</div>'
-    + '<div class="card-head"><div class="card-name">' + c.name + '</div>'
+    + '<div class="card-head"><div class="card-name">' + c.name + (upg ? '<span class="upg-mark"> +</span>' : '') + '</div>'
     + '<div class="card-owner"><span class="dg"></span>' + (owner ? owner.name : '이계') + ' · ' + c.d + '</div></div>'
     + '<div class="card-desc">' + desc + '</div>'
-    + cardEffHtml(c)
+    + cardEffHtml(c, upg)
     + '<div class="card-foot"><span class="card-disc">' + c.d + ((state.res && state.res[c.d]) ? '<i class="reso-n">' + state.res[c.d] + '</i>' : '') + '</span>'
     + '<span class="card-sig" style="color:' + disc + '"><svg width="12" height="12"><use href="#' + (DISC_ICON[c.d]||'ic-stone') + '"/></svg></span></div>'
     + '</div>';
@@ -7794,7 +8007,7 @@ function intentChip(it, e){
 }
 
 function renderEnemies(){
-  var selCard = state.sel !== null ? CARDS[state.hand[state.sel]] : null;
+  var selCard = state.sel !== null ? cardOf(state.hand[state.sel]) : null;
   var canTarget = !!(selCard && cardTarget(selCard) === 'enemy') && !state.busy && state.phase === 'player';
   var wrap = document.getElementById('enemyZone');
   if(!wrap) return;
@@ -7876,7 +8089,7 @@ function brkOverlay(uses, vb){
 }
 
 function renderParty(){
-  var selCard = state.sel !== null ? CARDS[state.hand[state.sel]] : null;
+  var selCard = state.sel !== null ? cardOf(state.hand[state.sel]) : null;
   var canTarget = !!(selCard && cardTarget(selCard) === 'ally') && !state.busy && state.phase === 'player';
   var wrap = document.getElementById('partyRow');
   if(!wrap) return;
@@ -7952,7 +8165,7 @@ function renderHand(){
   if(shakeIdx < 0 && key === HAND_KEY && wrap.children.length === state.hand.length){
     for(var i=0;i<state.hand.length;i++){
       var el = wrap.children[i];
-      var cid = state.hand[i], cds = CARDS[cid] ? (state.res[CARDS[cid].d] || 0) : 0;
+      var cid = state.hand[i], _c1 = cardOf(cid), cds = _c1 ? (state.res[_c1.d] || 0) : 0;
       var cls = 'card' + (state.sel === i ? ' sel' : '') + (!canPlay(i) ? ' unafford' : '') + adm +
         (cds >= 2 ? ' reso2' : (cds >= 1 ? ' reso' : ''));
       if(el.className !== cls) el.className = cls;
@@ -7961,7 +8174,7 @@ function renderHand(){
   }
   var html = state.hand.map(function(id, i){
     var cls = [];
-    var cds = CARDS[id] ? (state.res[CARDS[id].d] || 0) : 0;
+    var _c2 = cardOf(id), cds = _c2 ? (state.res[_c2.d] || 0) : 0;
     if(state.sel === i) cls.push('sel');
     if(!canPlay(i)) cls.push('unafford');
     if(shakeIdx === i) cls.push('shake');
@@ -7995,7 +8208,7 @@ function renderMana(){
 function renderHint(){
   var bar = document.getElementById('hintBar');
   var arena = document.getElementById('arenaHint');
-  var selCard = state.sel !== null ? CARDS[state.hand[state.sel]] : null;
+  var selCard = state.sel !== null ? cardOf(state.hand[state.sel]) : null;
   var dom = dominantStone();
 
   if(bar){
@@ -8398,7 +8611,7 @@ var KW_ORDER = ['전진','승진','도발','보호막','회복','드로우','재
 
 /* 카드에 실제로 붙은 키워드만 골라낸다 (효과 칩 → 카드 문장 → 계율 순) */
 function cardKeywordList(id){
-  var c = CARDS[id];
+  var c = cardOf(id);
   if(!c) return [];
   var set = {};
   function add(k){ if(KEYWORDS[k]) set[k] = 1; }
@@ -8462,15 +8675,16 @@ function cardTargetLabel(c){
 }
 
 function cardDetailHtml(id){
-  var c = CARDS[id];
+  var c = cardOf(id);
   if(!c) return '<div class="ci-eff-empty">카드 정보를 찾을 수 없다.</div>';
+  var upg = isUpCard(id);
   var owner = c.o ? PIECE_BY_ID[c.o] : null;
   var disc = DISC_COLOR[c.d] || '#7d7690';
   var kws = cardKeywordList(id);
   var effRows = (c.eff || []).map(function(e){
     var m = EFF_META[e[0]] || { ico:'ic-stone', cls:'' };
     var lbl = EFF_LABEL[e[0]] || e[0];
-    var val = String(e[1]);
+    var val = upg ? upgEffVal(e[0], e[1]) : String(e[1]);
     if(e[0] === 'pierce' && val === '방무') val = '방어도를 무시';
     return '<div class="ci-eff-row"><span class="eff ' + m.cls + '"><svg width="10" height="10"><use href="#' + m.ico + '"/></svg></span>'
       + '<span class="lbl">' + lbl + '</span><span class="val">' + val + '</span></div>';
@@ -8481,13 +8695,16 @@ function cardDetailHtml(id){
       +   '<div class="ci-kick">CARD · ' + c.d + '</div>'
       +   '<div class="ci-name">' + c.name + '</div>'
       +   '<div class="ci-owner"><span class="dg" style="--disc:' + disc + '"></span>' + (owner ? owner.name + ' · ' + owner.title : '이계의 카드') + '</div>'
-      +   '<div class="ci-tags"><span class="ci-tag cost">비용 ' + c.c + '</span>'
+      +   '<div class="ci-tags"><span class="ci-tag cost">비용 ' + cardCostOf(id) + '</span>'
       +     '<span class="ci-tag">' + c.d + '</span>'
       +     '<span class="ci-tag tgt">' + cardTargetLabel(c) + '</span></div>'
       +   '<div class="ci-desc">' + c.txt + '</div>'
       + '</div></div>'
     + '<h4>효과</h4>'
     + '<div class="ci-eff">' + (effRows || '<div class="ci-eff-empty">수치 효과 없이 문장으로만 작동하는 카드다.</div>') + '</div>'
+    + (upg ? '<h4>' + vL('강화', 'Upgrade') + '</h4><div class="ci-eff"><div class="ci-eff-row"><span class="eff dmg"><svg width="10" height="10"><use href="#ic-crown"/></svg></span>'
+        + '<span class="lbl">' + vL('정비 구간 · 연마', 'Camp · Whetstone') + '</span><span class="val">'
+        + vL('피해·보호막·회복 +3 · SP +3 · 비용 -1(2코스트 이상)', 'Damage, barrier, healing +3 · SP +3 · cost -1 at 2 cost or more') + '</span></div></div>' : '')
     + '<h4>키워드 ' + kws.length + '</h4>'
     + '<div class="ci-kw">' + kws.map(kwItemHtml).join('') + '</div>'
     + '<p class="ci-hint">카드를 길게 누르거나 우클릭하면 언제든 이 창이 열린다.</p>';
@@ -8499,7 +8716,7 @@ function cardInspectOpen(){
   return !!(m && m.classList && m.classList.contains('open'));
 }
 function openCardInspect(id){
-  if(!CARDS[id]) return;
+  if(!cardOf(id)) return;
   var body = document.getElementById('ciBody');
   var m = document.getElementById('cardInspectModal');
   if(!body || !m) return;
@@ -8522,7 +8739,7 @@ function cardIdAt(node){
   while(t && t !== document){
     if(t.getAttribute){
       var cid = t.getAttribute('data-cid');
-      if(cid && CARDS[cid]) return cid;
+      if(cid && cardOf(cid)) return cid;
       if(t.id === 'app') return null;
     }
     t = t.parentNode;
@@ -8722,6 +8939,7 @@ function bestLabel(n){
 }
 
 function renderHome(){
+  if(typeof refreshAchvCounters === 'function') refreshAchvCounters();
   var clears = parseInt(LS.get('fb_clears','0'), 10) || 0;
   var best = parseInt(LS.get('fb_best','0'), 10) || 0;
   var el;
@@ -8998,6 +9216,344 @@ function renderResult(){
   }
 }
 
+
+/* ============================================================
+   15b. v2.7 — 정비 구간 (CAMP / REST STOP)
+   1장에서 1·2판을 끝내고 보상을 받은 뒤, 다음 판으로 넘어가기 전에
+   모닥불 앞에서 한 가지를 고른다 — 휴식 · 카드 강화 · 카드 제거.
+   ============================================================ */
+var CAMP = { open:false, act:null, pick:-1, mode:'choose', summary:null };
+var CAMP_MIN_DECK = 6;
+
+function vL(ko, en){ return LANG === 'en' ? en : ko; }
+
+function campCanOffer(){
+  return state.chapter === 1 && state.stage < stageCount(state.chapter)
+    && !!state.run && !!state.run.deck && state.run.deck.length > 0
+    && state.screen === 'reward';
+}
+
+function openCamp(){
+  if(CAMP.open) return;
+  CAMP.open = true; state.campOpen = true;
+  CAMP.act = null; CAMP.pick = -1; CAMP.mode = 'choose'; CAMP.summary = null;
+  renderCamp();
+  var el = document.getElementById('campModal');
+  if(el) el.classList.add('open');
+  sfx('res');
+}
+
+function closeCampModal(){
+  var el = document.getElementById('campModal');
+  if(el) el.classList.remove('open');
+}
+
+/* 정비 구간을 떠나면 다음 판으로 — 어느 쪽을 골랐든 흐름은 끊기지 않는다 */
+function campFinish(){
+  closeCampModal();
+  CAMP.open = false; state.campOpen = false;
+  CAMP.mode = 'choose'; CAMP.summary = null;
+  advanceStage();
+}
+
+function campCloseClick(){
+  if(CAMP.mode === 'pick'){ CAMP.mode = 'choose'; CAMP.pick = -1; renderCamp(); sfx('click'); return; }
+  if(CAMP.mode === 'choose'){ sfx('click'); campFinish(); return; }
+  campFinish();
+}
+
+function campDoRest(){
+  var fallen = state.party.some(function(p){ return !p.alive; });
+  var report = [];
+  state.party.forEach(function(p){
+    var before = p.hp, max = Math.max(1, p.maxHp);
+    if(!p.alive){
+      p.alive = true;
+      p.hp = Math.max(1, Math.round(max * 0.5));
+      report.push({ name:p.name, from:0, to:p.hp, max:max, revived:true });
+      pushPulse('pc-' + p.id, 'mend', 820, 0);
+    } else if(fallen){
+      var g2 = Math.max(2, Math.round(max * 0.20));
+      p.hp = Math.min(max, p.hp + g2);
+      report.push({ name:p.name, from:before, to:p.hp, max:max, revived:false });
+    } else {
+      var g1 = Math.max(3, Math.round(max * 0.30));
+      p.hp = Math.min(max, p.hp + g1);
+      report.push({ name:p.name, from:before, to:p.hp, max:max, revived:false });
+    }
+    p.sp = clamp((p.sp || 0) + 12, -45, 45);
+    p.shield = 0;
+  });
+  CAMP.summary = { kind:'rest', report:report };
+  CAMP.mode = 'done';
+  sfx('heal');
+  renderCamp();
+}
+
+function campPickRows(){
+  var rows = [];
+  state.run.deck.forEach(function(id, i){
+    if(CAMP.act === 'upgrade' && isUpCard(id)) return;
+    rows.push({ i:i, id:id });
+  });
+  return rows;
+}
+
+function campChoose(act){
+  if(act === 'rest'){ sfx('res'); CAMP.act = 'rest'; campDoRest(); return; }
+  if(act === 'remove' && state.run.deck.length <= CAMP_MIN_DECK){
+    sfx('click');
+    toast(vL('덱은 6장 이하로 줄일 수 없다', 'The deck cannot go below 6 cards'));
+    return;
+  }
+  sfx('select');
+  CAMP.act = act; CAMP.mode = 'pick'; CAMP.pick = -1;
+  renderCamp();
+}
+
+function campPickAt(i){
+  if(i < 0 || i >= state.run.deck.length) return;
+  if(CAMP.act === 'upgrade' && isUpCard(state.run.deck[i])) return;
+  CAMP.pick = (CAMP.pick === i) ? -1 : i;
+  sfx('select');
+  renderCamp();
+}
+
+function campConfirm(){
+  var i = CAMP.pick;
+  if(i < 0 || i >= state.run.deck.length) return;
+  var id = state.run.deck[i];
+  if(CAMP.act === 'upgrade'){
+    if(isUpCard(id)) return;
+    var c = CARDS[id] || {};
+    state.run.deck[i] = id + '+';
+    CAMP.summary = { kind:'upgrade', name: c.name || id };
+    sfx('card');
+  } else {
+    var c2 = cardOf(id) || {};
+    state.run.deck.splice(i, 1);
+    CAMP.summary = { kind:'remove', name: c2.name || id };
+    sfx('stone');
+  }
+  CAMP.mode = 'done'; CAMP.pick = -1;
+  achvUnlock('first_camp');
+  renderCamp();
+}
+
+function campChoiceHtml(act, ico, nm, ds, off){
+  return '<button type="button" class="camp-choice' + (off ? ' off' : '') + '" data-camp="' + act + '"' + (off ? ' aria-disabled="true"' : '') + '>'
+    + '<span class="cc-ico" aria-hidden="true">' + ico + '</span>'
+    + '<span class="cc-main"><span class="cc-nm">' + nm + '</span><span class="cc-ds">' + ds + '</span></span>'
+    + '<span class="cc-go" aria-hidden="true">›</span></button>';
+}
+
+function renderCamp(){
+  var body = document.getElementById('campBody');
+  if(!body) return;
+  var html = '';
+  if(CAMP.mode === 'choose'){
+    var off = state.run.deck.length <= CAMP_MIN_DECK;
+    html += '<div class="camp-kick">' + vL('CAMP · 모닥불 앞', 'CAMP · BY THE FIRE') + '</div>'
+      + '<div class="camp-lead">' + vL('숲이 잠시 숨을 고른다', 'The forest takes a breath') + '</div>'
+      + '<div class="camp-sub">' + vL('다음 판으로 넘어가기 전에 한 가지만 할 수 있다. 하나를 고르거나 그냥 지나가도 된다.',
+        'Before the next board you may do one thing. Choose one, or simply move on.') + '</div>'
+      + '<div class="camp-choices">'
+      + campChoiceHtml('rest', '🔥', vL('휴식', 'Rest'),
+          vL('살아 있는 아군을 최대 HP의 30% 회복하고 SP +12. 쓰러진 기물이 있으면 50%로 다시 일어난다.',
+             'Heal every living ally for 30% of max HP and +12 SP. Fallen pieces rise again at 50% HP.'), false)
+      + campChoiceHtml('upgrade', '⚒', vL('카드 강화', 'Upgrade a card'),
+          vL('덱의 카드 한 장을 벼린다 — 피해·보호막·회복 +3, 매번 SP +3, 2코스트 이상은 비용 -1.',
+             'Sharpen one card in the deck — damage, barrier and healing +3, +3 SP each play, cost -1 for 2-cost cards.'), false)
+      + campChoiceHtml('remove', '✂', vL('카드 제거', 'Remove a card'),
+          vL('덱에서 카드 한 장을 영구히 들어낸다. 덱이 6장 이하면 고를 수 없다.',
+             'Permanently lift one card out of the deck. Unavailable at 6 cards or fewer.'), off)
+      + '</div>'
+      + (off ? '<div class="camp-why">' + vL('카드 제거 — 덱이 6장 이하라 지금은 고를 수 없다.', 'Remove — the deck is down to 6 cards, so it cannot be chosen now.') + '</div>' : '')
+      + '<div class="camp-bar"><button type="button" class="btn ghost" data-camp="skip">' + vL('그냥 지나간다', 'Move on') + '</button></div>';
+  } else if(CAMP.mode === 'pick'){
+    var rows = campPickRows();
+    html += '<div class="camp-kick">' + (CAMP.act === 'upgrade' ? vL('연마 · 카드 강화', 'WHETSTONE · UPGRADE') : vL('덱 압축 · 카드 제거', 'THINNING · REMOVE')) + '</div>'
+      + '<div class="camp-lead">' + vL('카드를 한 장 고른다', 'Choose a card') + '</div>'
+      + '<div class="camp-sub">' + (CAMP.act === 'upgrade'
+          ? vL('이미 강화된 + 카드는 고를 수 없다. 고르고 확인을 누르면 이번 원정 내내 강화된 채로 남는다.',
+              'Cards already upgraded with + cannot be chosen. Pick one and confirm to keep it upgraded for this run.')
+          : vL('고르고 확인을 누르면 이번 원정 덱에서 영구히 사라진다.',
+              'Pick one and confirm to remove it from this run’s deck for good.')) + '</div>'
+      + '<div class="camp-grid">' + rows.map(function(r){
+          return cardHtml(r.id, (CAMP.pick === r.i ? 'pick' : ''), 'data-camp-pick="' + r.i + '"', '');
+        }).join('') + '</div>'
+      + '<div class="camp-bar"><button type="button" class="btn ghost" data-camp="back">' + vL('돌아가기', 'Back') + '</button>'
+      + '<button type="button" class="btn primary" data-camp="confirm"' + (CAMP.pick < 0 ? ' disabled' : '') + '>' + vL('선택 확인', 'Confirm choice') + '</button></div>';
+  } else {
+    var s = CAMP.summary || {};
+    if(s.kind === 'rest'){
+      html += '<div class="camp-kick">' + vL('휴식', 'REST') + '</div>'
+        + '<div class="camp-lead">' + vL('불 옆에서 숨을 고른다', 'Breathing by the fire') + '</div>'
+        + '<div class="camp-sum">' + (s.report || []).map(function(h){
+            return '<div class="camp-sum-row' + (h.revived ? ' rev' : '') + '"><span class="nm">' + h.name + '</span>'
+              + '<span class="hp">' + (h.revived ? vL('다시 일어섬 ', 'Revived ') : '') + h.from + ' → ' + h.to + ' / ' + h.max + ' · SP +12</span></div>';
+          }).join('') + '</div>';
+    } else if(s.kind === 'upgrade'){
+      html += '<div class="camp-kick">' + vL('연마', 'WHETSTONE') + '</div>'
+        + '<div class="camp-lead">' + vL('카드가 벼려졌다', 'The card is sharpened') + '</div>'
+        + '<div class="camp-sum"><div class="camp-sum-row"><span class="nm">' + s.name + ' +</span><span class="hp">' + vL('강화 완료', 'Upgraded') + '</span></div></div>'
+        + '<div class="camp-note">' + vL('이 카드는 이번 원정 내내 강화된 채로 남는다. 손패·덱·카드 설명 모두 강화 수치로 표시된다.',
+            'This card stays upgraded for the whole run. Hand, deck and card detail all show the upgraded values.') + '</div>';
+    } else {
+      html += '<div class="camp-kick">' + vL('덱 압축', 'THINNING') + '</div>'
+        + '<div class="camp-lead">' + vL('카드 한 장을 들어냈다', 'A card has been lifted out') + '</div>'
+        + '<div class="camp-sum"><div class="camp-sum-row"><span class="nm">' + s.name + '</span><span class="hp">' + vL('제거 완료', 'Removed') + '</span></div></div>'
+        + '<div class="camp-note">' + vL('덱은 ' + state.run.deck.length + '장이 되었다. 이번 원정이 끝날 때까지 돌아오지 않는다.',
+            'The deck is now ' + state.run.deck.length + ' cards. It does not come back until this run ends.') + '</div>';
+    }
+    html += '<div class="camp-bar"><button type="button" class="btn primary" data-camp="go">' + vL('다음 판으로', 'To the next board') + '</button></div>';
+  }
+  setHTML(body, html);
+}
+
+function campBodyClick(ev){
+  var t = ev.target;
+  var pickEl = t && t.closest ? t.closest('[data-camp-pick]') : null;
+  if(pickEl){ campPickAt(parseInt(pickEl.getAttribute('data-camp-pick'), 10)); return; }
+  var el = t && t.closest ? t.closest('[data-camp]') : null;
+  if(!el) return;
+  var act = el.getAttribute('data-camp');
+  if(act === 'rest' || act === 'upgrade' || act === 'remove'){ campChoose(act); return; }
+  if(act === 'skip'){ sfx('click'); campFinish(); return; }
+  if(act === 'back'){ CAMP.mode = 'choose'; CAMP.pick = -1; sfx('click'); renderCamp(); return; }
+  if(act === 'confirm'){ campConfirm(); return; }
+  if(act === 'go'){ campFinish(); return; }
+}
+
+/* ============================================================
+   15c. v2.7 — 도전과제 · 업적 뱃지 (fb_achievements)
+   ============================================================ */
+var ACH_KEY = 'fb_achievements';
+var ACHV = [
+  { id:'tut_clear',      ico:'🧭', ko:'첫 발걸음',        en:'First Step',
+    dk:'0장 《무너진 반상》을 클리어한다.',                 de:'Clear Chapter 0 — The Broken Board.' },
+  { id:'ch1_clear',      ico:'🏯', ko:'오목의 숲 정복자', en:'Conqueror of the Forest',
+    dk:'1장 《오목의 숲》을 클리어한다.',                   de:'Clear Chapter 1 — Forest of Omok.' },
+  { id:'ch1_nodeath',    ico:'🛡', ko:'무결점 행진',      en:'Flawless March',
+    dk:'아무도 쓰러지지 않고 1장을 클리어한다.',            de:'Clear Chapter 1 without a single piece falling.' },
+  { id:'edwin_promo3',   ico:'👑', ko:'여덟 번째 칸의 왕', en:'King of the Eighth Square',
+    dk:'에드윈을 3승진까지 올린다.',                        de:'Promote Edwin three times.' },
+  { id:'win_corrupted',  ico:'🌀', ko:'심연 위의 줄타기', en:'Tightrope Over the Abyss',
+    dk:'아군이 심연 잠식 상태인 채로 전투에서 승리한다.',   de:'Win a battle while an ally is under Abyssal Corrosion.' },
+  { id:'high_shield',    ico:'🧱', ko:'난공불락의 성벽',  en:'Impregnable Wall',
+    dk:'아군 한 명의 방어도를 20 이상으로 올린다.',         de:'Raise one ally’s barrier to 20 or more.' },
+  { id:'agnes_stance5',  ico:'☯', ko:'백과 흑의 조율사',  en:'Tuner of Black and White',
+    dk:'한 판에서 백칸·흑칸을 4회 이상 오간다.',            de:'Flip between the White and Black squares 4 times in one run.' },
+  { id:'morgan_combo',   ico:'⏳', ko:'시간의 방랑자',    en:'Wanderer of Time',
+    dk:'한 턴에 카드를 6장 이상 쓴다.',                     de:'Play 6 or more cards in one turn.' },
+  { id:'isolde_res3',    ico:'📜', ko:'여왕의 칙령',      en:'The Queen’s Edict',
+    dk:'계율 공명을 3단계까지 발동한다.',                   de:'Reach the third level of precept resonance.' },
+  { id:'first_camp',     ico:'🔥', ko:'모닥불의 정비',    en:'Campfire Upkeep',
+    dk:'정비 구간에서 카드를 강화하거나 제거한다.',         de:'Upgrade or remove a card at a camp.' },
+  { id:'codex_half',     ico:'📖', ko:'수집가의 눈',      en:'Collector’s Eye',
+    dk:'도감을 50% 이상 해금한다.',                         de:'Unlock 50% or more of the codex.' },
+  { id:'boss_healthy',   ico:'🏆', ko:'압도적 승리',      en:'Overwhelming Victory',
+    dk:'전 기물이 살아 있고 평균 HP 80% 이상으로 1장 보스를 꺾는다.', de:'Beat the Chapter 1 boss with every piece alive and average HP at 80% or more.' }
+];
+var ACHV_BY_ID = {};
+ACHV.forEach(function(a){ ACHV_BY_ID[a.id] = a; });
+
+function achvData(){
+  try{
+    var o = JSON.parse(LS.get(ACH_KEY, '{}'));
+    return (o && typeof o === 'object') ? o : {};
+  }catch(e){ return {}; }
+}
+function achvHas(id){ return !!achvData()[id]; }
+function achvCount(){
+  var o = achvData(), n = 0;
+  ACHV.forEach(function(a){ if(o[a.id]) n++; });
+  return n;
+}
+function achvUnlock(id){
+  if(!ACHV_BY_ID[id]) return false;
+  var o = achvData();
+  if(o[id]) return false;
+  o[id] = Date.now();
+  LS.set(ACH_KEY, JSON.stringify(o));
+  achvToast(id);
+  sfx('res');
+  refreshAchvCounters();
+  if(achvOpen()) renderAchv();
+  return true;
+}
+var ACH_TOAST_T = null;
+function achvToast(id){
+  var a = ACHV_BY_ID[id];
+  var el = document.getElementById('achieveToast');
+  if(!a || !el) return;
+  setHTML(el, '<span class="at-ico" aria-hidden="true">' + a.ico + '</span>'
+    + '<span class="at-tx"><b>' + vL('업적 달성', 'ACHIEVEMENT') + '</b><span>' + (LANG === 'en' ? a.en : a.ko) + '</span></span>');
+  el.classList.add('on');
+  el.setAttribute('aria-hidden', 'false');
+  if(ACH_TOAST_T) clearTimeout(ACH_TOAST_T);
+  ACH_TOAST_T = setTimeout(achvHideToast, 3000);
+}
+function achvHideToast(){
+  var el = document.getElementById('achieveToast');
+  if(!el) return;
+  el.classList.remove('on');
+  el.setAttribute('aria-hidden', 'true');
+  if(ACH_TOAST_T){ clearTimeout(ACH_TOAST_T); ACH_TOAST_T = null; }
+}
+function achvDate(ts){
+  var d = new Date(ts);
+  if(!d || isNaN(d.getTime())) return '';
+  var p = function(n){ return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate());
+}
+function achvOpen(){
+  var m = document.getElementById('achieveModal');
+  return !!(m && m.classList && m.classList.contains('open'));
+}
+function openAchv(){
+  renderAchv();
+  var m = document.getElementById('achieveModal');
+  if(m) m.classList.add('open');
+  sfx('click');
+}
+function closeAchv(){
+  var m = document.getElementById('achieveModal');
+  if(m) m.classList.remove('open');
+}
+function refreshAchvCounters(){
+  var n = achvCount(), total = ACHV.length;
+  var st = document.getElementById('menuAchieveState');
+  if(st) st.textContent = n + ' / ' + total;
+}
+function renderAchv(){
+  var o = achvData(), n = achvCount(), total = ACHV.length;
+  var body = document.getElementById('achvBody');
+  if(body){
+    var html = '<div class="ach-head"><span class="ach-count">' + n + ' / ' + total + '</span>'
+      + '<span class="camp-sub">' + vL('해금한 업적', 'Achievements unlocked') + '</span></div>'
+      + '<div class="ach-bar"><i style="width:' + Math.round(n / total * 100) + '%"></i></div>'
+      + '<div class="ach-grid">' + ACHV.map(function(a){
+          var on = !!o[a.id];
+          return '<div class="ach-card' + (on ? ' on' : '') + '" data-ach="' + a.id + '">'
+            + '<span class="ai" aria-hidden="true">' + a.ico + '</span>'
+            + '<span class="am"><span class="an">' + (LANG === 'en' ? a.en : a.ko) + '</span>'
+            + '<span class="ad">' + (LANG === 'en' ? a.de : a.dk) + '</span>'
+            + '<span class="at">' + (on ? achvDate(o[a.id]) : vL('아직 해금되지 않음', 'Not unlocked yet')) + '</span></span></div>';
+        }).join('') + '</div>'
+      + '<div class="ach-foot">' + vL('업적은 이 기기에 저장되고, 계정 저장본에도 함께 담긴다.',
+          'Achievements are kept on this device and travel with the cloud save.') + '</div>';
+    setHTML(body, html);
+  }
+  refreshAchvCounters();
+}
+function achvCheckCodex(){
+  if(typeof codexTotal !== 'function' || typeof codexCount !== 'function') return;
+  var total = codexTotal();
+  if(!total) return;
+  if(codexCount() / total >= 0.5) achvUnlock('codex_half');
+}
+
 /* ============================================================
    16. CODEX
    ============================================================ */
@@ -9119,15 +9675,16 @@ function openDeck(){
   var counts = {};
   state.run.deck.forEach(function(id){ counts[id] = (counts[id]||0)+1; });
   var ids = Object.keys(counts).sort(function(a,b){
-    var ca = CARDS[a], cb = CARDS[b];
+    var ca = cardOf(a), cb = cardOf(b);
     if(ca.c !== cb.c) return ca.c - cb.c;
     return ca.name < cb.name ? -1 : 1;
   });
   var html = '<h4>카드 ' + state.run.deck.length + '장</h4><div class="deck-grid">';
   ids.forEach(function(id){
-    var c = CARDS[id];
-    html += '<div class="deck-cell" data-cid="' + id + '"><span class="deck-cost">' + cardCost(c) + '</span>'
-      + '<span class="deck-nm">' + c.name + '</span>'
+    var c = cardOf(id);
+    if(!c) return;
+    html += '<div class="deck-cell' + (isUpCard(id) ? ' up' : '') + '" data-cid="' + id + '"><span class="deck-cost">' + cardCostOf(id) + '</span>'
+      + '<span class="deck-nm">' + c.name + (isUpCard(id) ? ' <b class="up-tag">+</b>' : '') + '</span>'
       + (counts[id] > 1 ? '<span class="deck-cnt">×' + counts[id] + '</span>' : '')
       + '</div>';
   });
@@ -9275,7 +9832,7 @@ function onHandTap(i){
   if(state.busy || state.phase !== 'player') return;
   var id = state.hand[i];
   if(!id) return;
-  var card = CARDS[id];
+  var card = cardOf(id);
   if(!canPlay(i)){
     var owner = card.o ? getPiece(card.o) : null;
     toast(!adminOn() && card.o && (!owner || !owner.alive) ? '쓰러진 기물의 카드는 펼칠 수 없다' : '마력이 부족하다');
@@ -9304,7 +9861,7 @@ function onEnemyTap(uid){
   if(!e) return;
   if(state.sel === null){ openUnitInspect('enemy', uid); return; }
   if(state.busy || state.phase !== 'player') return;
-  var card = CARDS[state.hand[state.sel]];
+  var card = cardOf(state.hand[state.sel]);
   if(!card || cardTarget(card) !== 'enemy') return;
   if(!e.alive) return;
   playCard(state.sel, e);
@@ -9315,7 +9872,7 @@ function onPartyTap(pid){
   if(!p) return;
   if(state.sel === null){ openUnitInspect('ally', pid); return; }
   if(state.busy || state.phase !== 'player') return;
-  var card = CARDS[state.hand[state.sel]];
+  var card = cardOf(state.hand[state.sel]);
   if(!card || cardTarget(card) !== 'ally') return;
   if(!p.alive) return;
   playCard(state.sel, p);
@@ -9556,6 +10113,17 @@ function wire(){
   });
   document.getElementById('menuCodex').addEventListener('click', function(){ closeMenu(); openCodex('pieces'); });
   document.getElementById('menuDeck').addEventListener('click', function(){ closeMenu(); openDeck(); });
+  document.getElementById('menuAchieve').addEventListener('click', function(){ closeMenu(); openAchv(); });
+  /* v2.7 — 업적 · 정비 구간 */
+  var achvHomeBtn = document.getElementById('btnAchvHome');
+  if(achvHomeBtn) achvHomeBtn.addEventListener('click', function(){ sfx('click'); openAchv(); });
+  var achvChBtn = document.getElementById('btnAchvCh');
+  if(achvChBtn) achvChBtn.addEventListener('click', function(){ sfx('click'); openAchv(); });
+  document.getElementById('achvClose').addEventListener('click', closeAchv);
+  document.getElementById('achieveModal').addEventListener('click', function(ev){ if(ev.target === this) closeAchv(); });
+  document.getElementById('campClose').addEventListener('click', campCloseClick);
+  document.getElementById('campModal').addEventListener('click', function(ev){ if(ev.target === this) campCloseClick(); });
+  document.getElementById('campBody').addEventListener('click', campBodyClick);
   document.getElementById('menuAccount').addEventListener('click', function(){
     closeMenu();
     openAccount();
@@ -9807,6 +10375,8 @@ function wire(){
     if(ev.key === 'Escape' && inboxOpen()){ closeInbox(); return; }
     if(ev.key === 'Escape' && accOpen()){ closeAccount(); return; }
     if(ev.key === 'Escape' && cardInspectOpen()){ closeCardInspect(); return; }
+    if(ev.key === 'Escape' && achvOpen()){ closeAchv(); return; }
+    if(ev.key === 'Escape' && CAMP.open){ campCloseClick(); return; }
     if(!storyState) return;
     if(storyState.nameOpen) return;
     if(ev.key === 'Escape'){ storySkip(); }
@@ -10488,7 +11058,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.6.1';
+var APP_VER = 'v2.7';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
@@ -10927,9 +11497,22 @@ function cloudParseSave(raw){
 function cloudApply(raw){
   var plan = cloudParseSave(raw);
   if(!plan || !plan.length) return -1;
+  /* v2.7 — 업적은 잃지 않도록 합집합으로 합친다 */
+  var localAch = LS.get('fb_achievements', '');
+  var savedAch = null;
+  for(var q = 0; q < plan.length; q++){ if(plan[q][0] === 'fb_achievements') savedAch = plan[q][1]; }
   var old = cloudProgressKeys();
   for(var i = 0; i < old.length; i++){ try{ localStorage.removeItem(old[i]); }catch(e){} }
   for(var j = 0; j < plan.length; j++){ LS.set(plan[j][0], plan[j][1]); }
+  var merged = {};
+  [localAch, savedAch].forEach(function(raw2){
+    if(!raw2) return;
+    try{
+      var o = JSON.parse(raw2);
+      if(o && typeof o === 'object'){ for(var k in o){ if(!merged[k] || o[k] < merged[k]) merged[k] = o[k]; } }
+    }catch(e){}
+  });
+  if(Object.keys(merged).length) LS.set('fb_achievements', JSON.stringify(merged));
   return plan.length;
 }
 
