@@ -510,9 +510,11 @@ svg{display:block}
   background:rgba(47,77,114,.45);border:1px solid rgba(111,160,216,.45);
   border-radius:2px;padding:0 3px;line-height:12px;height:13px;
 }
-.slot-art{height:var(--slot-art);display:flex;align-items:center;justify-content:center;gap:2px;width:100%;margin:1px 0 1px}
-.slot-art .p-fig{flex:0 1 auto;min-width:0;max-width:100%;max-height:var(--slot-art);margin-top:6px}
-.slot-art .slot-badges{margin-top:14px}
+.slot-art{position:relative;height:var(--slot-art);display:flex;align-items:center;justify-content:center;gap:0;width:100%;margin:1px 0 1px;overflow:visible}
+/* v2.6.1 — 그림은 배지 유무와 상관없이 절대 줄지 않는다(칸 폭 계산 대신 --slot-art 높이에서 폭을 정한다) */
+.slot-art .p-fig{flex:0 0 auto;width:calc(var(--slot-art) * 100 / 130);min-width:0;max-width:none;max-height:var(--slot-art);margin-top:6px}
+/* v2.6.1 — 배지는 그림 위(아래쪽)에 겹쳐 놓아 그림 폭을 밀어내지 않는다 (좁은 칸에서는 두 줄로 접힌다) */
+.slot-art .slot-badges{position:absolute;left:0;right:0;bottom:0;margin:0;display:flex;flex-direction:row;flex-wrap:wrap;align-content:flex-end;justify-content:center;align-items:flex-end;gap:1px;z-index:2;max-height:calc(var(--slot-art) - 16px)}
 .slot-art .fig{filter:drop-shadow(0 3px 6px rgba(0,0,0,.7))}
 .slot.promoted .slot-art{filter:drop-shadow(0 0 10px rgba(212,175,55,.65))}
 .slot-name{
@@ -535,7 +537,8 @@ svg{display:block}
 .slot-num .sp{color:#8fa9c9}
 .slot-num .sp.pos{color:#8ed3b0}
 .slot-num .sp.neg{color:#e08a96}
-.slot-badges{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;align-items:flex-end;align-self:center;min-width:0;max-height:var(--slot-art);overflow:hidden;pointer-events:none}
+.slot-badges{flex:0 0 auto;display:flex;flex-direction:column;gap:1px;align-items:flex-end;min-width:0;max-height:var(--slot-art);overflow:hidden;pointer-events:none}
+.slot-art .slot-badges .mini-badge{box-shadow:0 1px 3px rgba(0,0,0,.75)}
 .mini-badge{
   font-size:7px;font-family:var(--mono);line-height:10.5px;height:10.5px;
   padding:0 2px;border-radius:2px;letter-spacing:.02em;white-space:nowrap;
@@ -4041,7 +4044,7 @@ body.admin-on .admin-inbox{display:flex}
       <span class="sep">·</span>
       <button class="foot-txt" id="btnSettingsHome" aria-label="설정">⚙️ 설정</button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.6</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.6.1</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -4288,7 +4291,7 @@ body.admin-on .admin-inbox{display:flex}
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <button type="button" class="set-row set-row-info" id="setGameInfo" role="button" tabindex="0" aria-haspopup="dialog" aria-label="게임 정보 · 개인정보 처리방침 보기">
-        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.6 · 개인정보 처리방침 보기</span></span>
+        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.6.1 · 개인정보 처리방침 보기</span></span>
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <p class="set-foot">언어 · 배경 음악 · 효과음 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.</p>
@@ -5199,7 +5202,7 @@ var I18N_V26 = {
     'Language, music and sound settings are saved on this device and kept the next time you open it.',
   '언어 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.':
     'Language settings are saved on this device and kept the next time you open it.',
-  '버전 v2.6 · 개인정보 처리방침 보기': 'v2.6 · View Privacy Policy',
+  '버전 v2.6.1 · 개인정보 처리방침 보기': 'v2.6.1 · View Privacy Policy',
   '탭하여 건너뛰기': 'Tap to skip',
   '보스 출현': 'BOSS ENCOUNTER',
   '중간 보스 출현': 'MID BOSS ENCOUNTER',
@@ -10485,7 +10488,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.6';
+var APP_VER = 'v2.6.1';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
