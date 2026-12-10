@@ -353,7 +353,7 @@ svg{display:block}
   position:relative;flex:0 1 150px;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   transition:transform .18s,filter .18s;
 }
-.enemy.dead{filter:grayscale(1) brightness(.42);opacity:.55}
+.enemy.dead{filter:grayscale(.58) saturate(.46) brightness(.7);opacity:.92}
 .enemy.hit{animation:shake .34s}
 .enemy.targetable{filter:drop-shadow(0 0 12px rgba(212,175,55,.75))}
 .enemy.targetable .e-art{box-shadow:0 0 0 1px var(--gold),0 0 20px rgba(212,175,55,.45)}
@@ -488,12 +488,7 @@ svg{display:block}
   content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--pc,#555);
   opacity:.75;
 }
-.slot.dead{filter:grayscale(1) brightness(.5)}
-.slot.dead::after{
-  content:"추방";position:absolute;inset:0;display:grid;place-items:center;
-  font-family:var(--serif);font-size:11px;color:#e6dfd0;letter-spacing:.2em;
-  background:rgba(11,10,16,.28);text-shadow:0 1px 6px #000;
-}
+.slot.dead{filter:grayscale(.58) saturate(.5) brightness(.84)}
 .slot.targetable{box-shadow:inset 0 0 0 1px var(--gold),0 0 16px rgba(212,175,55,.45);transform:translateY(-2px)}
 
 .slot-top{
@@ -945,7 +940,88 @@ svg{display:block}
 /* 쓰러진 기물 — 호흡·잔광 모두 정지 */
 .slot.dead .p-fig,.enemy.dead .e-fig,
 .slot.dead .p-fig *,.enemy.dead .e-fig *{animation:none!important}
-.slot.dead .p-fig>.acc,.enemy.dead .e-fig>.acc{opacity:.35}
+.slot.dead .p-fig>.acc,.enemy.dead .e-fig>.acc{opacity:.3}
+
+/* ============================================================
+   v2.5.2 — SHATTERED PIECES · 부서진 기물
+   쓰러진 기물은 회색으로만 남지 않는다. 금이 간 선을 따라 두 동강 나
+   서로 기울어 쓰러지고, 그 틈에 금빛 균열이 남으며 발치에 파편이 흩어진다.
+   살아 있으면 겹그림 자체를 그리지 않으므로 되살아나면 곧바로 온전한 모습이다.
+   ============================================================ */
+/* 추방 · 무너짐 도장 — 그림을 가리지 않도록 아래쪽 띠로 */
+.dead-stamp{
+  position:absolute;left:0;right:0;bottom:0;z-index:4;
+  display:none;align-items:center;justify-content:center;height:13px;
+  font-family:var(--serif);font-size:8px;line-height:1;letter-spacing:.18em;color:#f3c6cc;
+  background:linear-gradient(180deg,rgba(11,10,16,0),rgba(11,10,16,.92) 58%);
+  text-shadow:0 1px 4px #000,0 0 7px rgba(163,29,50,.75);
+  pointer-events:none;
+}
+.slot.dead .dead-stamp{display:flex}
+/* 적은 HP 줄 아래 작은 표찰로 — 부서진 그림과 파편을 가리지 않는다 */
+.enemy .dead-stamp{
+  position:static;transform:none;align-self:center;
+  height:auto;padding:1px 6px 2px;border-radius:2px;
+  font-size:7.5px;letter-spacing:.13em;color:#f3c6cc;
+  background:rgba(9,8,13,.7);box-shadow:inset 0 0 0 1px rgba(194,69,60,.42);
+}
+.enemy.dead .dead-stamp{display:flex}
+
+/* 부서진 겹그림 상자 — 죽은 기물에서만 보인다 */
+.p-fig>.brk,.e-fig>.brk{position:absolute;inset:0;z-index:1;display:none;pointer-events:none}
+.slot.dead .p-fig>.brk,.enemy.dead .e-fig>.brk{display:block}
+.slot.dead .p-fig>.fig,.enemy.dead .e-fig>.fig{opacity:0}
+.brk>.half,.brk>.crack,.brk>.shards{
+  position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;
+}
+/* 두 조각 — 같은 그림을 금 간 선(47~58%)으로 잘라 서로 반대로 기울인다 */
+.brk>.half.a{
+  clip-path:polygon(0% 0%,47% 0%,58% 21%,43% 39%,62% 57%,40% 73%,55% 100%,0% 100%);
+  transform:translate(-2.4%,1.6%) rotate(-6.5deg) scale(.98);transform-origin:26% 92%;
+  filter:brightness(.86) saturate(.42) drop-shadow(-1px 2px 2px rgba(0,0,0,.8));
+}
+.brk>.half.b{
+  clip-path:polygon(47% 0%,100% 0%,100% 100%,55% 100%,40% 73%,62% 57%,43% 39%,58% 21%);
+  transform:translate(2.4%,9.5%) rotate(7deg) scale(.95);transform-origin:78% 100%;
+  filter:brightness(.8) saturate(.38) drop-shadow(2px 3px 3px rgba(0,0,0,.85));
+}
+/* 금 간 틈 — 조각 사이에 남은 희미한 금빛 */
+.slot.dead .brk>.crack,.enemy.dead .brk>.crack{opacity:.62;animation:fbFracture 3.6s ease-in-out infinite!important}
+/* 발치의 파편 — 튀어 나갔다가 제자리에 가라앉는다 */
+.slot.dead .brk>.shards,.enemy.dead .brk>.shards{opacity:.95;transform-origin:50% 96%;animation:fbShardSettle .95s cubic-bezier(.2,.9,.3,1) 1 both!important}
+/* 쓰러지는 순간 — 조각이 갈라져 나가고 균열이 번쩍인다 */
+.slot.dead.shatter .brk>.half.a,.enemy.dead.shatter .brk>.half.a{animation:fbSplitA .8s cubic-bezier(.2,.86,.24,1) 1 both!important}
+.slot.dead.shatter .brk>.half.b,.enemy.dead.shatter .brk>.half.b{animation:fbSplitB .8s cubic-bezier(.2,.86,.24,1) 1 both!important}
+.slot.dead.shatter .brk>.crack,.enemy.dead.shatter .brk>.crack{animation:fbCrackFlash .82s ease-out 1 both!important}
+.slot.shatter .slot-art,.enemy.shatter .e-art{animation:fbBreakFlash .5s ease-out 1}
+/* 되살아난 기물 — 부서진 자리에서 다시 일어선다 */
+.slot.mend .p-fig{animation:fbMend .8s cubic-bezier(.2,.9,.3,1) 1!important}
+@keyframes fbSplitA{
+  0%{transform:translate(0,0) rotate(0deg);filter:brightness(1.7) saturate(1)}
+  16%{transform:translate(-1.4%,-1.6%) rotate(-3.2deg);filter:brightness(2.6) saturate(.5)}
+  52%{transform:translate(-4.6%,1%) rotate(-9deg) scale(1.01);filter:brightness(.95)}
+  76%{transform:translate(-2.2%,2.2%) rotate(-5.4deg) scale(.99)}
+  100%{transform:translate(-2.4%,1.6%) rotate(-6.5deg) scale(.98);filter:brightness(.86) saturate(.42)}}
+@keyframes fbSplitB{
+  0%{transform:translate(0,0) rotate(0deg);filter:brightness(1.7) saturate(1)}
+  16%{transform:translate(1.4%,-2.2%) rotate(3.6deg);filter:brightness(2.7) saturate(.5)}
+  52%{transform:translate(5%,2.4%) rotate(13deg) scale(.99);filter:brightness(.85)}
+  76%{transform:translate(2.6%,10.8%) rotate(8.4deg) scale(.96)}
+  100%{transform:translate(2.4%,9.5%) rotate(7deg) scale(.95);filter:brightness(.8) saturate(.38)}}
+@keyframes fbCrackFlash{0%{opacity:0}16%{opacity:1}58%{opacity:.72}100%{opacity:.62}}
+@keyframes fbFracture{0%,100%{opacity:.44}50%{opacity:.84}}
+@keyframes fbShardSettle{
+  0%{opacity:0;transform:translateY(-16%) scale(.55)}
+  52%{opacity:1;transform:translateY(3.5%) scale(1.04)}
+  100%{opacity:.95;transform:translateY(0) scale(1)}}
+@keyframes fbBreakFlash{
+  0%{box-shadow:0 0 0 0 rgba(255,244,224,0)}
+  22%{box-shadow:0 0 26px 7px rgba(255,240,214,.5)}
+  100%{box-shadow:0 0 0 0 rgba(255,244,224,0)}}
+@keyframes fbMend{
+  0%{transform:translateY(7%) rotate(-6deg);filter:brightness(.7) saturate(.3)}
+  54%{transform:translateY(-2.5%) rotate(1deg);filter:brightness(1.6) saturate(1.25)}
+  100%{transform:none;filter:none}}
 
 /* =========================== 아군 · 대기 =========================== */
 .slot:not(.dead) .p-fig{animation:fbIdleBase 4.4s cubic-bezier(.42,0,.58,1) infinite}
@@ -1381,6 +1457,11 @@ svg{display:block}
   .enemy.lunge-down,.enemy.struck,.enemy.guarded .e-art,.enemy.charged .e-art,.omok-dot.drop{animation-duration:.001s}
   /* v2.4 — 대기 모션은 reduced-motion 에서 완전히 멈춘다 */
   .p-fig,.e-fig,.acc *{animation:none!important}
+  .slot.dead .brk>.crack,.enemy.dead .brk>.crack,
+  .slot.dead .brk>.shards,.enemy.dead .brk>.shards,
+  .slot.dead.shatter .brk>.half.a,.slot.dead.shatter .brk>.half.b,
+  .enemy.dead.shatter .brk>.half.a,.enemy.dead.shatter .brk>.half.b,
+  .slot.shatter .slot-art,.enemy.shatter .e-art,.slot.mend .p-fig{animation:none!important}
   .vfx i{animation-duration:.16s}
 }
 
@@ -1716,7 +1797,9 @@ svg{display:block}
 .ui-portrait::after{content:"";position:absolute;left:10px;right:10px;bottom:5px;height:2px;border-radius:2px;background:var(--pc,var(--gold));opacity:.6}
 .ui-portrait svg{height:100px;width:auto;filter:drop-shadow(0 6px 12px rgba(0,0,0,.8))}
 .ui-portrait.enemy svg{height:96px}
-.ui-portrait.down{filter:grayscale(1) brightness(.6)}
+.ui-portrait.down{filter:grayscale(.7) brightness(.78)}
+/* v2.5.2 — 쓰러진 기물의 초상도 기울어 부서진 자세로 남는다 */
+.ui-portrait.down svg{transform:rotate(-8deg) translateY(4px);filter:drop-shadow(0 6px 12px rgba(0,0,0,.8))}
 .ui-head{min-width:0;flex:1;padding-top:2px}
 .ui-kick{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--gold-dim)}
 .ui-name{font-family:var(--serif);font-size:20px;line-height:1.25;color:var(--ivory);margin-top:5px;word-break:keep-all}
@@ -3824,7 +3907,7 @@ body.admin-on .admin-inbox{display:flex}
       <span class="sep">·</span>
       <button class="foot-txt" id="btnSettingsHome" aria-label="설정">⚙️ 설정</button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.5.1</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">v2.5.2</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -4045,7 +4128,7 @@ body.admin-on .admin-inbox{display:flex}
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <button type="button" class="set-row set-row-info" id="setGameInfo" role="button" tabindex="0" aria-haspopup="dialog" aria-label="게임 정보 · 개인정보 처리방침 보기">
-        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.5.1 · 개인정보 처리방침 보기</span></span>
+        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 v2.5.2 · 개인정보 처리방침 보기</span></span>
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <p class="set-foot">언어 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.</p>
@@ -4933,6 +5016,16 @@ var I18N_V251 = {
   '시행 2026-12-10 · v2.5.1': 'Effective 2026-12-10 · v2.5.1'
 };
 for(var _i18nV251 in I18N_V251){ if(I18N[_i18nV251] === undefined) I18N[_i18nV251] = I18N_V251[_i18nV251]; }
+/* v2.5.2 — 부서진 기물의 도장(슬롯·적)과 버전 표기 */
+var I18N_V252 = {
+  '추방': 'Exiled',
+  '무너짐': 'Shattered',
+  '쓰러짐': 'Fallen',
+  '이 기물은 판에서 쓰러졌다. 다시 일으키기 전까지 이 기물의 카드는 펼칠 수 없다.':
+    'This piece has fallen on the board. Its cards cannot be played until it rises again.',
+  '버전 v2.5.2 · 개인정보 처리방침 보기': 'v2.5.2 · View Privacy Policy'
+};
+for(var _i18nV252 in I18N_V252){ if(I18N[_i18nV252] === undefined) I18N[_i18nV252] = I18N_V252[_i18nV252]; }
 
 var I18N_RE = null, I18N_KEYS = null, I18N_HTML_RE = null;
 function i18nHtmlIndex(){
@@ -5967,6 +6060,8 @@ function hitAlly(p, dmg, opts){
   if(!p.alive){
     log('<span class="c">' + p.name + '</span>이(가) 판 위에서 쓰러졌다.');
     sfx('stone');
+    /* v2.5.2 — 쓰러지는 순간 갈라져 내린다(정지 자세는 CSS .dead 가 잡는다) */
+    pushPulse('pc-' + p.id, 'shatter', 860, 110);
   }
   return d;
 }
@@ -6713,6 +6808,8 @@ function onEnemyDown(e){
   e.hp = 0;
   e.alive = false;
   e.intents = [];
+  /* v2.5.2 — 무너지는 순간 부서지는 연출은 한 번만 */
+  if(!e.brkHit){ e.brkHit = 1; pushPulse('en-' + e.uid, 'shatter', 860, 100); }
   log('<span class="g">' + e.name + '</span>이(가) 무너졌다.');
   sfx('stone');
 }
@@ -6879,6 +6976,8 @@ function applyVictoryHeal(){
       p.alive = true;
       p.hp = Math.max(1, Math.round(max * VICTORY_REVIVE_RATE));
       report.push({ name:p.name, from:0, to:p.hp, max:max, revived:true });
+      /* v2.5.2 — 부서졌던 기물이 다시 일어서면 온전한 모습으로 돌아온다 */
+      pushPulse('pc-' + p.id, 'mend', 820, 0);
     } else {
       var gain = Math.max(3, Math.round(max * VICTORY_HEAL_RATE));
       p.hp = Math.min(max, p.hp + gain);
@@ -7124,11 +7223,13 @@ function renderEnemies(){
     if(e.vuln > 0) meta.push('<span style="color:#ffc9a0">취약 ' + e.vuln + '</span>');
     return '<div class="enemy ' + e.cls + (e.alive ? '' : ' dead') + tgt + '" data-e="' + e.uid + '" data-k="' + e.key + '" id="en-' + e.uid + '">'
       + '<div class="e-intents">' + intents + '</div>'
-      + '<div class="e-art"><span class="u-info" data-inspect="enemy:' + e.uid + '" role="button" aria-label="상태 보기">i</span><span class="e-fig" style="aspect-ratio:' + evb[0] + ' / ' + evb[1] + '"><svg class="fig" viewBox="0 0 ' + evb.join(' ') + '"><use href="#' + e.svg + '"/></svg><svg class="acc" viewBox="0 0 ' + evb.join(' ') + '" aria-hidden="true">' + (E_ACC[e.key] || '') + '</svg></span></div>'
+      + '<div class="e-art"><span class="u-info" data-inspect="enemy:' + e.uid + '" role="button" aria-label="상태 보기">i</span><span class="e-fig" style="aspect-ratio:' + evb[0] + ' / ' + evb[1] + '"><svg class="fig" viewBox="0 0 ' + evb.join(' ') + '"><use href="#' + e.svg + '"/></svg><svg class="acc" viewBox="0 0 ' + evb.join(' ') + '" aria-hidden="true">' + (E_ACC[e.key] || '') + '</svg>'
+      +   (e.alive ? '' : brkOverlay('<use href="#' + e.svg + '"/>', '0 0 ' + evb.join(' '))) + '</span></div>'
       + '<div class="e-name">' + e.name + '</div>'
       + '<div class="e-bars">'
       +   '<div class="bar hp"><i style="width:' + pct + '%"></i><div class="txt">' + e.hp + ' / ' + e.maxHp + '</div></div>'
       +   (e.shield > 0 ? '<div class="e-shield"><svg width="11" height="11"><use href="#ic-shield"/></svg><b>' + e.shield + '</b></div>' : '')
+      +   (e.alive ? '' : '<span class="dead-stamp">무너짐</span>')
       + '</div>'
       + (meta.length ? '<div class="e-meta">' + meta.join(' · ') + '</div>' : '')
       + '</div>';
@@ -7154,6 +7255,37 @@ function artUses(p){
   var t = edwinTier(p);
   for(var i = 1; i <= t; i++) out += '<use href="' + EDWIN_UP[i] + '"/>';
   return out;
+}
+
+/* v2.5.2 — 쓰러진 기물의 '부서진' 겹그림
+   같은 그림을 금 간 선을 따라 두 조각으로 잘라(clip-path) 서로 기울여 쓰러뜨리고,
+   그 틈에 금빛 균열과 발치의 흑요석 파편을 얹는다. 살아 있으면 아무것도 그리지 않는다.
+   vb 는 원래 그림의 viewBox(적은 120×130 등) — 조각이 원본과 같은 비율로 놓인다. */
+var BRK_BREAK = 'M45 5 L54 15 L47 25 L57 34 L46 44 L58 54 L46 63 L56 72 L47 81 L53 89 L49 97';
+var BRK_CRACK =
+    '<path d="' + BRK_BREAK + '" fill="none" stroke="#ffdca0" stroke-width="5.2" opacity=".13" filter="url(#fSoft)"/>'
+  + '<path d="' + BRK_BREAK + '" fill="none" stroke="#eed594" stroke-width=".9" opacity=".55"/>'
+  + '<path d="M47 25 L37 20 L30 24 M58 54 L68 49 L76 53 M47 81 L37 86 L31 82 M54 15 L63 11" fill="none" stroke="#e8cd8a" stroke-width=".65" opacity=".3"/>';
+var BRK_SHARDS =
+    '<ellipse cx="50" cy="95" rx="31" ry="6.4" fill="#000" opacity=".46" filter="url(#fSoft)"/>'
+  + '<path d="M14 99 L19 92.5 L27 91 L30 97 L24 100 Z" fill="#2b2536"/>'
+  + '<path d="M19 92.5 L27 91 L25 95.2 Z" fill="#413a4e" opacity=".9"/>'
+  + '<path d="M33 100 L36 93 L45 92 L47 98 L41 100 Z" fill="#221d2c"/>'
+  + '<path d="M36 93 L45 92 L42 96.2 Z" fill="#3a3448" opacity=".85"/>'
+  + '<path d="M50 99 L55 92 L63 93 L64 99 Z" fill="#2a2434"/>'
+  + '<path d="M55 92 L63 93 L58 96.2 Z" fill="#3d364a" opacity=".8"/>'
+  + '<path d="M67 100 L71 94 L79 95 L80 99 Z" fill="#241f2e"/>'
+  + '<path d="M71 94 L79 95 L75 97.6 Z" fill="#37304a" opacity=".75"/>'
+  + '<circle cx="29" cy="93" r=".75" fill="#ffeeb4" opacity=".55"/>'
+  + '<circle cx="60" cy="94" r=".65" fill="#ffeeb4" opacity=".42"/>';
+function brkOverlay(uses, vb){
+  vb = vb || '0 0 100 130';
+  return '<span class="brk" aria-hidden="true">'
+    + '<svg class="half a" viewBox="' + vb + '">' + uses + '</svg>'
+    + '<svg class="half b" viewBox="' + vb + '">' + uses + '</svg>'
+    + '<svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none">' + BRK_CRACK + '</svg>'
+    + '<svg class="shards" viewBox="0 0 100 100" preserveAspectRatio="none">' + BRK_SHARDS + '</svg>'
+    + '</span>';
 }
 
 function renderParty(){
@@ -7191,11 +7323,13 @@ function renderParty(){
       +   '<span class="u-info" data-inspect="ally:' + p.id + '" role="button" aria-label="상태 보기">i</span>'
       +   (p.shield > 0 ? '<span class="shield-badge"><svg><use href="#ic-shield"/></svg><b>' + p.shield + '</b></span>' : '')
       + '</div>'
-      + '<div class="slot-art"><span class="p-fig"><svg class="fig" viewBox="0 0 100 130">' + artUses(p) + '</svg><svg class="acc" viewBox="0 0 100 130" aria-hidden="true">' + (P_ACC[p.kind] || '') + '</svg></span>'
+      + '<div class="slot-art"><span class="p-fig"><svg class="fig" viewBox="0 0 100 130">' + artUses(p) + '</svg><svg class="acc" viewBox="0 0 100 130" aria-hidden="true">' + (P_ACC[p.kind] || '') + '</svg>'
+      +   (p.alive ? '' : brkOverlay(artUses(p))) + '</span>'
       +   (badges ? '<div class="slot-badges">' + badges + '</div>' : '')
       +   '</div>'
       + '<div class="slot-name"><span class="nm">' + p.name + '</span><span class="sp ' + (p.sp > 0 ? 'pos' : (p.sp < 0 ? 'neg' : '')) + '">' + (p.sp > 0 ? '+' : '') + p.sp + '</span></div>'
       + '<div class="slot-hp"><i style="width:' + pct + '%"></i><b class="hpnum">' + p.hp + '</b></div>'
+      + (p.alive ? '' : '<span class="dead-stamp">추방</span>')
       + '</div>';
   }).join('');
   setHTML(wrap, html);
@@ -9597,7 +9731,7 @@ function tutorJump(id){
 /* ============================================================
    21. REPORT — 버그 · 문의 제보
    ============================================================ */
-var APP_VER = 'v2.5.1';
+var APP_VER = 'v2.5.2';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 var REPORT_CAT = 'bug';
 var REPORT_CATS = {
