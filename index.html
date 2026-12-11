@@ -11751,6 +11751,12 @@ function riftFloorClear(){
     deck:state.run.deck.length, hard:RIFT.hard.slice(),
     gain:RIFT.lastGain + bonus, bonus:bonus, deep:(f >= 4)
   };
+  /* 1·2층은 다음 층 고난을 골라 바로 이어간다. 요약 모달은 3층 완주·심층에서만. */
+  if(f < 3){
+    toast(vL(f + '층 완주 — 다음 층의 고난을 고른다', 'Floor ' + f + ' cleared — choose the next hardship'));
+    riftOfferHardship(f + 1);
+    return;
+  }
   riftOpenClear();
 }
 
