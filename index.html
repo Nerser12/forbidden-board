@@ -2622,8 +2622,7 @@ html.modal-on #result *,html.modal-on #result *::before,html.modal-on #result *:
 .rf-x svg{width:12px;height:12px}
 .rf-x:active{opacity:1;background:rgba(60,52,78,.9)}
 .rf-modal .modal-body>.rf-mkick{padding-right:26px}
-/* 내용이 없는 회랑 모달은 열리지 않는다 — 열려도 0.35초 뒤 스스로 닫힌다 */
-.rf-modal.rf-broken .modal-sheet{min-height:132px}
+/* 내용이 빈 채로 열린 회랑 모달은 0.38초·1.5초 뒤 스스로 닫힌다(JS rfModalAudit) */
 /* 가로로 낮은 태블릿(예: 1180×660)에서 타이틀이 화면 위로 넘치지 않게 */
 @media (min-width:700px) and (max-height:860px){
   .title-emblem{width:clamp(112px,19vh,168px);height:clamp(112px,19vh,168px)}
