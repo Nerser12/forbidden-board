@@ -2640,8 +2640,8 @@ html.modal-on #rift *,html.modal-on #rift *::before,html.modal-on #rift *::after
 /* ============================================================
    v3.0.2 — 짧은 화면(태블릿 가로·브라우저 툴바) · 성능 모드 · 새 버전 안내
    ============================================================ */
-/* 1) 세로 공간이 짧은 태블릿 가로(예: 1208×661, 1024×600):
-      카드·기물 그림·전장 여백을 줄여 손패와 [턴 종료]까지 한 화면에 들어오게 한다. */
+/* 1) 아주 낮은 화면(가로 폰·작은 태블릿 창): 카드·기물 그림을 더 줄여
+      손패와 [턴 종료]가 한 화면에 남게 한다 (768px 이상 낮은 화면은 위 v2.4.1 블록에서 조정) */
 @media (max-height:600px){
   :root{--card-h:clamp(94px,19vh,132px);--art-h:clamp(72px,13.6vh,104px);--boss-h:clamp(80px,15.6vh,120px);--slot-art:clamp(46px,8.2vh,64px)}
   .log-strip{display:none}
@@ -2658,7 +2658,7 @@ html.perf-lite .slot:not(.dead):not(.mend) .p-fig,html.perf-lite .enemy:not(.dea
 html.perf-lite .acc *,html.perf-lite .bg-glow,html.perf-lite .bg-glow2{animation:none!important}
 html.perf-lite .modal,html.perf-lite .sheet{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(6,5,10,.93)}
 html.perf-lite .bg-grain{mix-blend-mode:normal;opacity:.07}
-html.perf-lite #trainGlow,html.perf-lite .title-emblem .halo{animation:none!important}
+html.perf-lite .title-emblem .halo{animation:none!important}
 /* 그림에 거는 SVG drop-shadow 필터는 모바일 GPU 에서 통째로 사라지는 일이 있다 —
    성능 모드에서는 그림자 필터 대신 반투명 실루엣으로 쓰러진 기물을 보여 준다 */
 html.perf-lite .slot-art .fig,html.perf-lite .e-art .fig,html.perf-lite .slot-art .acc,html.perf-lite .e-art .acc,html.perf-lite .slot.promoted .slot-art{filter:none!important}
