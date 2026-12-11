@@ -12358,6 +12358,8 @@ function installRiftModalSafety(){
       new MutationObserver(function(){
         if(!el.classList.contains('open')) return;
         setTimeout(function(){ rfModalAudit(el); }, 380);
+        /* 늦게 비는 경우까지 한 번 더 — 화면을 다시 그리는 사이 내용이 사라져도 갇히지 않는다 */
+        setTimeout(function(){ rfModalAudit(el); }, 1500);
       }).observe(el, {attributes:true, attributeFilter:['class']});
     }catch(e){}
   });
