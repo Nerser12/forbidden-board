@@ -12043,7 +12043,7 @@ function riftOpenClear(){
       + '<div><span class="k">' + vL('성유물', 'RELICS') + '</span><span class="v">' + (s.relics || 0) + '</span></div>'
       + '</div>';
     if((s.bonus || 0) > 0) html += '<div class="rf-res">' + vL('3층 완주 보너스 — <b>기물 파편 +' + s.bonus + '</b>', 'Floor 3 clear bonus — <b>Piece Shards +' + s.bonus + '</b>') + '</div>';
-    if(hard.length) html += '<div class="rf-chiprow">' + hard.map(function(n){ return '<span class="rf-chip hard">🔥 ' + n + '</span>'; }).join('') + '</div>';
+    if(hard.length) html += '<div class="rf-chiprow">' + hard.map(function(n){ return '<span class="rf-chip hard">' + n + '</span>'; }).join('') + '</div>';
     html += '<div class="rf-foot"><button type="button" class="btn" data-rq="end">' + vL('탐험을 마친다', 'End the expedition') + '</button>'
       +   '<button type="button" class="btn primary" data-rq="deep">' + vL(f < 3 ? '다음 층으로' : '심층으로 계속', f < 3 ? 'To the next floor' : 'Continue into the deep') + '</button></div>';
     html += '<div class="rf-hint">' + vL('지금 보유 기물 파편 ' + shardsGet() + '개 · 최고 ' + riftBest() + '층 · 완주 ' + riftClears() + '회', 'Piece Shards held: ' + shardsGet() + ' · Best F' + riftBest() + ' · Clears ' + riftClears()) + '</div>';
