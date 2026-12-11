@@ -5310,12 +5310,12 @@ var PIECE_HIT = {
   /* 에드윈 · 창병 — 곧게 뻗는 찌르기: 짧은 스냅 + 예리한 금속성 꽂힘 */
   edwin: function(crit){
     var det = sfxDetune(0.05);
-    sfxNoise({ dur:0.014, gain:0.27, filter:5200, filterType:'highpass', q:0.6, curve:1.2 });
-    sfxVoice({ f:2900*det, to:1500*det, dur:0.055, type:'sawtooth', gain:0.155, atk:0.001,
+    sfxNoise({ dur:0.014, gain:0.365, filter:5200, filterType:'highpass', q:0.6, curve:1.2 });
+    sfxVoice({ f:2900*det, to:1500*det, dur:0.055, type:'sawtooth', gain:0.21, atk:0.001,
                filter:2400, filterTo:1200, filterType:'bandpass', q:9 });
-    sfxNoise({ dur:0.060, gain:0.175, filter:3600*det, filterTo:2000*det, filterType:'bandpass', q:2.2 });
-    sfxVoice({ f:760*det, to:420*det, dur:0.035, type:'triangle', gain:0.10, atk:0.001 });
-    sfxVoice({ f:205*det, to:88*det, dur:0.07, type:'sine', gain:0.17, atk:0.001 });
+    sfxNoise({ dur:0.060, gain:0.236, filter:3600*det, filterTo:2000*det, filterType:'bandpass', q:2.2 });
+    sfxVoice({ f:760*det, to:420*det, dur:0.035, type:'triangle', gain:0.135, atk:0.001 });
+    sfxVoice({ f:205*det, to:88*det, dur:0.07, type:'sine', gain:0.23, atk:0.001 });
     if(crit){
       sfxVoice({ f:3600*det, to:5400*det, dur:0.11, type:'sine', gain:0.032, atk:0.001, delay:0.008 });
       sfxNoise({ dur:0.02, gain:0.06, filter:6400, filterType:'highpass', q:0.6, curve:1.2, delay:0.004 });
@@ -5359,12 +5359,12 @@ var PIECE_HIT = {
   /* 모르간 · 그림자/변칙 — 서늘한 검기 베기: 고역 바람이 지나가고 예리하게 끊긴다 */
   morgan: function(crit){
     var det = sfxDetune(0.06);
-    sfxNoise({ dur:0.12, gain:0.29, filter:2800*det, filterTo:7200*det, filterType:'bandpass', q:1.6, curve:2.0 });
-    sfxNoise({ dur:0.016, gain:0.25, filter:6200, filterType:'highpass', q:0.6, curve:1.2 });
-    sfxVoice({ f:2200*det, to:880*det, dur:0.09, type:'triangle', gain:0.10, atk:0.001,
+    sfxNoise({ dur:0.12, gain:0.39, filter:2800*det, filterTo:7200*det, filterType:'bandpass', q:1.6, curve:2.0 });
+    sfxNoise({ dur:0.016, gain:0.34, filter:6200, filterType:'highpass', q:0.6, curve:1.2 });
+    sfxVoice({ f:2200*det, to:880*det, dur:0.09, type:'triangle', gain:0.135, atk:0.001,
                filter:2200, filterTo:1100, filterType:'bandpass', q:7 });
-    sfxVoice({ f:520*det, to:240*det, dur:0.05, type:'triangle', gain:0.06, atk:0.001 });
-    sfxVoice({ f:175*det, to:95*det, dur:0.05, type:'sine', gain:0.09, atk:0.001 });
+    sfxVoice({ f:520*det, to:240*det, dur:0.05, type:'triangle', gain:0.08, atk:0.001 });
+    sfxVoice({ f:175*det, to:95*det, dur:0.05, type:'sine', gain:0.12, atk:0.001 });
     if(crit){
       sfxNoise({ dur:0.10, gain:0.06, filter:3400*det, filterTo:8200*det, filterType:'bandpass', q:1.8, delay:0.055, curve:2.0 });
       sfxVoice({ f:3300*det, to:2600*det, dur:0.10, type:'sine', gain:0.028, atk:0.001, delay:0.02 });
