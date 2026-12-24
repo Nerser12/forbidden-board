@@ -2932,6 +2932,64 @@ html.perf-lite .bt-bg .a-em,html.perf-lite #storyBg .a-em{opacity:.55}
 .pm-tok b{margin-left:auto;font-family:var(--mono);font-weight:400;font-size:9px;color:#8f8aa0}
 .pm-tok.done{box-shadow:inset 0 0 0 1px rgba(242,223,155,.5)}
 .pm-tok.done b{color:var(--gold-2)}
+/* ============================================================
+   v3.4.1 — 거울조각 파편 게이지 · 정가 교환소
+   ============================================================ */
+.pm-spark{margin-bottom:8px;padding:9px 10px;border-radius:3px;background:linear-gradient(180deg,rgba(34,31,48,.92),rgba(15,14,23,.94));box-shadow:inset 0 0 0 1px rgba(140,150,200,.2)}
+.pm-spark.ready{box-shadow:inset 0 0 0 1px rgba(242,223,155,.55),0 0 14px rgba(212,175,55,.15)}
+.pm-spark-head{display:flex;align-items:center;gap:6px}
+.pm-spark-lbl{font-family:var(--serif);font-size:11px;letter-spacing:.06em;color:#cfd6f0}
+.pm-spark-n{margin-left:auto;font-family:var(--mono);font-weight:400;font-size:11px;color:#b9b3c6;white-space:nowrap}
+.pm-spark-n b{font-size:14px;color:var(--ivory)}
+.pm-spark.ready .pm-spark-n b{color:var(--gold-2)}
+.pm-exbtn{flex:0 0 auto;min-height:34px;padding:6px 10px;border:0;border-radius:2px;cursor:pointer;font:inherit;font-family:var(--serif);font-size:10.5px;letter-spacing:.06em;color:#f6eddc;background:linear-gradient(180deg,#4a3f26,#241d12);box-shadow:inset 0 0 0 1px rgba(242,223,155,.5);-webkit-tap-highlight-color:transparent}
+.pm-exbtn.on{color:#1a1508;background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+.pm-exbtn:active{transform:translateY(1px)}
+.pm-sparkgauge{display:flex;gap:2px;margin-top:7px;height:8px}
+.pm-sparkgauge i{flex:1 1 0;border-radius:1px;background:rgba(140,150,200,.18)}
+.pm-sparkgauge i.on{background:linear-gradient(180deg,#fff0bf,var(--gold))}
+.pm-spark.ready .pm-sparkgauge i.on{box-shadow:0 0 6px rgba(242,223,155,.55)}
+.pm-sparkhint{margin-top:5px;font-size:9px;line-height:1.45;color:#8f8aa0}
+.pm-spark.ready .pm-sparkhint{color:var(--gold-2)}
+.pm-exhead{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:10px 2px 4px}
+.pm-exhead .t{font-family:var(--serif);font-size:14px;letter-spacing:.08em;color:var(--gold-2)}
+.pm-exhead .s{font-family:var(--mono);font-size:8.5px;color:#8f8aa0}
+.pm-exdesc{margin:0 2px 4px;font-size:9.5px;line-height:1.55;color:#9d96aa}
+.pm-exgroup{margin-top:12px}
+.pm-exgroup h4{margin:0 2px 5px;font-family:var(--serif);font-weight:400;font-size:11px;letter-spacing:.08em;color:var(--gold-dim)}
+.pm-exgroup h4 span{font-family:var(--mono);font-size:8.5px;color:#8f8aa0}
+.pm-exrow{display:flex;align-items:center;gap:8px;padding:7px 8px;margin-bottom:6px;border-radius:3px;background:linear-gradient(180deg,rgba(30,27,44,.88),rgba(14,13,22,.92));box-shadow:inset 0 0 0 1px rgba(140,150,200,.16)}
+.pm-exrow.owned{box-shadow:inset 0 0 0 1px rgba(212,175,55,.3)}
+.pm-exrow.confirm{box-shadow:inset 0 0 0 1px rgba(242,223,155,.7)}
+.pm-exart{flex:0 0 40px;width:40px;height:52px;border-radius:2px;background:radial-gradient(circle at 50% 35%,rgba(90,80,130,.3),rgba(8,7,13,.9));overflow:hidden}
+.pm-exart svg{width:100%;height:100%;display:block}
+.pm-exrow.locked .pm-exart svg{filter:grayscale(1) brightness(.5);opacity:.65}
+.pm-exmain{flex:1 1 auto;min-width:0}
+.pm-exnm{font-family:var(--serif);font-size:11.5px;color:var(--ivory);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-exen{font-size:8.5px;color:#8f8aa0;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pm-exmeta{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px;font-size:8.5px;color:#b9b3c6}
+.pm-exmeta .hero{font-family:var(--mono);color:#9db2de}
+.pm-exmeta .st{font-family:var(--mono);color:#ffd9a0}
+.pm-exmeta .st.no{color:#8f8aa0}
+.pm-exmeta .st.max{color:var(--gold-2)}
+.pm-exgo{flex:0 0 auto;min-height:36px;padding:6px 8px;border:0;border-radius:2px;cursor:pointer;font:inherit;font-family:var(--serif);font-size:10px;letter-spacing:.02em;color:#1a1508;background:linear-gradient(180deg,var(--gold-2),var(--gold));-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.pm-exgo:disabled{opacity:.4;cursor:default;filter:grayscale(.5)}
+.pm-exgo:active{transform:translateY(1px)}
+.pm-exconfirm{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.pm-exconfirm .q{font-size:8.5px;color:#ffd9a0;text-align:right;line-height:1.35;max-width:118px}
+.pm-exconfirm .row{display:flex;gap:4px}
+.pm-exconfirm button{min-height:30px;padding:4px 8px;border:0;border-radius:2px;cursor:pointer;font:inherit;font-family:var(--serif);font-size:10px;letter-spacing:.04em;-webkit-tap-highlight-color:transparent}
+.pm-exconfirm .yes{color:#1a1508;background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+.pm-exconfirm .no{color:var(--ivory);background:rgba(40,36,58,.9);box-shadow:inset 0 0 0 1px rgba(140,150,200,.35)}
+.pm-exresult{margin:8px 0 4px;padding:10px;border-radius:3px;background:linear-gradient(180deg,rgba(46,40,28,.95),rgba(20,18,30,.95));box-shadow:inset 0 0 0 1px rgba(242,223,155,.65),0 0 16px rgba(212,175,55,.2)}
+.pm-exresult .h{font-family:var(--serif);font-size:11px;letter-spacing:.14em;color:var(--gold-2)}
+.pm-exresult .b{display:flex;align-items:center;gap:10px;margin-top:8px}
+.pm-exresult .art{flex:0 0 58px;width:58px;height:76px;border-radius:3px;background:radial-gradient(circle at 50% 35%,rgba(90,80,130,.35),rgba(8,7,13,.9));overflow:hidden}
+.pm-exresult .art svg{width:100%;height:100%;display:block}
+.pm-exresult .nm{font-family:var(--serif);font-size:13px;color:var(--gold-2)}
+.pm-exresult .en{font-size:9px;color:#9d96aa;margin-top:1px}
+.pm-exresult .tag{display:inline-block;margin-top:4px;font-family:var(--mono);font-size:9px;padding:2px 5px;border-radius:2px;color:#1a1508;background:linear-gradient(180deg,var(--gold-2),var(--gold))}
+.pm-exresult .left{margin-top:4px;font-family:var(--mono);font-size:9px;color:#b9b3c6}
 .pm-oddsbtn{margin-top:10px;width:100%;min-height:40px;padding:8px;border:0;border-radius:3px;background:rgba(24,22,36,.7);box-shadow:inset 0 0 0 1px rgba(140,150,200,.2);color:#b9b3c6;font:inherit;font-size:10px;letter-spacing:.06em;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pm-odds{margin-top:8px;padding:10px;border-radius:3px;background:rgba(10,9,16,.8);box-shadow:inset 0 0 0 1px rgba(212,175,55,.18);font-size:10px;line-height:1.6;color:#b9b3c6}
 .pm-odds table{width:100%;border-collapse:collapse;margin-top:2px}
@@ -4626,7 +4684,7 @@ html.perf-lite .pm-rcard{animation:pmFadeIn .12s ease forwards}
       <span class="sep">·</span>
       <button class="foot-txt" id="btnSettingsHome" aria-label="설정">⚙️ 설정</button>
       <span class="sep">·</span>
-      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">Beta v3.4.0</span>
+      <span class="foot-ver" id="verLabel" role="button" tabindex="0" aria-label="버전 · 관리자 모드">Beta v3.4.1</span>
       <span class="sep">·</span>
       <button class="foot-txt" id="btnRules">전투 규칙</button>
       <span class="sep">·</span>
@@ -5256,7 +5314,7 @@ html.perf-lite .pm-rcard{animation:pmFadeIn .12s ease forwards}
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <button type="button" class="set-row set-row-info" id="setGameInfo" role="button" tabindex="0" aria-haspopup="dialog" aria-label="게임 정보 · 개인정보 처리방침 보기">
-        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 Beta v3.4.0 · 개인정보 처리방침 보기</span></span>
+        <span class="set-tx"><span class="set-lbl">게임 정보</span><span class="set-sub" id="setVer">버전 Beta v3.4.1 · 개인정보 처리방침 보기</span></span>
         <span class="set-go" aria-hidden="true">›</span>
       </button>
       <p class="set-foot">언어 · 소리 · 경량 모드 설정은 이 기기에 저장되어 다음에 열 때도 그대로 유지됩니다.</p>
@@ -6086,7 +6144,7 @@ var PERSONA_BANNERS = [
 var PK_OWN = 'fb_personas', PK_EQUIP = 'fb_persona_equip', PK_PITY = 'fb_gacha_pity', PK_LOG = 'fb_gacha_log';
 var GACHA_COST = { single:50, ten:450 };
 var GACHA_R = { ssr:5.0, r20:10.0, r10:25.0, tok:60.0 };   /* 누적 경계 5→15→40→100 = 100.0% */
-var GACHA_PITY_MAX = 30, GACHA_LB_MAX = 5, GACHA_DUP_REFUND = 25, GACHA_TOK_MAX = 5, GACHA_LOG_MAX = 60;
+var GACHA_PITY_MAX = 30, GACHA_LB_MAX = 5, GACHA_DUP_REFUND = 25, GACHA_SPARK_COST = 20, GACHA_LOG_MAX = 60;   /* v3.4.1 — 거울조각 파편 상한 없음 · 20개 정가 교환 */
 var PERSONA_PV_CARD_COUNT = 15;   /* CARDS 에 pv:1 로 들어가는 인격 전용 카드 — 도감 총계 144에서 제외 */
 
 
@@ -7406,6 +7464,9 @@ for(var _i18nV330 in I18N_V330){ if(I18N[_i18nV330] === undefined) I18N[_i18nV33
 /* v3.4.0 — 인격 소환 UI · 인격 전용 카드 영문 */
 var I18N_V340 = {"거울의 제단": "The Mirror Altar", "인격 소환": "Persona Summon", "인격": "Personas", "소환": "Summon", "인격 편성": "Lineup", "소환 결과": "Summon results", "기물 파편": "Piece Shards", "전체 3": "All 3", "금수 +1": "Forbidden +1", "화점 +1": "Star Point +1", "포석 +1": "Stone +1", "버전 Beta v3.4.0 · 개인정보 처리방침 보기": "Beta v3.4.0 · View Privacy Policy", "흑철의 보폭": "Black-Iron Stride", "은빛 궤도": "Silver Orbit", "적금의 심판": "Crimson Verdict", "현무암의 서약": "Basalt Oath", "월식의 칙령": "Eclipse Edict", "뿌리 채찍": "Root Lash", "집게의 한 수": "Pincer Move", "잣대 내리치기": "Ruler's Strike", "열린 셋": "Open Three", "석주 낙하": "Pillar Fall", "부서진 창 찌르기": "Broken spear thrust", "검은 이빨": "Black Fang", "융합의 비명": "Scream of Fusion", "돌벽 세우기": "Raise the Stone Wall", "균열 완성 · 유리 비": "Fissure Complete · Glass Rain", "검은 철갑을 끌며 한 걸음. 승진할 때마다 바닥에 균열이 남는다.": "One step in black iron. Each Promotion leaves a crack in the floor.", "달빛이 가르는 궤도를 따라, 뽑은 패가 손으로 되돌아온다.": "Along the moonlit path, the drawn card returns to your hand.", "빛의 칸에선 성역이, 어둠의 칸에선 낙인이 내린다.": "Sanctuary on the white square, a brand on the black.", "성문을 닫고, 검은 현무암 벽에 금빛 균열을 새긴다.": "Close the gate; carve gold cracks into the black basalt wall.", "달이 판을 삼킨 동안, 모든 적의 그림자가 왕명을 따른다.": "While the moon devours the board, every shadow obeys the royal command.", "땅을 딛고 선 자리에서 뿌리가 솟아, 도망치는 발목을 붙든다.": "Roots surge from where he stands and seize the fleeing ankle.", "양쪽에서 놓인 두 개의 돌이, 빠져나갈 길을 먼저 지운다.": "Two stones fall from either side and erase the way out first.", "눈금 하나를 내리칠 때마다, 규칙이 어긋난 자리에 붉은 자국이 남는다.": "Each notch he strikes leaves a red mark where the rule has slipped.", "세 개의 화점이 열리면, 판 위의 모든 길이 그 성벽을 향한다.": "When three star points open, every path on the board turns toward his wall.", "한 점, 또 한 점 — 대각선이 이어지는 순간 하늘에서 돌기둥이 내려앉는다.": "One point, then another — when the diagonal connects, a pillar drops from the sky.", "창은 부러졌고 투구는 반쯤 녹았어도, 겨눈 자리는 한 치도 흔들리지 않는다.": "The spear is snapped and the helm half-melted, yet the point aimed never wavers a hair.", "검은 돌을 문 이빨이 살갗이 아닌 낙인을 남긴다. 한 번 찍힌 냄새는 숲이 끝날 때까지 따라온다.": "Teeth that bite black stone leave a brand, not a wound. Once marked, the scent follows until the forest ends.", "성탑의 룩과 기사의 말이 한 몸을 쓰려다 갈라진 틈에서, 검은 빛이 비명처럼 새어 나온다.": "From the seam where the tower's rook and the knight's horse tried to share one body, black light leaks like a scream.", "바둑통 방패를 땅에 내리꽂으면, 흑과 백의 돌이 번갈아 벽이 되어 앞을 막는다.": "Drive the go-bowl shield into the ground and black and white stones take turns becoming a wall before you.", "거울이 금이 가고, 금 간 자리에서 유리가 비처럼 쏟아진다. 지나온 모든 판의 수가 같은 방식으로 되돌아온다.": "The mirror cracks, and from the crack glass pours down like rain. Every move of every board gone by comes back the same way."};
 for(var _i18nV340 in I18N_V340){ if(I18N[_i18nV340] === undefined) I18N[_i18nV340] = I18N_V340[_i18nV340]; }
+/* v3.4.1 — 버전 표기 영문 */
+var I18N_V341 = {"버전 Beta v3.4.1 · 개인정보 처리방침 보기": "Beta v3.4.1 · View Privacy Policy"};
+for(var _i18nV341 in I18N_V341){ if(I18N[_i18nV341] === undefined) I18N[_i18nV341] = I18N_V341[_i18nV341]; }
 
 var I18N_RE = null, I18N_KEYS = null, I18N_HTML_RE = null;
 function i18nHtmlIndex(){
@@ -8868,7 +8929,7 @@ var BGM_FILE_MAP = {
   go_prodigy:'ch2-boss-prodigy',
   go_grandmaster:'ch2-boss-grandmaster'
 };
-var BGM_FILE_Q = '?v=3.4.0';
+var BGM_FILE_Q = '?v=3.4.1';
 var BGM_FILE_REMOTE = 'https://nerser12.github.io/forbidden-board/audio/';
 var BGM_FILE_VOL = 0.62;          /* -14.5 LUFS 음원을 효과음(마스터 0.92)과 맞춘 재생 볼륨 */
 
@@ -13884,10 +13945,10 @@ var THEMES = [
     dk:'도감 85% 이상을 채우고, 업적을 10개 이상 해금한다.',
     de:'Complete 85% or more of the codex and unlock 10 or more achievements.',
     need:function(){ return codexPct() >= 85 && achvCount() >= 10; } }
-  /* v3.4.0 — 인격 소환 '테두리 조각' 5개 보상 */
+  /* v3.4.1 — 인격 1종 보유 또는 거울조각 파편 5개 (기존 해금자 유지) */
   ,{ id:'mirror', ko:'거울 금테', en:'Gilded Mirror',
-    dk:'거울 조각 테두리 조각을 5개 모은다.', de:'Collect 5 Gilded Mirror frame shards.',
-    need:function(){ return gachaTok() >= 5; } }
+    dk:'인격을 1종 이상 보유하거나, 거울조각 파편을 5개 모은다.', de:'Own 1 or more personas, or collect 5 Mirror Shard Fragments.',
+    need:function(){ return personaCount() >= 1 || gachaTok() >= 5; } }
 ];
 
 var TITLE_BY_ID = {}, THEME_BY_ID = {}, THEME_CLASSES = ['theme-default','theme-gold','theme-abyss','theme-silver','theme-mirror'];
@@ -14963,6 +15024,15 @@ function wire(){
     if(pb){ if(pb.disabled) return; gachaDoPull(pb.getAttribute('data-pm10') === '1' ? 10 : 1); return; }
     var ob = ev.target && ev.target.closest ? ev.target.closest('[data-pmodds]') : null;
     if(ob){ GACHA_SHOW_ODDS = !GACHA_SHOW_ODDS; sfx('click'); renderPersonaModal(); return; }
+    /* v3.4.1 — 거울조각 파편 교환소 */
+    var xb = ev.target && ev.target.closest ? ev.target.closest('[data-pmex]') : null;
+    if(xb){ GACHA_EXCH_OPEN = !GACHA_EXCH_OPEN; GACHA_EXCH_CONFIRM = ''; if(GACHA_EXCH_OPEN) GACHA_EXCH_RESULT = null; sfx('click'); renderPersonaModal(); return; }
+    var xg = ev.target && ev.target.closest ? ev.target.closest('[data-pmexgo]') : null;
+    if(xg){ if(xg.disabled) return; GACHA_EXCH_CONFIRM = xg.getAttribute('data-pmexgo'); sfx('click'); renderPersonaModal(); return; }
+    var xy = ev.target && ev.target.closest ? ev.target.closest('[data-pmexyes]') : null;
+    if(xy){ gachaExchangeDo(xy.getAttribute('data-pmexyes')); return; }
+    var xn = ev.target && ev.target.closest ? ev.target.closest('[data-pmexno]') : null;
+    if(xn){ GACHA_EXCH_CONFIRM = ''; sfx('click'); renderPersonaModal(); return; }
   });
   var cxPersonaBody = document.getElementById('codexBody');
   if(cxPersonaBody) cxPersonaBody.addEventListener('click', function(ev){
@@ -17093,7 +17163,8 @@ function personaEquipRaw(){
   try{ raw = JSON.parse(rawStr || 'null'); }catch(e){ raw = rawStr || null; }   /* 레거시 문자열 형식도 해석 */
   if(raw && typeof raw === 'object' && !(raw instanceof Array)){
     eqIn = (raw.eq instanceof Array) ? raw.eq : (typeof raw.eq === 'string' ? [raw.eq] : []);
-    tokIn = parseInt(raw.tok, 10) || 0;
+    tokIn = parseInt(raw.tok, 10); if(!isFinite(tokIn) || isNaN(tokIn)) tokIn = 0;
+    tokIn = Math.max(0, Math.floor(tokIn));   /* v3.4.1 — 거울조각 파편: 상한 없음 · 음수 방지 · 정수 정규화 */
   } else if(raw instanceof Array){ eqIn = raw; }
   else if(typeof raw === 'string' && raw){ eqIn = [raw]; }
   var owned = personaData(), eq = [], heroSeen = {};
@@ -17111,7 +17182,7 @@ function personaEquipRaw(){
     if(heroSeen[hero]) continue;
     heroSeen[hero] = 1; eq.push(pid);
   }
-  return { eq:eq, tok:Math.max(0, Math.min(GACHA_TOK_MAX, tokIn)) };
+  return { eq:eq, tok:Math.max(0, Math.floor(tokIn) || 0) };
 }
 function personaEquipped(pid){ return personaEquipRaw().eq.indexOf(pid) >= 0; }
 function personaEquippedFor(hero){
@@ -17249,7 +17320,7 @@ function gachaOne(){
     shardsAdd(10); res = { k:'r', v:10 }; LS.set(PK_PITY, String(pity));
   } else {
     var eq = personaEquipRaw();
-    eq.tok = Math.min(GACHA_TOK_MAX, (eq.tok | 0) + 1);
+    eq.tok = Math.max(0, (eq.tok | 0) + 1);   /* v3.4.1 — 상한 없이 누적 */
     LS.set(PK_EQUIP, JSON.stringify(eq));
     res = { k:'r', v:0, tok:eq.tok };
     LS.set(PK_PITY, String(pity));
@@ -17554,7 +17625,7 @@ function personaTurnStart(){
 }
 
 /* ---------- 인격 UI (거울의 제단 모달 · 소환 무대 · 도감 인격 탭) ---------- */
-var GACHA_BANNER = 0, GACHA_VIEW = 'summon', GACHA_SHOW_ODDS = false;
+var GACHA_BANNER = 0, GACHA_VIEW = 'summon', GACHA_SHOW_ODDS = false, GACHA_EXCH_OPEN = false, GACHA_EXCH_CONFIRM = '', GACHA_EXCH_RESULT = null;
 var GACHA_STAGE = { items:null, timers:[], done:true, calm:false };
 
 function gachaStageOn(){
@@ -17577,7 +17648,7 @@ function gachaTimeStr(t){
   }catch(e){ return ''; }
 }
 function gachaLogLabel(e){
-  if(!e) return { ssr:false, tx:'' };
+  if(!e) return { ssr:false, tx:'', tag:'' };
   if(e.k === 's'){
     var p = PERSONAS[e.pid], nm = p ? personaName(p) : e.pid;
     var extra = '';
@@ -17585,14 +17656,145 @@ function gachaLogLabel(e){
     else if(e.d === 1) extra += ' · ' + vL('돌파 ' + (e.r || 0) + '/5', 'LB ' + (e.r || 0) + '/5');
     else extra += ' · ' + vL('최대 돌파 · 파편 +' + (e.x || 25), 'Maxed · Shards +' + (e.x || 25));
     if(e.f) extra += ' · ' + vL('천장', 'Pity');
-    return { ssr:true, tx:nm + extra };
+    return { ssr:true, tx:nm + extra, tag:'SSR' };
+  }
+  if(e.k === 'x'){
+    /* v3.4.1 — 거울조각 파편 20개 정가 교환 기록 */
+    var p2 = PERSONAS[e.pid], nm2 = p2 ? personaName(p2) : e.pid;
+    var extra2 = '';
+    if(e.d === 0) extra2 += ' · NEW';
+    else if(e.d === 1) extra2 += ' · ' + vL('돌파 ' + (e.r || 0) + '/5', 'LB ' + (e.r || 0) + '/5');
+    else extra2 += ' · ' + vL('최대 돌파 · 파편 +' + (e.x || 25), 'Maxed · Shards +' + (e.x || 25));
+    return { ssr:true, tx:vL('거울조각 교환 · ', 'Mirror Shard Exchange · ') + nm2 + extra2, tag:vL('교환', 'EXCH') };
   }
   if(e.k === 'r'){
-    if(e.v === 20) return { ssr:false, tx:vL('거울 조각 · 파편 +20', 'Mirror Shard · +20 Shards') };
-    if(e.v === 10) return { ssr:false, tx:vL('거울 조각 · 파편 +10', 'Mirror Shard · +10 Shards') };
-    return { ssr:false, tx:vL('거울 조각 · 테두리 조각 ×1', 'Mirror Shard · Frame Shard ×1') };
+    if(e.v === 20) return { ssr:false, tx:vL('거울 조각 · 파편 +20', 'Mirror Shard · +20 Shards'), tag:'R' };
+    if(e.v === 10) return { ssr:false, tx:vL('거울 조각 · 파편 +10', 'Mirror Shard · +10 Shards'), tag:'R' };
+    return { ssr:false, tx:vL('거울조각 파편 ×1', 'Mirror Shard Fragment ×1'), tag:'R' };
   }
-  return { ssr:false, tx:'' };
+  return { ssr:false, tx:'', tag:'' };
+}
+
+/* ---------- v3.4.1 — 거울조각 파편 20개 정가 교환 ---------- */
+function gachaExchange(pid){
+  /* 원자적 검증: 최신 저장값에서 파편 20개 이상 + 유효한 SSR 인격인지 확인한 뒤 즉시 차감·지급한다 */
+  if(!pid || !PERSONAS[pid] || PERSONA_ORDER.indexOf(pid) < 0){
+    toast(vL('교환할 수 없는 인격이다.', 'This persona cannot be exchanged.'));
+    sfx('click');
+    return null;
+  }
+  var eq = personaEquipRaw();
+  if((eq.tok | 0) < GACHA_SPARK_COST){
+    toast(vL('거울조각 파편이 부족하다. (필요 ' + GACHA_SPARK_COST + '개)', 'Not enough Mirror Shard Fragments (need ' + GACHA_SPARK_COST + ').'));
+    sfx('click');
+    return null;
+  }
+  var data = personaData();
+  var owned = Object.prototype.hasOwnProperty.call(data, pid);
+  var res;
+  eq.tok = Math.max(0, (eq.tok | 0) - GACHA_SPARK_COST);
+  LS.set(PK_EQUIP, JSON.stringify(eq));
+  if(!owned){
+    data[pid] = 0;
+    res = { k:'x', pid:pid, d:0, r:0 };
+  } else if((data[pid] | 0) < GACHA_LB_MAX){
+    data[pid] = Math.min(GACHA_LB_MAX, (data[pid] | 0) + 1);
+    res = { k:'x', pid:pid, d:1, r:data[pid] };
+  } else {
+    res = { k:'x', pid:pid, d:2, r:GACHA_LB_MAX, x:GACHA_DUP_REFUND };
+  }
+  LS.set(PK_OWN, JSON.stringify(data));
+  if(res.d === 2) shardsAdd(GACHA_DUP_REFUND);
+  unlock('persona', pid);
+  res.t = Math.floor(Date.now() / 1000);
+  gachaLogPush(res);
+  return res;
+}
+function gachaExchangeDo(pid){
+  var res = gachaExchange(pid);
+  GACHA_EXCH_CONFIRM = '';
+  if(res){
+    GACHA_EXCH_RESULT = res;
+    sfx('res');
+    var p = PERSONAS[res.pid];
+    toast(vL('거울조각 교환 · ' + (p ? p.ko : res.pid), 'Mirror Shard Exchange · ' + (p ? p.en : res.pid)));
+  }
+  personaRenderAll();
+  return res;
+}
+function pmSparkBarHtml(){
+  var tok = gachaTok(), can = tok >= GACHA_SPARK_COST;
+  var filled = Math.min(tok, GACHA_SPARK_COST), segs = '';
+  for(var i = 1; i <= GACHA_SPARK_COST; i++) segs += '<i' + (i <= filled ? ' class="on"' : '') + '></i>';
+  var h = '<div class="pm-spark' + (can ? ' ready' : '') + '" id="pmSpark">'
+    + '<div class="pm-spark-head"><span class="pm-spark-lbl">' + vL('거울조각 파편', 'Mirror Shard Fragments') + '</span>'
+    + '<span class="pm-spark-n"><b id="pmSparkN">' + tok + '</b> / ' + GACHA_SPARK_COST + '</span>'
+    + '<button type="button" class="pm-exbtn' + (GACHA_EXCH_OPEN ? ' on' : '') + '" id="btnExchange" data-pmex="1" aria-pressed="' + (GACHA_EXCH_OPEN ? 'true' : 'false') + '">'
+    + (GACHA_EXCH_OPEN ? vL('닫기', 'Close') : vL('교환소', 'Exchange')) + '</button></div>'
+    + '<div class="pm-sparkgauge" role="progressbar" aria-label="' + vL('거울조각 파편', 'Mirror Shard Fragments') + '" aria-valuemin="0" aria-valuemax="' + GACHA_SPARK_COST + '" aria-valuenow="' + tok + '">' + segs + '</div>'
+    + '<div class="pm-sparkhint">' + (can
+        ? vL('교환 가능! 교환소에서 원하는 SSR 인격 1종을 확정 교환한다.', 'Ready! Exchange for any SSR persona you want at the Exchange.')
+        : vL(GACHA_SPARK_COST + '개를 모으면 교환소에서 원하는 SSR 인격 1종을 확정 교환한다.', 'Collect ' + GACHA_SPARK_COST + ' to exchange for any SSR persona you want at the Exchange.')) + '</div>'
+    + '<div class="pm-sparkhint">' + vL('카드 테두리 「거울 금테」 — 인격 1종 이상 보유 또는 거울조각 파편 5개로 해금', 'Card frame "Gilded Mirror" — own 1 persona or hold 5 Mirror Shard Fragments') + '</div>'
+    + '</div>';
+  return h;
+}
+function pmExResultHtml(res){
+  var p = PERSONAS[res.pid]; if(!p) return '';
+  var tag = res.d === 0 ? 'NEW'
+    : (res.d === 1 ? vL('돌파 +1 → ' + (res.r || 0) + '단계', 'LB +1 → ' + (res.r || 0))
+                   : vL('최대 돌파 · 기물 파편 +' + (res.x || GACHA_DUP_REFUND), 'Maxed · +' + (res.x || GACHA_DUP_REFUND) + ' Shards'));
+  return '<div class="pm-exresult" id="pmExResult"><div class="h">' + vL('거울조각 교환 완료', 'Mirror Shard Exchange Complete') + '</div>'
+    + '<div class="b"><div class="art"><svg viewBox="0 0 100 130" aria-hidden="true"><use href="#' + p.svg + '"/></svg></div>'
+    + '<div><div class="nm">' + personaName(p) + '</div>'
+    + (LANG === 'ko' ? '<div class="en">' + p.en + '</div>' : '')
+    + '<div class="tag">' + tag + '</div>'
+    + '<div class="left">' + vL('남은 거울조각 파편 ' + gachaTok() + ' / ' + GACHA_SPARK_COST, 'Mirror Shard Fragments left ' + gachaTok() + ' / ' + GACHA_SPARK_COST) + '</div>'
+    + '</div></div></div>';
+}
+function pmExRowHtml(pid, can, dat){
+  var p = PERSONAS[pid];
+  var owned = Object.prototype.hasOwnProperty.call(dat, pid);
+  var st = owned ? (dat[pid] | 0) : 0;
+  var isMax = owned && st >= GACHA_LB_MAX;
+  var cls = 'pm-exrow' + (owned ? ' owned' : ' locked') + (GACHA_EXCH_CONFIRM === pid ? ' confirm' : '');
+  var stTx = !owned ? vL('미보유', 'Not owned') : (isMax ? 'MAX' : vL('보유 · LB' + st, 'Owned · LB' + st));
+  var stCls = !owned ? ' no' : (isMax ? ' max' : '');
+  var h = '<div class="' + cls + '" data-pmexrow="' + pid + '">'
+    + '<div class="pm-exart"><svg viewBox="0 0 100 130" aria-hidden="true"><use href="#' + p.svg + '"/></svg></div>'
+    + '<div class="pm-exmain">'
+    + '<div class="pm-exnm">' + personaName(p) + '</div>'
+    + (LANG === 'ko' ? '<div class="pm-exen">' + p.en + '</div>' : '')
+    + '<div class="pm-exmeta"><span class="hero">' + tr(PIECE_BY_ID[p.hero].name) + '</span>'
+    + '<span class="st' + stCls + '">' + stTx + '</span>'
+    + (isMax ? '<span class="st max">' + vL('파편 +25 환급', 'Refund +25 Shards') + '</span>' : '')
+    + '</div></div>';
+  if(GACHA_EXCH_CONFIRM === pid){
+    h += '<div class="pm-exconfirm"><div class="q">' + vL('거울조각 파편 ' + GACHA_SPARK_COST + '개를 사용할까요?', 'Spend ' + GACHA_SPARK_COST + ' Mirror Shard Fragments?') + '</div>'
+      + '<div class="row"><button type="button" class="no" data-pmexno="1">' + vL('취소', 'Cancel') + '</button>'
+      + '<button type="button" class="yes" data-pmexyes="' + pid + '">' + vL('확인', 'Confirm') + '</button></div></div>';
+  } else {
+    h += '<button type="button" class="pm-exgo" data-pmexgo="' + pid + '"' + (can ? '' : ' disabled') + '>' + vL('교환 (' + GACHA_SPARK_COST + ')', 'Exchange (' + GACHA_SPARK_COST + ')') + '</button>';
+  }
+  h += '</div>';
+  return h;
+}
+function pmExchangePanelHtml(){
+  var can = gachaTok() >= GACHA_SPARK_COST;
+  var dat = personaData();
+  var h = '<div class="pm-exhead"><span class="t">' + vL('정가 교환소', 'Spark Exchange') + '</span>'
+    + '<span class="s">' + vL('SSR 15종 · 거울조각 파편 ' + GACHA_SPARK_COST + '개', '15 SSR · ' + GACHA_SPARK_COST + ' Mirror Shard Fragments') + '</span></div>'
+    + '<div class="pm-exdesc">' + vL('SSR 15종 가운데 원하는 인격 하나를 확정 교환합니다. 미보유면 새로 획득(돌파 0), 보유 중이면 돌파 +1, 이미 돌파 5(MAX)면 기물 파편 +25를 환급합니다.',
+        'Exchange for any one of the 15 SSR personas. Unowned grants it (LB 0); owned raises Limit Break by +1; at LB 5 (MAX) it refunds 25 Piece Shards.') + '</div>';
+  if(GACHA_EXCH_RESULT) h += pmExResultHtml(GACHA_EXCH_RESULT);
+  PERSONA_BANNERS.forEach(function(bn){
+    var cnt = 0;
+    for(var i = 0; i < bn.pids.length; i++) if(Object.prototype.hasOwnProperty.call(dat, bn.pids[i])) cnt++;
+    h += '<div class="pm-exgroup"><h4>' + vL(bn.ko, bn.en) + ' <span>' + cnt + '/' + bn.pids.length + '</span></h4>';
+    bn.pids.forEach(function(pid){ h += pmExRowHtml(pid, can, dat); });
+    h += '</div>';
+  });
+  return h;
 }
 function pmCardHtml(pid){
   var p = PERSONAS[pid];
@@ -17638,11 +17840,11 @@ function pmOddsHtml(){
   });
   rows += '<tr><td>' + vL('R · 거울 조각 · 파편 +20', 'R · Mirror Shard · +20 Shards') + '</td><td class="r">' + GACHA_R.r20.toFixed(1) + '%</td></tr>';
   rows += '<tr><td>' + vL('R · 거울 조각 · 파편 +10', 'R · Mirror Shard · +10 Shards') + '</td><td class="r">' + GACHA_R.r10.toFixed(1) + '%</td></tr>';
-  rows += '<tr><td>' + vL('R · 거울 조각 · 테두리 조각 ×1', 'R · Mirror Shard · Frame Shard ×1') + '</td><td class="r">' + GACHA_R.tok.toFixed(1) + '%</td></tr>';
+  rows += '<tr><td>' + vL('R · 거울조각 파편 ×1', 'R · Mirror Shard Fragment ×1') + '</td><td class="r">' + GACHA_R.tok.toFixed(1) + '%</td></tr>';
   rows += '<tr class="tot"><td>' + vL('합계', 'Total') + '</td><td class="r">' + total.toFixed(1) + '%</td></tr>';
   return '<div class="pm-odds"><table><thead><tr><th>' + vL('결과', 'Result') + '</th><th style="text-align:right">' + vL('확률', 'Odds') + '</th></tr></thead><tbody>' + rows + '</tbody></table>'
-    + '<p>' + vL('SSR 합계 ' + GACHA_R.ssr.toFixed(1) + '% (배너 5종 각 ' + ssrEach.toFixed(1) + '%) · R ' + rTotal.toFixed(1) + '%. 30회마다 미보유 인격이 확정된다(천장은 배너 공유). 1회 50 · 10회 450 기물 파편. 중복은 돌파 +1, 돌파 5를 넘으면 파편 +25 환급. 테두리 조각 5개로 카드 테두리 「거울 금테」를 영구 해금한다.',
-                  'SSR total ' + GACHA_R.ssr.toFixed(1) + '% (5 at ' + ssrEach.toFixed(1) + '% each) · R ' + rTotal.toFixed(1) + '%. Every 30th pull guarantees an unowned persona (pity is shared across banners). 50 per pull, 450 for ten. Duplicates grant Limit Break +1; beyond LB 5 they refund 25 shards. 5 Frame Shards permanently unlock the card frame "Gilded Mirror".')
+    + '<p>' + vL('SSR 합계 ' + GACHA_R.ssr.toFixed(1) + '% (배너 5종 각 ' + ssrEach.toFixed(1) + '%) · R ' + rTotal.toFixed(1) + '%. 30회마다 미보유 인격이 확정된다(천장은 배너 공유). 1회 50 · 10회 450 기물 파편. 중복은 돌파 +1, 돌파 5를 넘으면 파편 +25 환급. 거울조각 파편은 상한 없이 쌓이며, 20개를 모아 교환소에서 원하는 SSR 인격 1종을 확정 교환할 수 있다. 카드 테두리 「거울 금테」는 인격 1종 이상 보유 또는 거울조각 파편 5개로 해금한다.',
+                  'SSR total ' + GACHA_R.ssr.toFixed(1) + '% (5 at ' + ssrEach.toFixed(1) + '% each) · R ' + rTotal.toFixed(1) + '%. Every 30th pull guarantees an unowned persona (pity is shared across banners). 50 per pull, 450 for ten. Duplicates grant Limit Break +1; beyond LB 5 they refund 25 shards. Mirror Shard Fragments stack without limit; collect 20 to exchange for any SSR persona of your choice at the Exchange. The card frame "Gilded Mirror" unlocks by owning 1 persona or holding 5 Mirror Shard Fragments.')
     + ' ' + vL('천장을 포함한 실효 SSR 비율은 약 6.4%(SSR 1회당 평균 15.7회)이다.', 'Including the guarantee, the effective SSR rate is about 6.4% (about 15.7 pulls per SSR).') + '</p></div>';
 }
 function pmSummonHtml(){
@@ -17650,7 +17852,8 @@ function pmSummonHtml(){
   var sh = shardsGet(), ownedN = personaCount();
   var left = GACHA_PITY_MAX - gachaPity();
   var can1 = sh >= GACHA_COST.single, can10 = sh >= GACHA_COST.ten;
-  var h = '';
+  var h = pmSparkBarHtml();   /* v3.4.1 — 상단 거울조각 파편 게이지 + 교환소 버튼 */
+  if(GACHA_EXCH_OPEN) return h + pmExchangePanelHtml();
   h += '<div class="pm-balance">'
     + '<span>' + vL('기물 파편', 'Piece Shards') + '</span><span class="sh"><b class="shard-v">' + sh + '</b></span>'
     + '<span class="sp">' + vL('보유', 'Owned') + ' ' + ownedN + '/' + PERSONA_ORDER.length + '</span>'
@@ -17668,9 +17871,6 @@ function pmSummonHtml(){
     + '<div class="pm-oddsline">' + vL('SSR ' + GACHA_R.ssr.toFixed(1) + '% (5종 각 ' + (GACHA_R.ssr / 5).toFixed(1) + '%) · R 95.0%', 'SSR ' + GACHA_R.ssr.toFixed(1) + '% (5 at ' + (GACHA_R.ssr / 5).toFixed(1) + '% each) · R 95.0%') + '</div>'
     + '</div>';
   bn.pids.forEach(function(pid){ h += pmCardHtml(pid); });
-  var tok = gachaTok();
-  h += '<div class="pm-tok' + (tok >= GACHA_TOK_MAX ? ' done' : '') + '"><span>' + vL('테두리 조각 ' + tok + '/5', 'Frame Shards ' + tok + '/5') + '</span>'
-    + '<b>' + (tok >= GACHA_TOK_MAX ? vL('카드 테두리 「거울 금테」 해금!', 'Card frame "Gilded Mirror" unlocked!') : vL('5개를 모으면 「거울 금테」', '5 unlock "Gilded Mirror"')) + '</b></div>';
   h += '<button type="button" class="pm-oddsbtn" data-pmodds="1">' + (GACHA_SHOW_ODDS ? '▼ ' : '▶ ') + vL('확률 · 규칙', 'Odds · Rules') + '</button>';
   if(GACHA_SHOW_ODDS) h += pmOddsHtml();
   var log = gachaLog().slice(0, 10);
@@ -17680,7 +17880,7 @@ function pmSummonHtml(){
     h += '<ul class="pm-log">';
     log.forEach(function(e){
       var lb = gachaLogLabel(e);
-      h += '<li' + (lb.ssr ? ' class="ssr"' : '') + '><span class="r">' + (e.k === 's' ? 'SSR' : 'R') + '</span>'
+      h += '<li' + (lb.ssr ? ' class="ssr"' : '') + '><span class="r">' + (lb.tag || (e.k === 's' ? 'SSR' : 'R')) + '</span>'
         + '<span class="tx">' + lb.tx + '</span><span class="tm">' + gachaTimeStr(e.t) + '</span></li>';
     });
     h += '</ul>';
@@ -17766,7 +17966,7 @@ function pmRcardHtml(res){
       + '<div class="nm">' + personaName(p) + '</div><div class="tags">' + tag + '</div></div>';
   }
   var rt = res.v === 20 ? vL('거울 조각 · 파편 +20', 'Mirror Shard · +20 Shards')
-    : (res.v === 10 ? vL('거울 조각 · 파편 +10', 'Mirror Shard · +10 Shards') : vL('거울 조각 · 테두리 조각 ×1', 'Mirror Shard · Frame Shard ×1'));
+    : (res.v === 10 ? vL('거울 조각 · 파편 +10', 'Mirror Shard · +10 Shards') : vL('거울조각 파편 ×1', 'Mirror Shard Fragment ×1'));
   return '<div class="pm-rcard r"><div class="rt">' + rt + '</div><div class="rg">R</div></div>';
 }
 function gachaStageInit(items){
@@ -19367,7 +19567,7 @@ function installRiftModalSafety(){
 }
 
 
-var APP_VER = 'Beta v3.4.0';
+var APP_VER = 'Beta v3.4.1';
 var INQUIRY_API = 'https://script.google.com/macros/s/AKfycbwYJDz7Z9ka9ABLDPAD1Xl6HuK7lRF6d5fvO-abFfBpvt8jfynKfHcwjQHRR25XB_n1/exec';
 /* Beta v3.1.9 — 계정·클라우드 저장은 Supabase 기록관(RPC)이 맡는다.
    INQUIRY_API(Apps Script)는 제보·문의함과 구 저장본 이관 조회에만 남긴다.
